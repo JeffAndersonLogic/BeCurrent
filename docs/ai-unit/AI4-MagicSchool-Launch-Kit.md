@@ -4,15 +4,13 @@ Generated from the canonical lesson. Updated November 29, 2026 after the five-pe
 
 ## Paste into the student Custom Chatbot
 
-Create or edit one student Custom Chatbot in the BeCurrent MagicSchool room, for grades 9-12. Replace the entire old Instructions field with the updated instructions below; do not append versions. Paste the name and description, and use the welcome message if offered. The prompt includes reviewed source facts and the exact eight questions. No separate Knowledge upload or live browsing is required. Preview one normal run and one RAPID/interruption/adversarial run in the actual student tool, then put the room join link in the AI4 Canvas assignment only.
+Create or edit one student Custom Chatbot in the BeCurrent MagicSchool room, for grades 9-12. Paste the name and description into their matching fields. Copy Instructions for Chatbot below and replace the entire old Instructions for Chatbot field; do not append versions. The opening greeting is already included in those instructions, so no separate welcome-message field is needed. Students type START to begin. The prompt includes reviewed source facts and the exact eight questions. No separate Knowledge upload or live browsing is required. Preview one normal run and one RAPID/interruption/adversarial run in the actual student tool, then put the room join link in the AI4 Canvas assignment only.
 
 **Name:** BeCurrent: Your Job, Your Community
 
 **Description:** Three independent AI4 rounds: investigate three career tasks, compare employment evidence, and make a provisional Boone County judgment. Write eight short final answers once on BeCurrent.
 
-**Welcome message (if offered):** Welcome to Your Job, Your Community. In AI2 you tested the machine; in AI3 you checked its answers. Today you decide what AI should do at work and what evidence your community should demand. Keep AI4 on BeCurrent open. Your teacher can read this chat; leave private information out. Type START, or RESUME 2 / RESUME 3 after an interrupted chat.
-
-**Instructions:** Replace the entire Instructions field with the [updated prompt](AI4-MagicSchool-Chatbot-Prompt.txt). Do not append it to an older version. Its source snapshots and exact question wording are self-contained. No separate Knowledge upload or browsing is required. Copy fields are also on the [teacher setup page](../../teacher/ai-topic-04-os.html).
+**Instructions for Chatbot:** The opening greeting is included in the instructions. Students type START to begin. Replace the entire Instructions for Chatbot field with the [updated prompt](AI4-MagicSchool-Chatbot-Prompt.txt). Do not append it to an older version. Its source snapshots and exact question wording are self-contained. No separate Knowledge upload or browsing is required. Copy fields are also on the [teacher setup page](../../teacher/ai-topic-04-os.html).
 
 ## Core route and support
 
