@@ -730,16 +730,16 @@ window.BECURRENT_SCHEDULE={
     {
       "date": "2026-11-30",
       "topicTitle": "AI4 - What AI Changes",
-      "homeAnnouncement": "Today: AI4 - What AI Changes. Investigate your future job and Boone County in MagicSchool. Save at three checkpoints and submit in Canvas before lunch. After lunch: CNN 10 and News Log.",
+      "homeAnnouncement": "Today: AI4 - What AI Changes. Three MagicSchool rounds, three career tasks, and eight short answers written once on BeCurrent. Gather and submit in Canvas; extensions are optional. After lunch: CNN 10 and News Log.",
       "showLead": false,
       "topic": "AI4",
-      "note": "Investigate independently with BeCurrent: Your Job, Your Community in MagicSchool. Test AI at work, compare two research findings, and weigh the benefits and possible burdens of data centers in Boone County. Save your own eight answers at three checkpoints.",
+      "note": "Three rounds in MagicSchool: investigate three career tasks, compare employment evidence, and make a provisional judgment about Boone County. Write your own eight short answers on this page at three checkpoints. Optional extensions come after the core work.",
       "doNow": "Who benefits from AI, and who absorbs its costs?",
       "agenda": [
-        "Before lunch: open AI4 and the MagicSchool room from Canvas. Choose BeCurrent: Your Job, Your Community and type START.",
-        "Investigate your future job, competing headlines, and the Boone County decision independently.",
-        "Save your own answers on BeCurrent at Q1-Q3, Q4-Q5, and Q6-Q8. Name your sources and what you actually checked.",
-        "Complete the practice sort, Gather All My Work, and submit the complete record in Canvas before lunch.",
+        "Before lunch: open AI4 and the MagicSchool room from Canvas; type START.",
+        "Three rounds: three career tasks; the employment evidence; the Boone County decision.",
+        "Write final answers once, on BeCurrent: Q1-Q3, Q4-Q5, then Q6-Q8 together. Use short bullets and named evidence.",
+        "Review the eight core answers, Gather All My Work, and submit in Canvas. Extensions are optional.",
         "After lunch: CNN 10 and News Log."
       ],
       "homework": "Finish and submit AI4 - What AI Changes in Canvas.",
@@ -762,7 +762,7 @@ window.BECURRENT_SCHEDULE={
             "Round 1: your future job. Save Q1-Q3.",
             "Round 2: Stanford and Yale. Save Q4-Q5.",
             "Round 3: Boone County evidence. Save Q6-Q8.",
-            "Practice sort, Gather All My Work, and submit in Canvas."
+            "Review eight core answers, Gather All My Work, and submit. Extensions are optional."
           ],
           "url": "https://jeffandersonlogic.github.io/BeCurrent/ai/block-04.html",
           "linkLabel": "Open AI4"

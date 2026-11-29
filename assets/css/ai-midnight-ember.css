@@ -74,6 +74,12 @@ body.ai-site{margin:0;color:var(--ai-ivory);background:var(--ai-night);font:400 
 .ai-reading,.ai-response,.ai-sort,.ai-filing,.ai-study{color-scheme:light}
 .ai-response textarea::placeholder{color:#59606c;opacity:1}
 .ai-study .ai-feature a{color:#ffd39d}.ai-feature .ai-reading a{color:#2e507e}
+/* AI4: source comparison, accessible excerpts and question-container jumps. */
+.ai-glossary{display:grid;grid-template-columns:minmax(90px,.3fr) 1fr;gap:8px 15px;margin:12px 0}.ai-glossary dt{font-weight:800}.ai-glossary dd{margin:0}
+.ai-comparison{margin:18px 0;background:var(--ai-ivory);color:var(--ai-ink);padding:15px;color-scheme:light}.ai-comparison table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:14px}.ai-comparison caption{font-weight:800;text-align:left;margin-bottom:12px}.ai-comparison th,.ai-comparison td{border:1px solid #b9aa99;padding:10px;text-align:left;vertical-align:top;overflow-wrap:anywhere}.ai-comparison th:first-child{width:22%}
+.ai-reading blockquote{margin:18px 0;padding:12px 16px;border-left:3px solid #8f533c;color:var(--ai-ink);background:#fffdf8;font-size:18px;line-height:1.65}.ai-reading .ai-checking-notes{margin-top:18px;border-top:1px solid #b9aa99;padding-top:12px}.ai-checking-notes summary,.ai-extensions>summary,.ai-optional-media>summary{font-weight:800;cursor:pointer}.ai-checking-notes p:first-of-type{margin-top:12px}
+.ai-response[id^="ai-answer-"]{scroll-margin-top:12rem}
+@media(max-width:590px){.ai-comparison{padding:8px}.ai-comparison th,.ai-comparison td{padding:7px;font-size:13px}.ai-glossary{grid-template-columns:95px 1fr}.ai-response[id^="ai-answer-"]{scroll-margin-top:15rem}}
 .ai-footer{background:#141827;color:#bcbfd0;padding:29px 0;font-size:13px;border-top:1px solid #42425b}
 /* Projector wrap-up slide: a prompt over three columns of numbered questions. */
 [data-proj]:has(.ai-wrapup){padding:clamp(22px,4vh,44px) clamp(22px,3.5vw,48px)!important;min-height:0!important}.ai-wrapup h2{font-size:clamp(30px,min(4.2vw,7vh),60px);line-height:1.05;margin:0 0 6px}.ai-wrapup-prompt{font-size:clamp(17px,min(1.9vw,3.4vh),26px);margin:0 0 clamp(12px,2.5vh,26px);color:#ffd39d!important}

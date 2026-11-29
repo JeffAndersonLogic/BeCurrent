@@ -711,7 +711,7 @@ module.exports = {
       "skill": "Causation and Framing",
       "question": "Who benefits from AI, and who absorbs its costs?",
       "hook": "AI feels digital. What physical infrastructure does it need, and what choices does that create for Boone County?",
-      "overview": "Investigate independently with BeCurrent: Your Job, Your Community in MagicSchool. Test AI at work, compare two research findings, and weigh the benefits and possible burdens of data centers in Boone County. Save your own eight answers at three checkpoints.",
+      "overview": "Three rounds in MagicSchool: investigate three career tasks, compare employment evidence, and make a provisional judgment about Boone County. Write your own eight short answers on this page at three checkpoints. Optional extensions come after the core work.",
       "learningTargets": [
         {
           "skill": "Causation",
@@ -742,49 +742,31 @@ module.exports = {
       ],
       "chapters": [
         {
-          "title": "A job is made of tasks",
+          "title": "Your future job",
           "paragraphs": [
             "A job is made of tasks. AI might automate some, assist with others, and leave people responsible for judgment, relationships, and accountability. A task being technically possible does not make it appropriate to automate.",
-            "Choose a career you are curious about; this is not a prediction about your future. List five tasks and classify them as AI may handle, AI can assist, or Person decides. Explain one choice and who checks the work.",
-            "CONSTRUCTED WORKPLACE EXAMPLE - not a real company policy: A customer reports a damaged item. The only approved policy says a staff member must inspect it before deciding on a refund. An AI draft says: We have already approved your full refund, and your replacement is guaranteed tomorrow. Would you sign it? Check the promises against the policy. You do not need to write a replacement message."
+            "Choose a career you are curious about; this is not a prediction about your future. Name three tasks, classify the role you would give AI, and identify one responsibility that should stay with a person. Two more tasks are an optional extension."
           ],
-          "activity": "In MagicSchool, choose a career, classify five tasks, and inspect the fictional workplace message. Save Q1-Q3 here at Checkpoint 1, then type NEXT in the chat."
+          "activity": "In MagicSchool, choose a career, classify three tasks, and inspect the workplace message below. Write Q1-Q3 here in your own words, then return to the chat and type NEXT."
         },
         {
-          "title": "Two headlines, two measures",
+          "title": "The headline challenge",
           "paragraphs": [
             "Stanford's August 2026 update found that employment for workers ages 22–25 in highly AI-exposed occupations was about 19% below the level expected if it had kept pace with similar-aged workers in less-exposed occupations. This is a relative employment gap, not 19% of the entire workforce losing jobs.",
             "Yale's October 2026 labor market tracker did not find clear evidence of broad AI-related disruption across the economy. Both studies can be true because they examine different groups and measures.",
             "Stanford describes these as descriptive patterns, not causal estimates: its data alone cannot establish how much of the gap AI caused. Yale finding no clear broad disruption does not mean nobody has been affected. Read the dated source summaries below; they are not live forecasts."
           ],
-          "activity": "Compare Source S and Source Y below. In the chat, explain what each measures and test a misleading headline. Save Q4-Q5 here at Checkpoint 2, then type NEXT."
+          "activity": "Use the glossary and comparison table below. Explain the findings and test a misleading headline in MagicSchool. Write Q4-Q5 here, including a limit on causal claims, then type NEXT."
         },
         {
-          "title": "The cloud needs a building",
+          "title": "The Boone County decision",
           "paragraphs": [
             "AI requests are processed by chips and servers in physical facilities. Those data centers need electricity, cooling, networking, land, and people. The environmental impact depends on the facility and grid.",
-            "A chatbot reply is digital to you, but not costless or placeless.",
-            "This is an industry connection, not a route map for your own message. The lesson does not establish that MagicSchool uses Meta servers or that your chat is processed at the Lebanon campus."
+            "This is an industry connection, not a route map for your own message. The lesson does not establish that MagicSchool uses Meta servers or that your chat is processed at the Lebanon campus.",
+            "Read the short original-source passages below before opening the checking notes. Decide what each publisher emphasizes and what its passage does not establish.",
+            "Your final judgment is provisional. These sources do not settle actual local cost allocation or prove that a predicted benefit or possible burden has occurred. Different conclusions are acceptable when supported by evidence and uncertainty."
           ],
-          "activity": "Begin Round 3: explain how chatbot use creates demand for computing, electricity, cooling, and land. Treat Lebanon as an infrastructure case study; do not claim your message travels there."
-        },
-        {
-          "title": "A field in Lebanon, Indiana",
-          "paragraphs": [
-            "In February 2026 Meta announced a Lebanon data center campus representing more than $10 billion in investment, approximately 4,000 construction jobs at peak, and over 300 operational jobs once completed. These are company projections, not independently observed job counts today.",
-            "Meta says it will bear the full cost of energy and water services used by the facility. Its statement is evidence of a commitment, not proof that every promised outcome has happened.",
-            "Read Source M and Source C below. Meta foregrounds investment, jobs, and service-cost commitments. The county ordinance documents a planning decision for unincorporated areas; it is not a finding that Meta has caused a particular harm, and it is not a countywide ban covering every city or town."
-          ],
-          "activity": "Compare the Meta announcement and the actual county ordinance. Identify a projection, a commitment, a documented action, and something neither source proves."
-        },
-        {
-          "title": "Tradeoffs and whose frame wins",
-          "paragraphs": [
-            "Different people may gain or bear burdens in different ways: workers, businesses, residents, utilities, and landowners. A possible concern is not an observed local outcome. Ask what evidence would establish who bears each cost.",
-            "In the chatbot, select a clearly fictional stakeholder lens and test your reasoning. These simulated perspectives are questions to consider, not interviews, quotations, or evidence of what real residents think. Support your final judgment with the named sources.",
-            "If MagicSchool is unavailable, use the workplace example, four source summaries, and chapter notes. Reach your own conclusion, name a benefit and a possible burden, and identify an uncertainty and evidence that could change your mind. Complete the same eight questions and practice sort."
-          ],
-          "activity": "Finish Round 3 with your own judgment. Save Q6-Q8 here at Checkpoint 3, complete the practice sort, then Gather All My Work and submit in Canvas."
+          "activity": "Connect AI to infrastructure. Read Source M and Source C, explain their emphases in MagicSchool, then write Q6-Q8 together below. Use a source detail and an uncertainty in your provisional judgment."
         }
       ],
       "clip": {
@@ -795,10 +777,12 @@ module.exports = {
         "alt": "https://www.cbsnews.com/news/data-centers-60-minutes-transcript/",
         "assigned": "13-minute report within full episode; locate/report preview before class",
         "prompt": "Who presents the costs and the benefits? What claims have independent evidence?",
-        "captions": "Use CBS's article/transcript if playback is restricted."
+        "captions": "Use CBS's article/transcript if playback is restricted.",
+        "optional": true,
+        "instruction": "Watch only if your teacher assigns it today. It replaces part of the investigation; it is not part of the standard 55-minute route."
       },
       "sort": {
-        "prompt": "For a future job, classify each task by who should do it.",
+        "prompt": "Optional extension: compare your proposed AI responsibilities with sample workflows.",
         "options": [
           "AI may handle",
           "AI can assist",
@@ -830,7 +814,9 @@ module.exports = {
             "Person decides",
             "The people affected and accountable should weigh values."
           ]
-        ]
+        ],
+        "optional": true,
+        "sampleClassifications": true
       },
       "questions": [
         {
@@ -839,19 +825,19 @@ module.exports = {
           "pushFurther": "Can a task be automated while the job remains?"
         },
         {
-          "text": "Pick one task that still needs a person and explain why.",
-          "startHere": "Choose judgment or responsibility.",
+          "text": "For your chosen career, name one task where a person should remain responsible. Explain how AI could help and what the person must check.",
+          "startHere": "Use two bullets: career and task; AI help and human checking responsibility.",
           "pushFurther": "What harm could follow if nobody checked?"
         },
         {
-          "text": "Would you put your name on an AI-drafted workplace message? Why or why not?",
-          "startHere": "Describe what you would review.",
-          "pushFurther": "How does accountability shape the decision?"
+          "text": "Identify one unsupported promise in the workplace message. Would you sign it, and what would you verify first?",
+          "startHere": "Name a specific promise and compare it with the approved policy. One or two bullets are enough.",
+          "pushFurther": "Who remains accountable when an AI writes the draft?"
         },
         {
-          "text": "How can the Stanford and Yale findings both be true?",
-          "startHere": "Compare early-career exposed workers with the full workforce.",
-          "pushFurther": "How do their measures differ, and why does an observed pattern alone not prove AI caused it?"
+          "text": "Explain how the Stanford and Yale findings can both be true, and name one conclusion about AI causing employment changes that these findings do not establish.",
+          "startHere": "Use two bullets: compare the groups or measures; state a causal limit.",
+          "pushFurther": "What other evidence would help distinguish an AI effect from other labor-market changes?"
         },
         {
           "text": "Why might the first effect of AI show up in fewer entry-level hires?",
@@ -864,13 +850,13 @@ module.exports = {
           "pushFurther": "Who plans or approves infrastructure, and what would you need to know to trace one specific chat?"
         },
         {
-          "text": "What does Meta emphasize, and what does the county ordinance emphasize? Name one detail from each and say whether you checked the originals or used the provided summaries.",
-          "startHere": "Compare Source M with Source C. Say what you actually read; using the summaries is allowed.",
-          "pushFurther": "What does neither source fully establish?"
+          "text": "What does Meta emphasize, and what does the county ordinance emphasize? Use one detail from each and say whether you used the original pages, the provided source passages, or the summaries.",
+          "startHere": "Use one bullet per source and a short note about what you actually read. A provided passage is original wording; it is not a visit to the original page.",
+          "pushFurther": "What does neither passage fully establish?"
         },
         {
-          "text": "CHECKPOINT: Who benefits and who may bear costs in Boone County? Use a named source, one benefit, one possible burden, and one uncertainty.",
-          "startHere": "Use short bullets. Separate company projections, documented actions, and possible outcomes.",
+          "text": "CHECKPOINT: What is your provisional judgment about AI development in Boone County? Name one benefit, one possible burden, a supporting source, and one uncertainty.",
+          "startHere": "Four brief bullets are enough. Separate projections, documented actions, and possible outcomes.",
           "pushFurther": "What evidence could change your judgment?"
         }
       ],
@@ -903,25 +889,21 @@ module.exports = {
       ],
       "substituteDay": false,
       "navLabels": [
-        "Your job",
-        "Headlines",
-        "Infrastructure",
-        "Boone County",
-        "Your decision"
+        "Your future job",
+        "The headline challenge",
+        "The Boone County decision"
       ],
       "chapterLabels": [
         "ROUND 1 / YOUR FUTURE JOB",
         "ROUND 2 / THE HEADLINE CHALLENGE",
-        "ROUND 3 / THE INFRASTRUCTURE",
-        "ROUND 3 / THE LOCAL EVIDENCE",
-        "ROUND 3 / YOUR JUDGMENT"
+        "ROUND 3 / THE BOONE COUNTY DECISION"
       ],
-      "teacherTiming": "55-minute route: 0-8 introduce the question, demonstrate entry from Canvas, and orient students to the three rounds; 8-18 Round 1 and save Q1-Q3; 18-26 Round 2 and save Q4-Q5; 26-38 Round 3 source investigation; 38-48 save Q6-Q8, complete the practice sort, and review; 48-55 Gather All My Work and submit in Canvas. Source comparison by minute 32, Q8 by minute 45. For 50 minutes, announce RAPID and begin filing at minute 43. The optional 13-minute CBS report replaces investigation time only if deliberately scheduled; do not add it to this route. Use the classroom clock.",
+      "teacherTiming": "55-minute core route: 0-5 introduce the mission and enter the room; 5-15 Round 1 with three career tasks and Q1-Q3; 15-27 Round 2 with the comparison scaffold and Q4-Q5; 27-43 Round 3 with source passages and Q6-Q8; 43-48 review core answers (extensions only if ready); 48-55 Gather All My Work, submit in Canvas, and verify confirmation. At minute 18 use RAPID if a student is still in Round 1; at minute 26 use RAPID if still discussing Round 2. For 50 minutes begin filing at minute 43. Never add the listed 13-minute optional video to this core route: assign it only as an explicitly planned replacement. Honor approved extended-time arrangements; do not use the lunch deadline to override them.",
       "magicSchool": {
         "name": "BeCurrent: Your Job, Your Community",
         "starter": "START",
-        "intro": "Open today's MagicSchool room from Canvas, choose BeCurrent: Your Job, Your Community, and type START. Work independently through three rounds: your future job, competing headlines, and the Boone County decision.",
-        "offline": "If MagicSchool is unavailable, use the fictional workplace message in Chapter 1, the four source summaries, and the background notes. Classify five career tasks, compare the evidence, and answer the same eight questions in your own words. Complete the practice sort and submit through Canvas. No presentation is required.",
+        "intro": "Open the room linked in today's Canvas assignment, choose BeCurrent: Your Job, Your Community, and type START. The three page sections match the three chatbot rounds. Discuss briefly in chat; write your final answers only in the numbered boxes here.",
+        "offline": "MagicSchool unavailable? Use the workplace case, comparison table, original-source passages, and checking notes on this page. Complete the same eight core answers; the extensions are optional. Device or network unavailable? Use the printable AI4 packet, then turn the paper in to your teacher. If you later enter paper answers into Canvas, do so only when your teacher directs; do not duplicate the assignment.",
         "scenario": "YOUR MISSION: What would you trust AI to do in a career you are curious about, and what evidence would you demand about its effects on your community? Choose an example career, not personal information.",
         "saveGroups": [
           [
@@ -942,14 +924,14 @@ module.exports = {
         "saveAfterChapters": [
           0,
           1,
-          4
+          2
         ],
         "evidenceDesks": [
           {
             "id": "research-desk",
             "chapter": 1,
             "title": "Two findings, two measures",
-            "directions": "Read Source S and Source Y. These teacher-prepared summaries paraphrase the dated originals; they are not direct quotations. Compare the population, measure, finding, and limit. Open the originals when possible.",
+            "directions": "Use the comparison table to explain the evidence in your own words. The table and optional checking notes are teacher-prepared paraphrases of dated research, not quotations or live forecasts.",
             "cards": [
               {
                 "id": "s",
@@ -969,13 +951,14 @@ module.exports = {
                 "summary": "The tracker did not find clear evidence of broad AI-related labor-market disruption. Occupational changes and employment and wage comparisons did not show large-scale disruption to date. Some unemployment comparisons were elevated but volatile.",
                 "limit": "An economy-wide finding does not rule out effects for a specific age group, occupation, or person. This is a dated finding, not proof of no future effects."
               }
-            ]
+            ],
+            "comparison": true
           },
           {
             "id": "local-desk",
-            "chapter": 3,
+            "chapter": 2,
             "title": "Company promises and county action",
-            "directions": "Read Source M and Source C. These teacher-prepared summaries paraphrase the originals. Distinguish projections, commitments, documented actions, and possible outcomes. Say honestly whether you opened the originals or used these summaries.",
+            "directions": "Read these short passages in the sources' own words first. For each, choose a word or detail the publisher wants readers to notice and identify what the passage leaves unresolved. Then open the checking notes if useful. You may use the provided passages instead of opening the full originals; say which route you used.",
             "cards": [
               {
                 "id": "m",
@@ -984,7 +967,10 @@ module.exports = {
                 "date": "February 11, 2026",
                 "url": "https://datacenters.atmeta.com/2026/02/hello-lebanon/",
                 "summary": "Meta announced more than $10 billion in investment, approximately 4,000 construction jobs at peak, and over 300 operational jobs once completed. Meta says it will pay full costs for the energy used by its data centers and for water and wastewater service at the Lebanon facility.",
-                "limit": "This company announcement documents projections and commitments, not independently measured job counts or proof that every promised protection has been achieved. Peak construction jobs and ongoing operational jobs are different measures."
+                "limit": "This company announcement documents projections and commitments, not independently measured job counts or proof that every promised protection has been achieved. Peak construction jobs and ongoing operational jobs are different measures.",
+                "excerpt": "approximately 4,000 construction jobs at peak and over 300 operational jobs.",
+                "location": "Investment-and-jobs paragraph, beginning Once completed (paragraph immediately after the campus-size description).",
+                "excerptNote": "Short verbatim excerpt from the company's description of the completed campus. The omitted surrounding sentence describes future support for jobs."
               },
               {
                 "id": "c",
@@ -993,24 +979,85 @@ module.exports = {
                 "date": "Adopted June 15, 2026; one-year moratorium",
                 "url": "https://boonecounty.in.gov/wp-content/uploads/2026/07/Ordinance-2026-08.Moratorium-on-data-centers.pdf",
                 "summary": "The ordinance establishes a one-year pause on new data-center development applications in unincorporated Boone County while planning and zoning are considered. Its stated context includes agriculture, rural character, quality of life, and development impacts.",
-                "limit": "The geographic scope is unincorporated areas, not every city and town. This policy document is evidence of government action and planning concerns, not measured proof of harm at Meta's Lebanon project. Do not infer present legal status beyond this dated record."
+                "limit": "The geographic scope is unincorporated areas, not every city and town. This policy document is evidence of government action and planning concerns, not measured proof of harm at Meta's Lebanon project. Do not infer present legal status beyond this dated record.",
+                "excerpt": "maintains the rural character and quality of life that so many Boone County residents enjoy and cherish",
+                "location": "PDF page 1, third WHEREAS paragraph, where the ordinance quotes the county comprehensive plan.",
+                "excerptNote": "Accessible transcription of the quoted planning goal, visually checked against page 1 of the scanned ordinance. This excerpt is not the entire ordinance."
               }
-            ]
+            ],
+            "primaryFirst": true
           }
+        ],
+        "writeOnce": true,
+        "workplace": "CONSTRUCTED WORKPLACE EXAMPLE - not a real company policy: A customer reports a damaged item. The only approved policy says a staff member must inspect it before deciding on a refund. An AI draft says: We have already approved your full refund, and your replacement is guaranteed tomorrow. Would you sign it? Check the promises against the policy. You do not need to write a replacement message.",
+        "supportedRoute": "You may use short bullets or dictate your own final answers with school-approved speech-to-text or teacher-arranged scribing. Type SUPPORT to start with a prelisted set of three tasks and simpler explanations. The eight core prompts stay the same. If you have an approved extra-time arrangement, note your last saved checkpoint and follow your teacher's continuation plan; a partial draft is not proof of completion.",
+        "glossary": [
+          [
+            "AI-exposed",
+            "A job includes tasks that AI might affect; exposure does not mean the job will disappear."
+          ],
+          [
+            "Benchmark",
+            "A comparison used to judge a result."
+          ],
+          [
+            "Association",
+            "Two patterns occur together; that alone does not show why."
+          ],
+          [
+            "Causation",
+            "Evidence that one thing produces a change in another."
+          ],
+          [
+            "Projection",
+            "An estimate of a future outcome, not a count of what already happened."
+          ],
+          [
+            "Moratorium",
+            "A temporary pause on a specified activity."
+          ]
+        ],
+        "comparison": [
+          [
+            "Who?",
+            "Workers ages 22-25 in more- and less-AI-exposed occupations.",
+            "The broader labor market, with comparisons across occupations and workers."
+          ],
+          [
+            "Measured what?",
+            "Employment relative to same-age workers in less-exposed occupations.",
+            "Occupational changes and employment/wage comparisons."
+          ],
+          [
+            "Finding?",
+            "About a 19% gap for the young exposed group; no widespread economy-wide displacement identified.",
+            "No clear evidence of broad AI-related disruption to date."
+          ],
+          [
+            "Limit?",
+            "Descriptive patterns do not establish how much of the gap AI caused.",
+            "A broad result does not rule out effects on particular groups or people."
+          ]
+        ],
+        "numberExample": "FICTIONAL NUMBER EXAMPLE: If a benchmark predicts 100 positions and the measured number is 81, that is 19% below the benchmark. It does not mean 19% of everyone lost a job. These numbers illustrate the comparison; they are not additional study results.",
+        "extensions": [
+          "Add two more career tasks and explain whether the same supervision rules apply.",
+          "Try the optional practice sort and compare your reasoning with a suggested workflow. Different choices may be defensible when responsibility and risk are explained.",
+          "After saving Q1-Q8, type BONUS for a clearly fictional worker, resident, or utility-planner question. A simulated perspective is not local testimony or evidence."
         ]
       },
       "canvasSteps": [
-        "Open the AI4 BeCurrent lesson and keep it beside the MagicSchool room linked in this assignment. Choose BeCurrent: Your Job, Your Community and type START.",
-        "Work independently through three rounds: classify tasks in a career, compare Stanford and Yale, and investigate the Boone County evidence. Use HELP for support or RAPID when your teacher announces it. Leave private information out; your teacher can read the chat.",
-        "Save your own answers on BeCurrent at three checkpoints: Q1-Q3, Q4-Q5, and Q6-Q8. Read the source cards and open originals when possible. In Q7 state whether you checked the originals or used the provided summaries.",
-        "Complete the five practice choices and correct them. Choose Gather All My Work, copy the complete record, paste into this Canvas Text Entry assignment, click Submit, and verify confirmation before lunch. If you revise, gather and submit again. The chatbot does not submit your work.",
-        "If MagicSchool is unavailable, use the workplace example, source summaries, and background notes on BeCurrent to complete the same questions and sort."
+        "Open AI4 on BeCurrent beside the MagicSchool room linked here. Choose BeCurrent: Your Job, Your Community and type START. The page has the same three rounds as the chatbot.",
+        "Investigate three career tasks, the Stanford/Yale evidence, and the Boone County source passages. Write your own final answers only on BeCurrent at Q1-Q3, Q4-Q5, and Q6-Q8. Most answers can be one or two short bullets; Q8 can use four brief bullets.",
+        "Use HELP or SUPPORT for scaffolding and RESUME 2 or RESUME 3 after an interrupted chat. Use RAPID when your teacher announces it. In Q7 say whether you used original pages, provided source passages, or summaries. Leave private information out; your teacher can read the chat.",
+        "Review all eight core answers. The practice sort, extra tasks, stakeholder question, and video are optional extensions; the video is used only if the teacher assigns it as a replacement. Gather All My Work, copy the current record, paste into Canvas Text Entry, Submit, and verify confirmation. If you revise, gather and submit again.",
+        "If MagicSchool is unavailable, use the on-page evidence and notes. If devices or the network fail, use the printable AI4 packet and turn the paper in to your teacher. Follow any approved extra-time continuation plan."
       ],
       "agenda": [
-        "Before lunch: open AI4 and the MagicSchool room from Canvas. Choose BeCurrent: Your Job, Your Community and type START.",
-        "Investigate your future job, competing headlines, and the Boone County decision independently.",
-        "Save your own answers on BeCurrent at Q1-Q3, Q4-Q5, and Q6-Q8. Name your sources and what you actually checked.",
-        "Complete the practice sort, Gather All My Work, and submit the complete record in Canvas before lunch.",
+        "Before lunch: open AI4 and the MagicSchool room from Canvas; type START.",
+        "Three rounds: three career tasks; the employment evidence; the Boone County decision.",
+        "Write final answers once, on BeCurrent: Q1-Q3, Q4-Q5, then Q6-Q8 together. Use short bullets and named evidence.",
+        "Review the eight core answers, Gather All My Work, and submit in Canvas. Extensions are optional.",
         "After lunch: CNN 10 and News Log."
       ],
       "boardFeature": {
@@ -1032,14 +1079,32 @@ module.exports = {
             "Round 1: your future job. Save Q1-Q3.",
             "Round 2: Stanford and Yale. Save Q4-Q5.",
             "Round 3: Boone County evidence. Save Q6-Q8.",
-            "Practice sort, Gather All My Work, and submit in Canvas."
+            "Review eight core answers, Gather All My Work, and submit. Extensions are optional."
           ],
           "url": "https://jeffandersonlogic.github.io/BeCurrent/ai/block-04.html",
           "linkLabel": "Open AI4"
         }
       ],
-      "homeAnnouncement": "Today: AI4 - What AI Changes. Investigate your future job and Boone County in MagicSchool. Save at three checkpoints and submit in Canvas before lunch. After lunch: CNN 10 and News Log.",
-      "boardHomeworkDue": "before lunch today"
+      "homeAnnouncement": "Today: AI4 - What AI Changes. Three MagicSchool rounds, three career tasks, and eight short answers written once on BeCurrent. Gather and submit in Canvas; extensions are optional. After lunch: CNN 10 and News Log.",
+      "boardHomeworkDue": "before lunch today",
+      "responseAnchors": true,
+      "responsePlacements": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5,
+          6,
+          7
+        ]
+      ],
+      "reviewed": "2026-11-29"
     },
     {
       "n": 5,

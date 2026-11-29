@@ -18,6 +18,8 @@
   const optional=el=>el.dataset.optional==='true';
   const requiredSlots=slots.filter(el=>!optional(el));
   const requiredEvidence=evidence.filter(el=>!optional(el));
+  const requiredSorts=sorts.filter(el=>!optional(el));
+  const anchor=el=>el.dataset.anchor||el.id;
   let editVersion=0;
   const workChecklist=document.getElementById('work-checklist')||document.createElement('ul');
   if(!workChecklist.id){
@@ -88,13 +90,13 @@
   }
   function updateProgress(){
     const parts=[];
-    if(sorts.length)parts.push({label:'Practice selections',started:sorts.some(el=>el.value),ready:sorts.every(el=>el.value),target:sorts.find(el=>!el.value)||sorts[0]});
+    if(requiredSorts.length)parts.push({label:'Practice selections',started:requiredSorts.some(el=>el.value),ready:requiredSorts.every(el=>el.value),target:requiredSorts.find(el=>!el.value)||requiredSorts[0]});
     if(requiredEvidence.length)parts.push({label:'Results notebook',started:requiredEvidence.some(el=>el.value.trim()),ready:requiredEvidence.every(el=>el.value.trim()),target:requiredEvidence.find(el=>!el.value.trim())||requiredEvidence[0]});
     requiredSlots.forEach(el=>parts.push({label:el.dataset.label||el.dataset.slot,started:!!el.value.trim(),ready:!!el.value.trim(),target:el}));
     const done=parts.filter(p=>p.started).length,total=parts.length;
     document.querySelectorAll('[data-work-progress]').forEach(el=>el.textContent=done+' of '+total+' investigation parts started');
     workChecklist.replaceChildren();
-    parts.forEach(p=>{const li=document.createElement('li'),a=document.createElement('a');a.href='#'+p.target.id;a.textContent=p.label+': '+(p.ready?'draft recorded — review before submitting':p.started?'partly recorded':'not started');li.append(a);workChecklist.append(li)});
+    parts.forEach(p=>{const li=document.createElement('li'),a=document.createElement('a');a.href='#'+anchor(p.target);a.textContent=p.label+': '+(p.ready?'draft recorded — review before submitting':p.started?'partly recorded':'not started');li.append(a);workChecklist.append(li)});
   }
   updateProgress();
 
@@ -104,17 +106,21 @@
     sorts.forEach(el=>{
       const right=el.value===el.dataset.correct;if(right)correct++;
       const feedback=document.querySelector('[data-sort-feedback="'+el.dataset.sort+'"]');
+      if(el.dataset.suggested==='true'){
+        if(feedback){feedback.hidden=false;feedback.textContent='Your proposal: '+(el.value||'not selected')+'. One suggested workflow: '+el.dataset.correct+'. '+(el.dataset.explanation||'')+' A different arrangement can be defensible when supervision and risk are explained.';el.setAttribute('aria-describedby',feedback.id);}
+        return;
+      }
       if(feedback){feedback.hidden=false;feedback.textContent=(right?'Correct. ':el.value?'Try again. ':'Choose an answer. ')+(el.dataset.explanation||'This statement belongs with '+el.dataset.correct+'.');el.setAttribute('aria-describedby',feedback.id);}
     });
     const f=document.getElementById('sort-feedback');
-    if(f)f.textContent=correct+' of '+sorts.length+' correct. '+(correct===sorts.length?'You have it.':'Use the background and sources, then try again. This is practice, not a grade.');
+    if(f)f.textContent=sorts.every(el=>el.dataset.suggested==='true')?'These are sample workflows, not a score. Compare responsibility, supervision, and risk; this extension is optional.':correct+' of '+sorts.length+' correct. '+(correct===sorts.length?'You have it.':'Use the background and sources, then try again. This is practice, not a grade.');
   });
 
   function gather(){
     const records=[];
     let ord=1;
     const sortPrompt=body.dataset.sortPrompt||'Sort each statement about Congress into House, Senate, or Both.';
-    if(sorts.length)records.push({ord:String(ord++).padStart(2,'0'),id:body.dataset.sortSlot||'chamber-sort',label:body.dataset.sortLabel||'Congress: House and Senate sort',prompt:sortPrompt,text:sorts.some(el=>el.value)?sortText():'',confidence:''});
+    if(sorts.length&&(requiredSorts.length||sorts.some(el=>el.value)))records.push({ord:String(ord++).padStart(2,'0'),id:body.dataset.sortSlot||'chamber-sort',label:body.dataset.sortLabel||'Congress: House and Senate sort',prompt:sortPrompt,text:sorts.some(el=>el.value)?sortText():'',confidence:''});
     if(evidence.length)records.push({ord:String(ord++).padStart(2,'0'),id:'results-notebook',label:'2026 results notebook',prompt:'Record sourced outcomes, stages, check time, baseline, and uncertainty.',text:evidence.some(el=>el.value.trim())?evidence.filter(el=>!optional(el)||el.value.trim()).map(el=>el.dataset.evidence+': '+(el.value.trim()||'(not recorded)')).join('\n'):'',confidence:''});
     slots.filter(el=>!optional(el)||el.value.trim()).forEach(el=>{
       records.push({ord:String(ord++).padStart(2,'0'),id:el.dataset.slot,label:el.dataset.label||el.dataset.slot,prompt:el.dataset.prompt||'',text:el.value||'',confidence:''});
@@ -131,7 +137,7 @@
   }
   function missingWork(){
     const missing=[];
-    if(sorts.some(el=>!el.value))missing.push({label:'Practice: choose an answer for each statement',target:sorts.find(el=>!el.value)});
+    if(requiredSorts.some(el=>!el.value))missing.push({label:'Practice: choose an answer for each statement',target:requiredSorts.find(el=>!el.value)});
     requiredEvidence.filter(el=>!el.value.trim()).forEach(el=>missing.push({label:'Results notebook: '+el.dataset.evidence,target:el}));
     requiredSlots.filter(el=>!el.value.trim()).forEach(el=>missing.push({label:el.dataset.label||el.dataset.slot,target:el}));
     return missing;
@@ -143,7 +149,7 @@
     if(missing.length){
       status.append(document.createTextNode(' Review these missing parts:'));
       const ul=document.createElement('ul');
-      missing.forEach(item=>{const li=document.createElement('li'),a=document.createElement('a');a.href='#'+item.target.id;a.textContent=item.label;li.append(a);ul.append(li)});
+      missing.forEach(item=>{const li=document.createElement('li'),a=document.createElement('a');a.href='#'+anchor(item.target);a.textContent=item.label;li.append(a);ul.append(li)});
       status.append(ul);
     }else status.append(document.createTextNode(' Draft fields are filled. Check your facts, evidence, and explanation before submitting.'));
     status.append(document.createTextNode(' Paste into the assigned Canvas Text Entry and submit there. BeCurrent does not submit for you.'));

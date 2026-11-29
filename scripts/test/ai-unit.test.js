@@ -42,6 +42,29 @@ for(const q of ai4Topic.questions)assert(prompt.includes(q.text),'prompt and stu
 for(const card of ai4Topic.magicSchool.evidenceDesks.flatMap(d=>d.cards))assert(prompt.includes(card.url));
 assert.match(pages['teacher/ai-topic-04-os.html'],/id="bot-instructions"/);
 assert.doesNotMatch(pages['teacher/ai-topic-04-os.html'],/Show CIVIX first|revised AI3 chatbot instructions/);
+assert.strictEqual([...ai4.matchAll(/data-student-chapter/g)].length,3,'AI4 page matches three chatbot rounds');
+assert.strictEqual([...ai4.matchAll(/data-student-nav/g)].length,3);
+assert(ai4.indexOf('id="ai-q6"')>ai4.indexOf('id="chapter-3"'));
+assert(ai4.indexOf('id="ai-q8"')<ai4.indexOf('data-save-checkpoint="3"'));
+assert.doesNotMatch(ai4,/Copy your own answers once|Assigned viewing/);
+assert.match(ai4,/id="workplace-case"/);
+assert.match(ai4,/id="ai-answer-7" tabindex="-1"/);
+assert.match(ai4,/data-anchor="ai-answer-7"/);
+assert.strictEqual([...ai4.matchAll(/data-optional="true"/g)].length,5,'all AI4 practice choices are optional');
+assert(ai4.indexOf('id="ai4-extensions"')>ai4.indexOf('id="gather-work"'),'extensions follow core filing');
+for(const card of ai4Topic.magicSchool.evidenceDesks[1].cards){
+ assert(card.excerpt&&card.location,'local sources have actual wording and locators');
+ assert(ai4.includes(card.excerpt),'original wording appears on the page');
+}
+assert.match(prompt,/RESUME 2:/);
+assert.match(prompt,/RESUME 3:/);
+assert.match(prompt,/SUPPORT:/);
+assert.match(prompt,/STUDENT-REPORTED EVIDENCE/);
+assert.match(prompt,/Do not reject it merely because/);
+const paper=pages['ai/print-topic-04.html'];
+assert.strictEqual([...paper.matchAll(/class="paper-answer"/g)].length,8);
+assert.match(paper,/Turn this packet in to your teacher/);
+assert.doesNotMatch(paper,/data-slot=|id="gather-work"/,'paper route does not pretend to save online');
 assert.strictEqual(unit.meta.code,'AI');
 assert.strictEqual(unit.meta.renderer,'ai-investigation');
 assert.strictEqual(unit.topics.length,4);
