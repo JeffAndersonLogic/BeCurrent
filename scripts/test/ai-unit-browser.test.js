@@ -103,6 +103,29 @@ const calendar=require('../lib/semester-calendar');
   await page.goto(root+'/ai/block-03.html');
   await page.setViewportSize({width:390,height:844});
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),'AI3 source cards fit mobile');
+  // Check rendered colors, including source cards nested in dark feature panels.
+  // Layout-only checks did not catch pale inherited text on the ivory cards.
+  for(const width of [390,1365]){
+   await page.setViewportSize({width,height:900});
+   for(let n=2;n<=5;n++){
+    await page.goto(root+'/ai/block-0'+n+'.html');
+    await page.locator('.ai-reading details,details.ai-reading,.ai-response details').evaluateAll(es=>es.forEach(e=>e.open=true));
+    const contrast=await page.evaluate(()=>{
+     const rgb=s=>s.match(/[\d.]+/g).map(Number);
+     const lum=c=>c.slice(0,3).map(v=>{v/=255;return v<=0.04045?v/12.92:((v+0.055)/1.055)**2.4}).reduce((sum,v,i)=>sum+v*[0.2126,0.7152,0.0722][i],0);
+     const nodes=[...document.querySelectorAll('.ai-reading p,.ai-reading strong,.ai-reading a,.ai-reading h4,.ai-reading blockquote,.ai-sort .ai-eyebrow,.ai-sort select,.ai-response details p')].filter(el=>el.getClientRects().length);
+     return {count:nodes.length,failures:nodes.flatMap(el=>{
+      let bg=el;
+      while(bg&&rgb(getComputedStyle(bg).backgroundColor)[3]===0)bg=bg.parentElement;
+      const fgLum=lum(rgb(getComputedStyle(el).color)),bgLum=lum(rgb(getComputedStyle(bg||document.body).backgroundColor));
+      const ratio=(Math.max(fgLum,bgLum)+0.05)/(Math.min(fgLum,bgLum)+0.05);
+      return ratio>=4.5?[]:[{text:el.textContent.trim().slice(0,75),ratio}];
+     })};
+    });
+    assert(contrast.count>0,'AI'+n+' has rendered reading text to check');
+    assert.deepStrictEqual(contrast.failures,[],'AI'+n+' reading text meets 4.5:1 contrast at '+width+'px');
+   }
+  }
   await page.goto(root+'/docs/canvas/ai-unit-calendar.html');
   const events=calendar.events;
   const count=events.length+events.filter(e=>e.kind!=='video').length+events.filter(e=>e.also).length;
