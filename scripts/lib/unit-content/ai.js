@@ -710,7 +710,7 @@ module.exports = {
       "subtitle": "Jobs, power lines, and Lebanon",
       "skill": "Causation and Framing",
       "question": "Who benefits from AI, and who absorbs its costs?",
-      "hook": "An AI answer starts on your phone. How does it connect to a construction site in Lebanon, Indiana?",
+      "hook": "AI feels digital. What physical infrastructure does it need, and what choices does that create for Boone County?",
       "overview": "Investigate independently with BeCurrent: Your Job, Your Community in MagicSchool. Test AI at work, compare two research findings, and weigh the benefits and possible burdens of data centers in Boone County. Save your own eight answers at three checkpoints.",
       "learningTargets": [
         {
@@ -1000,7 +1000,7 @@ module.exports = {
         ]
       },
       "canvasSteps": [
-        "Open the AI4 BeCurrent lesson and keep it beside the MagicSchool room linked in this assignment. Choose BeCurrent: Your Job, Your Community and type START. The teacher must add the actual room join link here before class.",
+        "Open the AI4 BeCurrent lesson and keep it beside the MagicSchool room linked in this assignment. Choose BeCurrent: Your Job, Your Community and type START.",
         "Work independently through three rounds: classify tasks in a career, compare Stanford and Yale, and investigate the Boone County evidence. Use HELP for support or RAPID when your teacher announces it. Leave private information out; your teacher can read the chat.",
         "Save your own answers on BeCurrent at three checkpoints: Q1-Q3, Q4-Q5, and Q6-Q8. Read the source cards and open originals when possible. In Q7 state whether you checked the originals or used the provided summaries.",
         "Complete the five practice choices and correct them. Choose Gather All My Work, copy the complete record, paste into this Canvas Text Entry assignment, click Submit, and verify confirmation before lunch. If you revise, gather and submit again. The chatbot does not submit your work.",
