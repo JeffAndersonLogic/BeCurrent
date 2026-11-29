@@ -22,6 +22,26 @@ assert.deepStrictEqual([...ai3.matchAll(/data-opening-video="(\d)"/g)].map(x=>x[
 assert(ai3.indexOf('id="opening-videos"')<ai3.indexOf('id="student-flow"'));
 for(const id of ['mkbKUJRmnK4','7KqrfwGeCko','5VVgDQRIuBo','QvRZuHQBTps','wxEpPin8MWw','MtEe3NJnqQs'])assert(ai3.includes('watch?v='+id));
 assert.match(pages['teacher/ai-topic-03-os.html'],/filing at minute 48/);
+// AI4's three rounds reuse saved response IDs and place each checkpoint after
+// its actual answers, without inheriting AI3's courtroom-specific directions.
+const ai4=pages['ai/block-04.html'];
+assert.deepStrictEqual([...ai4.matchAll(/data-slot="(ai-q\d)"/g)].map(x=>x[1]),Array.from({length:8},(_,i)=>'ai-q'+(i+1)));
+assert.strictEqual([...ai4.matchAll(/data-save-checkpoint=/g)].length,3);
+for(const [n,last,next] of [[1,3,4],[2,5,6],[3,8,null]]){
+ const checkpoint=ai4.indexOf('data-save-checkpoint="'+n+'"');
+ assert(checkpoint>ai4.indexOf('id="ai-q'+last+'"'),'checkpoint follows its final response');
+ if(next)assert(checkpoint<ai4.indexOf('id="ai-q'+next+'"'),'checkpoint precedes the next group');
+}
+for(const id of ['research-desk','local-desk','source-s','source-y','source-m','source-c'])assert(ai4.includes('id="'+id+'"'));
+assert.doesNotMatch(ai4,/court record|fictional school notice|CANVAS LINK ONLY/);
+assert.doesNotMatch(ai4,/2026\/06\/15\/19190/,'use the actual ordinance, not the unrelated county article body');
+assert.match(ai4,/does not establish that MagicSchool uses Meta servers/);
+const prompt=pages['docs/ai-unit/AI4-MagicSchool-Chatbot-Prompt.txt'];
+const ai4Topic=unit.topics.find(t=>t.n===4);
+for(const q of ai4Topic.questions)assert(prompt.includes(q.text),'prompt and student question wording agree');
+for(const card of ai4Topic.magicSchool.evidenceDesks.flatMap(d=>d.cards))assert(prompt.includes(card.url));
+assert.match(pages['teacher/ai-topic-04-os.html'],/id="bot-instructions"/);
+assert.doesNotMatch(pages['teacher/ai-topic-04-os.html'],/Show CIVIX first|revised AI3 chatbot instructions/);
 assert.strictEqual(unit.meta.code,'AI');
 assert.strictEqual(unit.meta.renderer,'ai-investigation');
 assert.strictEqual(unit.topics.length,4);

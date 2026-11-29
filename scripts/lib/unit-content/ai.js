@@ -711,7 +711,7 @@ module.exports = {
       "skill": "Causation and Framing",
       "question": "Who benefits from AI, and who absorbs its costs?",
       "hook": "An AI answer starts on your phone. How does it connect to a construction site in Lebanon, Indiana?",
-      "overview": "Break a job into tasks, compare what Stanford and Yale actually found, then investigate Meta's data center project right here in Boone County.",
+      "overview": "Investigate independently with BeCurrent: Your Job, Your Community in MagicSchool. Test AI at work, compare two research findings, and weigh the benefits and possible burdens of data centers in Boone County. Save your own eight answers at three checkpoints.",
       "learningTargets": [
         {
           "skill": "Causation",
@@ -744,42 +744,47 @@ module.exports = {
         {
           "title": "A job is made of tasks",
           "paragraphs": [
-            "AI may automate parts of a job, assist with others, and leave people responsible for judgment, relationships, and accountability. Saying 'AI replaces the job' often skips this important distinction.",
-            "Choose a job you may someday do. Name five tasks and decide which need a person, which AI might assist, and which may be automated."
+            "A job is made of tasks. AI might automate some, assist with others, and leave people responsible for judgment, relationships, and accountability. A task being technically possible does not make it appropriate to automate.",
+            "Choose a career you are curious about; this is not a prediction about your future. List five tasks and classify them as AI may handle, AI can assist, or Person decides. Explain one choice and who checks the work.",
+            "CONSTRUCTED WORKPLACE EXAMPLE - not a real company policy: A customer reports a damaged item. The only approved policy says a staff member must inspect it before deciding on a refund. An AI draft says: We have already approved your full refund, and your replacement is guaranteed tomorrow. Would you sign it? Check the promises against the policy. You do not need to write a replacement message."
           ],
-          "activity": "Do not treat what a system can produce as the same thing as what it should be trusted to decide."
+          "activity": "In MagicSchool, choose a career, classify five tasks, and inspect the fictional workplace message. Save Q1-Q3 here at Checkpoint 1, then type NEXT in the chat."
         },
         {
           "title": "Two headlines, two measures",
           "paragraphs": [
             "Stanford's August 2026 update found that employment for workers ages 22–25 in highly AI-exposed occupations was about 19% below the level expected if it had kept pace with similar-aged workers in less-exposed occupations. This is a relative employment gap, not 19% of the entire workforce losing jobs.",
-            "Yale's October 2026 labor market tracker did not find clear evidence of broad AI-related disruption across the economy. Both studies can be true because they examine different groups and measures."
+            "Yale's October 2026 labor market tracker did not find clear evidence of broad AI-related disruption across the economy. Both studies can be true because they examine different groups and measures.",
+            "Stanford describes these as descriptive patterns, not causal estimates: its data alone cannot establish how much of the gap AI caused. Yale finding no clear broad disruption does not mean nobody has been affected. Read the dated source summaries below; they are not live forecasts."
           ],
-          "activity": "Ask what each headline counts, compared with what, and over which period."
+          "activity": "Compare Source S and Source Y below. In the chat, explain what each measures and test a misleading headline. Save Q4-Q5 here at Checkpoint 2, then type NEXT."
         },
         {
           "title": "The cloud needs a building",
           "paragraphs": [
             "AI requests are processed by chips and servers in physical facilities. Those data centers need electricity, cooling, networking, land, and people. The environmental impact depends on the facility and grid.",
-            "A chatbot reply is digital to you, but not costless or placeless."
+            "A chatbot reply is digital to you, but not costless or placeless.",
+            "This is an industry connection, not a route map for your own message. The lesson does not establish that MagicSchool uses Meta servers or that your chat is processed at the Lebanon campus."
           ],
-          "activity": "Trace: model demand -> data center -> electricity / cooling -> local decisions."
+          "activity": "Begin Round 3: explain how chatbot use creates demand for computing, electricity, cooling, and land. Treat Lebanon as an infrastructure case study; do not claim your message travels there."
         },
         {
           "title": "A field in Lebanon, Indiana",
           "paragraphs": [
-            "In February 2026 Meta announced a Lebanon AI data center campus valued at more than $10 billion, with about 4,000 construction workers at peak and about 300 permanent operational jobs. These are company projections, not independently observed counts today.",
-            "Meta says it will bear the full cost of energy and water services used by the facility. Its statement is evidence of a commitment, not proof that every promised outcome has happened."
+            "In February 2026 Meta announced a Lebanon data center campus representing more than $10 billion in investment, approximately 4,000 construction jobs at peak, and over 300 operational jobs once completed. These are company projections, not independently observed job counts today.",
+            "Meta says it will bear the full cost of energy and water services used by the facility. Its statement is evidence of a commitment, not proof that every promised outcome has happened.",
+            "Read Source M and Source C below. Meta foregrounds investment, jobs, and service-cost commitments. The county ordinance documents a planning decision for unincorporated areas; it is not a finding that Meta has caused a particular harm, and it is not a countywide ban covering every city or town."
           ],
-          "activity": "Distinguish temporary construction work from permanent jobs and claimed protections."
+          "activity": "Compare the Meta announcement and the actual county ordinance. Identify a projection, a commitment, a documented action, and something neither source proves."
         },
         {
           "title": "Tradeoffs and whose frame wins",
           "paragraphs": [
-            "Boone County announced a temporary moratorium on new data centers in unincorporated county areas, while the Lebanon project was already moving forward. Policy choices about land and utility systems affect different people.",
-            "Compare a Meta company announcement with a separate local reporting or government source. Name what each foregrounds and what still needs to be checked."
+            "Different people may gain or bear burdens in different ways: workers, businesses, residents, utilities, and landowners. A possible concern is not an observed local outcome. Ask what evidence would establish who bears each cost.",
+            "In the chatbot, select a clearly fictional stakeholder lens and test your reasoning. These simulated perspectives are questions to consider, not interviews, quotations, or evidence of what real residents think. Support your final judgment with the named sources.",
+            "If MagicSchool is unavailable, use the workplace example, four source summaries, and chapter notes. Reach your own conclusion, name a benefit and a possible burden, and identify an uncertainty and evidence that could change your mind. Complete the same eight questions and practice sort."
           ],
-          "activity": "Construct a claim with one benefit, one potential burden, and a source for each."
+          "activity": "Finish Round 3 with your own judgment. Save Q6-Q8 here at Checkpoint 3, complete the practice sort, then Gather All My Work and submit in Canvas."
         }
       ],
       "clip": {
@@ -846,7 +851,7 @@ module.exports = {
         {
           "text": "How can the Stanford and Yale findings both be true?",
           "startHere": "Compare early-career exposed workers with the full workforce.",
-          "pushFurther": "What does each study measure?"
+          "pushFurther": "How do their measures differ, and why does an observed pattern alone not prove AI caused it?"
         },
         {
           "text": "Why might the first effect of AI show up in fewer entry-level hires?",
@@ -854,18 +859,18 @@ module.exports = {
           "pushFurther": "What other factors could affect hiring?"
         },
         {
-          "text": "Trace the chain from a chatbot response to the Lebanon site.",
-          "startHere": "Name computing, electricity, and land.",
-          "pushFurther": "Include who approves or builds infrastructure."
+          "text": "Explain how chatbot use creates demand for data centers, and how the Lebanon project illustrates the infrastructure involved.",
+          "startHere": "Connect computing with electricity, cooling, and land. Lebanon is an example, not a proven destination for your chat.",
+          "pushFurther": "Who plans or approves infrastructure, and what would you need to know to trace one specific chat?"
         },
         {
-          "text": "What does Meta emphasize, and what does local reporting emphasize?",
-          "startHere": "Name one fact from each.",
+          "text": "What does Meta emphasize, and what does the county ordinance emphasize? Name one detail from each and say whether you checked the originals or used the provided summaries.",
+          "startHere": "Compare Source M with Source C. Say what you actually read; using the summaries is allowed.",
           "pushFurther": "What does neither source fully establish?"
         },
         {
-          "text": "CHECKPOINT: Who benefits and who pays in Boone County? Name one fact and one uncertainty.",
-          "startHere": "Explain your view with a source.",
+          "text": "CHECKPOINT: Who benefits and who may bear costs in Boone County? Use a named source, one benefit, one possible burden, and one uncertainty.",
+          "startHere": "Use short bullets. Separate company projections, documented actions, and possible outcomes.",
           "pushFurther": "What evidence could change your judgment?"
         }
       ],
@@ -873,11 +878,11 @@ module.exports = {
         {
           "name": "Stanford Digital Economy Lab, August 2026",
           "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/",
-          "note": "Relative 19% employment gap for some young workers, not economy-wide job loss."
+          "note": "Relative employment gap among some young workers; descriptive patterns, not proof of AI causation."
         },
         {
           "name": "Yale Budget Lab, October 2026",
-          "url": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/?tab=current-update",
+          "url": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
           "note": "No clear evidence of broad economy-wide disruption to date."
         },
         {
@@ -886,9 +891,9 @@ module.exports = {
           "note": "Company projections and commitments."
         },
         {
-          "name": "Boone County government moratorium",
-          "url": "https://boonecounty.in.gov/2026/06/15/19190/",
-          "note": "June 2026 county action."
+          "name": "Boone County Ordinance 2026-08",
+          "url": "https://boonecounty.in.gov/wp-content/uploads/2026/07/Ordinance-2026-08.Moratorium-on-data-centers.pdf",
+          "note": "Dated primary government record; unincorporated-area development moratorium, not proof of local harms."
         },
         {
           "name": "CBS 60 Minutes: the Data Center Uproar",
@@ -896,7 +901,145 @@ module.exports = {
           "note": "September 2026 national reporting on local disputes."
         }
       ],
-      "substituteDay": false
+      "substituteDay": false,
+      "navLabels": [
+        "Your job",
+        "Headlines",
+        "Infrastructure",
+        "Boone County",
+        "Your decision"
+      ],
+      "chapterLabels": [
+        "ROUND 1 / YOUR FUTURE JOB",
+        "ROUND 2 / THE HEADLINE CHALLENGE",
+        "ROUND 3 / THE INFRASTRUCTURE",
+        "ROUND 3 / THE LOCAL EVIDENCE",
+        "ROUND 3 / YOUR JUDGMENT"
+      ],
+      "teacherTiming": "55-minute route: 0-8 introduce the question, demonstrate entry from Canvas, and orient students to the three rounds; 8-18 Round 1 and save Q1-Q3; 18-26 Round 2 and save Q4-Q5; 26-38 Round 3 source investigation; 38-48 save Q6-Q8, complete the practice sort, and review; 48-55 Gather All My Work and submit in Canvas. Source comparison by minute 32, Q8 by minute 45. For 50 minutes, announce RAPID and begin filing at minute 43. The optional 13-minute CBS report replaces investigation time only if deliberately scheduled; do not add it to this route. Use the classroom clock.",
+      "magicSchool": {
+        "name": "BeCurrent: Your Job, Your Community",
+        "starter": "START",
+        "intro": "Open today's MagicSchool room from Canvas, choose BeCurrent: Your Job, Your Community, and type START. Work independently through three rounds: your future job, competing headlines, and the Boone County decision.",
+        "offline": "If MagicSchool is unavailable, use the fictional workplace message in Chapter 1, the four source summaries, and the background notes. Classify five career tasks, compare the evidence, and answer the same eight questions in your own words. Complete the practice sort and submit through Canvas. No presentation is required.",
+        "scenario": "YOUR MISSION: What would you trust AI to do in a career you are curious about, and what evidence would you demand about its effects on your community? Choose an example career, not personal information.",
+        "saveGroups": [
+          [
+            1,
+            2,
+            3
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            6,
+            7,
+            8
+          ]
+        ],
+        "saveAfterChapters": [
+          0,
+          1,
+          4
+        ],
+        "evidenceDesks": [
+          {
+            "id": "research-desk",
+            "chapter": 1,
+            "title": "Two findings, two measures",
+            "directions": "Read Source S and Source Y. These teacher-prepared summaries paraphrase the dated originals; they are not direct quotations. Compare the population, measure, finding, and limit. Open the originals when possible.",
+            "cards": [
+              {
+                "id": "s",
+                "title": "Young workers and AI-exposed occupations",
+                "author": "Stanford Digital Economy Lab",
+                "date": "August 12, 2026; data through June 2026",
+                "url": "https://digitaleconomy.stanford.edu/news/canariesaug26/",
+                "summary": "Employment among ages 22-25 in highly AI-exposed occupations was about 19% below the level expected if it had kept pace with same-age workers in less-exposed occupations. The adjustment appeared mainly through reduced hiring rather than more separations. The researchers did not find widespread economy-wide displacement.",
+                "limit": "These are descriptive patterns, not causal estimates. The gap is not 19% of all workers losing jobs, and the study alone cannot establish how much AI caused."
+              },
+              {
+                "id": "y",
+                "title": "AI Labor Market Tracker",
+                "author": "The Budget Lab at Yale",
+                "date": "October 14, 2026; September 2026 labor-market data",
+                "url": "https://interactives.budgetlab.yale.edu/tools/ai-labor-market-tracker/",
+                "summary": "The tracker did not find clear evidence of broad AI-related labor-market disruption. Occupational changes and employment and wage comparisons did not show large-scale disruption to date. Some unemployment comparisons were elevated but volatile.",
+                "limit": "An economy-wide finding does not rule out effects for a specific age group, occupation, or person. This is a dated finding, not proof of no future effects."
+              }
+            ]
+          },
+          {
+            "id": "local-desk",
+            "chapter": 3,
+            "title": "Company promises and county action",
+            "directions": "Read Source M and Source C. These teacher-prepared summaries paraphrase the originals. Distinguish projections, commitments, documented actions, and possible outcomes. Say honestly whether you opened the originals or used these summaries.",
+            "cards": [
+              {
+                "id": "m",
+                "title": "Hello, Lebanon!",
+                "author": "Meta Data Centers",
+                "date": "February 11, 2026",
+                "url": "https://datacenters.atmeta.com/2026/02/hello-lebanon/",
+                "summary": "Meta announced more than $10 billion in investment, approximately 4,000 construction jobs at peak, and over 300 operational jobs once completed. Meta says it will pay full costs for the energy used by its data centers and for water and wastewater service at the Lebanon facility.",
+                "limit": "This company announcement documents projections and commitments, not independently measured job counts or proof that every promised protection has been achieved. Peak construction jobs and ongoing operational jobs are different measures."
+              },
+              {
+                "id": "c",
+                "title": "Ordinance 2026-08: Development Moratorium on Data Centers",
+                "author": "Boone County Board of Commissioners",
+                "date": "Adopted June 15, 2026; one-year moratorium",
+                "url": "https://boonecounty.in.gov/wp-content/uploads/2026/07/Ordinance-2026-08.Moratorium-on-data-centers.pdf",
+                "summary": "The ordinance establishes a one-year pause on new data-center development applications in unincorporated Boone County while planning and zoning are considered. Its stated context includes agriculture, rural character, quality of life, and development impacts.",
+                "limit": "The geographic scope is unincorporated areas, not every city and town. This policy document is evidence of government action and planning concerns, not measured proof of harm at Meta's Lebanon project. Do not infer present legal status beyond this dated record."
+              }
+            ]
+          }
+        ]
+      },
+      "canvasSteps": [
+        "Open the AI4 BeCurrent lesson and keep it beside the MagicSchool room linked in this assignment. Choose BeCurrent: Your Job, Your Community and type START. The teacher must add the actual room join link here before class.",
+        "Work independently through three rounds: classify tasks in a career, compare Stanford and Yale, and investigate the Boone County evidence. Use HELP for support or RAPID when your teacher announces it. Leave private information out; your teacher can read the chat.",
+        "Save your own answers on BeCurrent at three checkpoints: Q1-Q3, Q4-Q5, and Q6-Q8. Read the source cards and open originals when possible. In Q7 state whether you checked the originals or used the provided summaries.",
+        "Complete the five practice choices and correct them. Choose Gather All My Work, copy the complete record, paste into this Canvas Text Entry assignment, click Submit, and verify confirmation before lunch. If you revise, gather and submit again. The chatbot does not submit your work.",
+        "If MagicSchool is unavailable, use the workplace example, source summaries, and background notes on BeCurrent to complete the same questions and sort."
+      ],
+      "agenda": [
+        "Before lunch: open AI4 and the MagicSchool room from Canvas. Choose BeCurrent: Your Job, Your Community and type START.",
+        "Investigate your future job, competing headlines, and the Boone County decision independently.",
+        "Save your own answers on BeCurrent at Q1-Q3, Q4-Q5, and Q6-Q8. Name your sources and what you actually checked.",
+        "Complete the practice sort, Gather All My Work, and submit the complete record in Canvas before lunch.",
+        "After lunch: CNN 10 and News Log."
+      ],
+      "boardFeature": {
+        "kicker": "Today's MagicSchool investigation",
+        "headline": "Your Job, Your Community",
+        "line": "Three rounds. Your future work. Competing evidence. A local decision.",
+        "logoLabel": "Built with",
+        "logo": "assets/images/partners/magicschool-logo.png",
+        "logoAlt": "MagicSchool",
+        "logoWidth": 792,
+        "logoHeight": 96
+      },
+      "boardSlides": [
+        {
+          "kicker": "Before lunch / independent investigation",
+          "title": "Your Job, Your Community",
+          "bullets": [
+            "Open the MagicSchool room from Canvas and type START.",
+            "Round 1: your future job. Save Q1-Q3.",
+            "Round 2: Stanford and Yale. Save Q4-Q5.",
+            "Round 3: Boone County evidence. Save Q6-Q8.",
+            "Practice sort, Gather All My Work, and submit in Canvas."
+          ],
+          "url": "https://jeffandersonlogic.github.io/BeCurrent/ai/block-04.html",
+          "linkLabel": "Open AI4"
+        }
+      ],
+      "homeAnnouncement": "Today: AI4 - What AI Changes. Investigate your future job and Boone County in MagicSchool. Save at three checkpoints and submit in Canvas before lunch. After lunch: CNN 10 and News Log.",
+      "boardHomeworkDue": "before lunch today"
     },
     {
       "n": 5,
@@ -1154,3 +1297,7 @@ module.exports = {
     }
   ]
 };
+
+// AI4 setup and prompt share the same sources and questions as the student lesson.
+const ai4 = module.exports.topics.find(t => t.n === 4);
+ai4.chatbot = require("../ai4-chatbot")(ai4);

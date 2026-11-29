@@ -142,7 +142,7 @@ Watch the teacher-selected introduction, then investigate three AI cases indepen
 
 **Skill:** Causation and Framing. **Question:** Who benefits from AI, and who absorbs its costs?.
 
-Break a job into tasks, compare what Stanford and Yale actually found, then investigate Meta's data center project right here in Boone County.
+Investigate independently with BeCurrent: Your Job, Your Community in MagicSchool. Test AI at work, compare two research findings, and weigh the benefits and possible burdens of data centers in Boone County. Save your own eight answers at three checkpoints.
 
 **Learning targets**
 - I can trace AI activity through computers and local infrastructure.
@@ -155,11 +155,11 @@ Break a job into tasks, compare what Stanford and Yale actually found, then inve
 - I can identify a tradeoff with a named source and an uncertainty.
 
 **Chapters**
-- 1. A job is made of tasks: Do not treat what a system can produce as the same thing as what it should be trusted to decide.
-- 2. Two headlines, two measures: Ask what each headline counts, compared with what, and over which period.
-- 3. The cloud needs a building: Trace: model demand -> data center -> electricity / cooling -> local decisions.
-- 4. A field in Lebanon, Indiana: Distinguish temporary construction work from permanent jobs and claimed protections.
-- 5. Tradeoffs and whose frame wins: Construct a claim with one benefit, one potential burden, and a source for each.
+- 1. A job is made of tasks: In MagicSchool, choose a career, classify five tasks, and inspect the fictional workplace message. Save Q1-Q3 here at Checkpoint 1, then type NEXT in the chat.
+- 2. Two headlines, two measures: Compare Source S and Source Y below. In the chat, explain what each measures and test a misleading headline. Save Q4-Q5 here at Checkpoint 2, then type NEXT.
+- 3. The cloud needs a building: Begin Round 3: explain how chatbot use creates demand for computing, electricity, cooling, and land. Treat Lebanon as an infrastructure case study; do not claim your message travels there.
+- 4. A field in Lebanon, Indiana: Compare the Meta announcement and the actual county ordinance. Identify a projection, a commitment, a documented action, and something neither source proves.
+- 5. Tradeoffs and whose frame wins: Finish Round 3 with your own judgment. Save Q6-Q8 here at Checkpoint 3, complete the practice sort, then Gather All My Work and submit in Canvas.
 
 **Eight answer prompts**
 1. Why is it better to ask which tasks will change before which jobs disappear?
@@ -173,18 +173,18 @@ Break a job into tasks, compare what Stanford and Yale actually found, then inve
    - PUSH FURTHER: How does accountability shape the decision?
 4. How can the Stanford and Yale findings both be true?
    - START HERE: Compare early-career exposed workers with the full workforce.
-   - PUSH FURTHER: What does each study measure?
+   - PUSH FURTHER: How do their measures differ, and why does an observed pattern alone not prove AI caused it?
 5. Why might the first effect of AI show up in fewer entry-level hires?
    - START HERE: Think about openings versus layoffs.
    - PUSH FURTHER: What other factors could affect hiring?
-6. Trace the chain from a chatbot response to the Lebanon site.
-   - START HERE: Name computing, electricity, and land.
-   - PUSH FURTHER: Include who approves or builds infrastructure.
-7. What does Meta emphasize, and what does local reporting emphasize?
-   - START HERE: Name one fact from each.
+6. Explain how chatbot use creates demand for data centers, and how the Lebanon project illustrates the infrastructure involved.
+   - START HERE: Connect computing with electricity, cooling, and land. Lebanon is an example, not a proven destination for your chat.
+   - PUSH FURTHER: Who plans or approves infrastructure, and what would you need to know to trace one specific chat?
+7. What does Meta emphasize, and what does the county ordinance emphasize? Name one detail from each and say whether you checked the originals or used the provided summaries.
+   - START HERE: Compare Source M with Source C. Say what you actually read; using the summaries is allowed.
    - PUSH FURTHER: What does neither source fully establish?
-8. CHECKPOINT: Who benefits and who pays in Boone County? Name one fact and one uncertainty.
-   - START HERE: Explain your view with a source.
+8. CHECKPOINT: Who benefits and who may bear costs in Boone County? Use a named source, one benefit, one possible burden, and one uncertainty.
+   - START HERE: Use short bullets. Separate company projections, documented actions, and possible outcomes.
    - PUSH FURTHER: What evidence could change your judgment?
 
 **Submission:** eight short responses plus practice classification, copied through Gather All My Work into Canvas Text Entry. Student writing is not stored on GitHub.

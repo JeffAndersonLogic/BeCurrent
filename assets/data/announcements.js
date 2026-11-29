@@ -1457,14 +1457,30 @@ window.BECURRENT_ANNOUNCEMENTS = {
         }
       ],
       "homework": "Finish and submit AI4 - What AI Changes in Canvas.",
-      "note": "Break a job into tasks, compare what Stanford and Yale actually found, then investigate Meta's data center project right here in Boone County.",
+      "homeworkDue": "before lunch today",
+      "note": "Investigate independently with BeCurrent: Your Job, Your Community in MagicSchool. Test AI at work, compare two research findings, and weigh the benefits and possible burdens of data centers in Boone County. Save your own eight answers at three checkpoints.",
       "doNow": "Who benefits from AI, and who absorbs its costs?",
       "agenda": [
-        "Open AI4 - What AI Changes and follow the five chapters in order.",
-        "Read the background and complete the practice sort.",
-        "Answer all eight private questions, then Gather All My Work.",
-        "Paste the complete record into the matching Canvas Text Entry assignment and submit before lunch.",
-        "After lunch: CNN 10 and the News Log."
+        "Before lunch: open AI4 and the MagicSchool room from Canvas. Choose BeCurrent: Your Job, Your Community and type START.",
+        "Investigate your future job, competing headlines, and the Boone County decision independently.",
+        "Save your own answers on BeCurrent at Q1-Q3, Q4-Q5, and Q6-Q8. Name your sources and what you actually checked.",
+        "Complete the practice sort, Gather All My Work, and submit the complete record in Canvas before lunch.",
+        "After lunch: CNN 10 and News Log."
+      ],
+      "slides": [
+        {
+          "kicker": "Before lunch / independent investigation",
+          "title": "Your Job, Your Community",
+          "bullets": [
+            "Open the MagicSchool room from Canvas and type START.",
+            "Round 1: your future job. Save Q1-Q3.",
+            "Round 2: Stanford and Yale. Save Q4-Q5.",
+            "Round 3: Boone County evidence. Save Q6-Q8.",
+            "Practice sort, Gather All My Work, and submit in Canvas."
+          ],
+          "url": "https://jeffandersonlogic.github.io/BeCurrent/ai/block-04.html",
+          "linkLabel": "Open AI4"
+        }
       ]
     },
     {
