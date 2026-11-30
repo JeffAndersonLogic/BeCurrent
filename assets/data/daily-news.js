@@ -1,49 +1,33 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-11-27",
+  reviewed: "2026-11-30",
   lead: {
-    category: "World / International",
-    headline: "Canada's Supreme Court largely upholds a Quebec ban on religious symbols for public servants",
-    dek: "The 2019 law, known as Bill 21, bans religious symbols — including Muslim headscarves, Sikh turbans, Jewish skullcaps and Christian crosses — for workers covered by it.",
-    source: "PBS News",
-    published: "November 27, 2026",
-    url: "https://www.pbs.org/newshour/world/canadas-supreme-court-largely-upholds-a-quebec-ban-on-religious-symbols-for-public-servants",
-    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/11/2025-05-08T054341Z_1602210090_RC2L8EAOKWJO_RTRMADP_3_CANADA-COURT-2-1024x683.jpg",
-    imageCredit: "Image: PBS News",
-    imageCreditUrl: "https://www.pbs.org/newshour/world/canadas-supreme-court-largely-upholds-a-quebec-ban-on-religious-symbols-for-public-servants"
+    category: "Technology",
+    headline: "Could today's AI data centers become tomorrow's abandoned eyesores?",
+    dek: "Experts and local communities are raising concerns about who pays to decommission and tear down data center campuses if the technology moves on or developers go bankrupt.",
+    source: "NPR",
+    published: "November 30, 2026",
+    url: "https://www.npr.org/2026/11/30/nx-s1-6022346/ai-data-centers-bankrupt",
+    image: "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/4032x2268+0+0/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F9c%2F76%2Fd714afcd4881b6170ebe18edc74e%2Fgettyimages-2292054951.jpg",
+    imageCredit: "Image: NPR",
+    imageCreditUrl: "https://www.npr.org/2026/11/30/nx-s1-6022346/ai-data-centers-bankrupt"
   },
   wire: [
     {
-      category: "U.S. / National",
-      headline: "Pregnant inmate escapes in prison SUV after stop at Whataburger",
-      dek: "Rebecca Taylor, who was not restrained because of her pregnancy, slid into the front seat of the transport vehicle and drove away.",
-      source: "CBS News",
-      published: "November 27, 2026",
-      url: "https://www.cbsnews.com/news/pregnant-prisoner-escapes-corrections-vehicle-new-mexico/"
+      category: "Technology",
+      headline: "College Board says hackers likely used AI to access student accounts",
+      dek: "The SAT administrator said hackers likely used AI tools to get into systems students use to open accounts and apply for financial aid, accessing names and emails of some users.",
+      source: "NPR",
+      published: "November 29, 2026",
+      url: "https://www.npr.org/2026/11/29/nx-s1-6057155/college-board-hackers-ai-access-student-accounts"
     },
     {
-      category: "Climate / Environment",
-      headline: "Powerful Thanksgiving storm causes flooding, power outages",
-      dek: "The storm hammered sections of the East Coast with torrential rain, high winds and flooding, knocking out power to hundreds of thousands of customers.",
+      category: "Science / Environment",
+      headline: "Los Angeles to unveil world's largest wildlife crossing",
+      dek: "The world's largest wildlife crossing is officially opening next week over one of the busiest Los Angeles freeways.",
       source: "CBS News",
-      published: "November 27, 2026",
-      url: "https://www.cbsnews.com/news/thanksgiving-day-storm-northeast-midwest-flooding-power-outages/"
-    },
-    {
-      category: "World / International",
-      headline: "25-year sentence sought for former chef who aided 14 suicides",
-      dek: "Kenneth Law pleaded guilty earlier this year to aiding 14 suicides in Canada, but he has admitted to selling his so-called suicide kits globally.",
-      source: "CBS News",
-      published: "November 27, 2026",
-      url: "https://www.cbsnews.com/news/former-chef-kennth-law-poison-suicides-prosecutors-seek-25-years/"
-    },
-    {
-      category: "World / Security",
-      headline: "Trump says he's giving Iran \"a chance to be smart\"",
-      dek: "President Trump says victory over Iran will come \"whenever I want it,\" but he",
-      source: "CBS News",
-      published: "November 27, 2026",
-      url: "https://www.cbsnews.com/live-updates/iran-war-trump-us-threats-diplomacy-strait-of-hormuz/"
+      published: "November 29, 2026",
+      url: "https://www.cbsnews.com/video/los-angeles-to-unveil-worlds-largest-wildlife-crossing/"
     }
   ]
 };
