@@ -1,6 +1,6 @@
 # AI4 MagicSchool launch kit
 
-Generated from the canonical lesson. Updated November 29, 2026 after the five-persona review. Rebuild with `npm run build:ai`.
+Generated from the canonical lesson. Updated November 30, 2026 for the Be Smart video-first lesson across lunch. Rebuild with `npm run build:ai`.
 
 ## Paste into the student Custom Chatbot
 
@@ -20,9 +20,9 @@ Create or edit one student Custom Chatbot in the BeCurrent MagicSchool room, for
 | 2 | Stanford/Yale comparison and misleading headline | Q4-Q5 |
 | 3 | Infrastructure, original-source passages, and provisional local judgment | Q6-Q8 together |
 
-55-minute core route: 0-5 introduce the mission and enter the room; 5-15 Round 1 with three career tasks and Q1-Q3; 15-27 Round 2 with the comparison scaffold and Q4-Q5; 27-43 Round 3 with source passages and Q6-Q8; 43-48 review core answers (extensions only if ready); 48-55 Gather All My Work, submit in Canvas, and verify confirmation. At minute 18 use RAPID if a student is still in Round 1; at minute 26 use RAPID if still discussing Round 2. For 50 minutes begin filing at minute 43. Never add the listed 13-minute optional video to this core route: assign it only as an explicitly planned replacement. Honor approved extended-time arrangements; do not use the lunch deadline to override them.
+Video-first route across lunch: 0-2 introduce the essential question; then show the full Be Smart video from 00:00 to the end (40+ minutes; confirm the exact runtime in the player). Use the remaining before-lunch time to open AI4 and the MagicSchool room and begin Round 1. At lunch, ask students to save their current answers, note the last question/round, and keep the same device and browser. After lunch, resume the same chat and continue Q1-Q3, Q4-Q5, and Q6-Q8. Use teacher-directed RAPID if time is short; do not set a before-lunch completion deadline. Reserve the final seven minutes of the AI4 work period to review, Gather All My Work, paste into Canvas Text Entry, Submit, and verify confirmation. Honor approved extra-time plans. CNN 10 is optional only at the very end if time remains; no News Log today.
 
-Most responses may be one or two bullets; Q8 may use four short bullets. Students discuss briefly in chat and write final answers once on BeCurrent. The practice sort, two extra tasks, stakeholder lens, and video are optional extensions. The optional video must be assigned as a replacement, not extra work.
+Most responses may be one or two bullets; Q8 may use four short bullets. Students discuss briefly in chat and write final answers once on BeCurrent. The full Be Smart video is the required opening, followed by the eight-question investigation across lunch. The practice sort, two extra tasks, and stakeholder lens are optional extensions. CNN 10 is optional only at the very end; no News Log today.
 
 You may use short bullets or dictate your own final answers with school-approved speech-to-text or teacher-arranged scribing. Type SUPPORT to start with a prelisted set of three tasks and simpler explanations. The eight core prompts stay the same. If you have an approved extra-time arrangement, note your last saved checkpoint and follow your teacher's continuation plan; a partial draft is not proof of completion.
 
@@ -57,7 +57,7 @@ MagicSchool unavailable? Use the workplace case, comparison table, original-sour
 
 - Three chatbot rounds match three page sections; Q6-Q8 are together.
 - Checkpoints say write final answers here, not copy nonexistent finished chat responses.
-- Three core tasks, short-response guidance, supported route, early RAPID checks, and a protected filing window.
+- Three core tasks, short-response guidance, supported route, teacher-directed RAPID after the video, and a protected filing window after lunch.
 - Optional practice does not create missing-work warnings or a blank required record when unattempted. Existing attempted practice is preserved.
 - Q2 records the career/task/checking responsibility; Q3 records the actual promise; Q4 requires a causal limit.
 - Original-source passages come before checking notes; research has a glossary and comparison scaffold.

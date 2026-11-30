@@ -45,11 +45,7 @@ function boardDays(unit){return events.map(e=>{
  if(e.kind==='ai-exam')Object.assign(day,{note:'AI unit assessment in Canvas. Review materials remain on BeCurrent; questions and answers stay in Canvas.',agenda:['Open Canvas when instructed.','Complete and submit the AI Unit Exam.','Check your submission confirmation.'],homework:'No additional AI assignment.',homeAnnouncement:day.homeAnnouncement+'Complete the AI assessment in Canvas.'});
  if(e.kind==='final-review')Object.assign(day,{note:'Traditional semester final exam on Wednesday, December 16. No final project.',agenda:['Open the semester final exam study guide.','Review News Literacy, Social Media, Iran at War, Midterms and Artificial Intelligence.','Practice explaining claims, evidence, cause and effect, source limits and competing perspectives.','Identify weak areas and ask questions before December 16.'],homework:'Finish your final exam study guide and study for December 16.',homeAnnouncement:day.homeAnnouncement+'Prepare for the traditional final on December 16; no final project.'});
  if(e.kind==='final-exam')Object.assign(day,{note:'Traditional semester final exam today. No final project.',agenda:['Follow the teacher’s final exam directions.','Complete the traditional semester final exam.','Check that your exam is turned in before leaving.'],homework:'No final project.',homeAnnouncement:day.homeAnnouncement+'Traditional semester final today. No final project.'});
- if(e.date==='2026-11-30')day.slides=[...(day.slides||[]),{
-  kicker:'After lunch',title:'CNN 10 and News Log',
-  bullets:['Watch CNN 10.','Then open The Desk and work on your News Log.'],
-  url:'https://jeffandersonlogic.github.io/BeCurrent/daily/index.html',linkLabel:'Open The Desk'
- }];
+
  return day;
 });}
 module.exports={events,breaks,video,nova,boardDays,displayTitle};

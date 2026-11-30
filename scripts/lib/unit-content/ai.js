@@ -711,7 +711,7 @@ module.exports = {
       "skill": "Causation and Framing",
       "question": "Who benefits from AI, and who absorbs its costs?",
       "hook": "AI feels digital. What physical infrastructure does it need, and what choices does that create for Boone County?",
-      "overview": "Three rounds in MagicSchool: investigate three career tasks, compare employment evidence, and make a provisional judgment about Boone County. Write your own eight short answers on this page at three checkpoints. Optional extensions come after the core work.",
+      "overview": "Start with Be Smart: The Real Cost of AI Will Shock You, the full 40-plus-minute overview. Then investigate careers, employment evidence, and Boone County in MagicSchool. Begin after the video, save your place at lunch, and continue afterward. Write eight short answers once on BeCurrent, then submit in Canvas. CNN 10 is optional at the very end.",
       "learningTargets": [
         {
           "skill": "Causation",
@@ -769,18 +769,7 @@ module.exports = {
           "activity": "Connect AI to infrastructure. Read Source M and Source C, explain their emphases in MagicSchool, then write Q6-Q8 together below. Use a source detail and an uncertainty in your provisional judgment."
         }
       ],
-      "clip": {
-        "title": "60 Minutes | The Data Center Uproar (optional topical replacement)",
-        "source": "CBS 60 Minutes",
-        "date": "2026-09-20",
-        "url": "https://www.cbsnews.com/video/60minutes-2026-09-20/",
-        "alt": "https://www.cbsnews.com/news/data-centers-60-minutes-transcript/",
-        "assigned": "13-minute report within full episode; locate/report preview before class",
-        "prompt": "Who presents the costs and the benefits? What claims have independent evidence?",
-        "captions": "Use CBS's article/transcript if playback is restricted.",
-        "optional": true,
-        "instruction": "Watch only if your teacher assigns it today. It replaces part of the investigation; it is not part of the standard 55-minute route."
-      },
+      "clip": null,
       "sort": {
         "prompt": "Optional extension: compare your proposed AI responsibilities with sample workflows.",
         "options": [
@@ -882,9 +871,9 @@ module.exports = {
           "note": "Dated primary government record; unincorporated-area development moratorium, not proof of local harms."
         },
         {
-          "name": "CBS 60 Minutes: the Data Center Uproar",
-          "url": "https://www.cbsnews.com/news/data-centers-60-minutes-transcript/",
-          "note": "September 2026 national reporting on local disputes."
+          "name": "Be Smart: The Real Cost of AI Will Shock You",
+          "url": "https://www.youtube.com/watch?v=YgoiujmwLKI",
+          "note": "October 22, 2026. Required full opening video; use the chapter guide to revisit claims. National examples do not by themselves establish effects in Boone County."
         }
       ],
       "substituteDay": false,
@@ -898,11 +887,11 @@ module.exports = {
         "ROUND 2 / THE HEADLINE CHALLENGE",
         "ROUND 3 / THE BOONE COUNTY DECISION"
       ],
-      "teacherTiming": "55-minute core route: 0-5 introduce the mission and enter the room; 5-15 Round 1 with three career tasks and Q1-Q3; 15-27 Round 2 with the comparison scaffold and Q4-Q5; 27-43 Round 3 with source passages and Q6-Q8; 43-48 review core answers (extensions only if ready); 48-55 Gather All My Work, submit in Canvas, and verify confirmation. At minute 18 use RAPID if a student is still in Round 1; at minute 26 use RAPID if still discussing Round 2. For 50 minutes begin filing at minute 43. Never add the listed 13-minute optional video to this core route: assign it only as an explicitly planned replacement. Honor approved extended-time arrangements; do not use the lunch deadline to override them.",
+      "teacherTiming": "Video-first route across lunch: 0-2 introduce the essential question; then show the full Be Smart video from 00:00 to the end (40+ minutes; confirm the exact runtime in the player). Use the remaining before-lunch time to open AI4 and the MagicSchool room and begin Round 1. At lunch, ask students to save their current answers, note the last question/round, and keep the same device and browser. After lunch, resume the same chat and continue Q1-Q3, Q4-Q5, and Q6-Q8. Use teacher-directed RAPID if time is short; do not set a before-lunch completion deadline. Reserve the final seven minutes of the AI4 work period to review, Gather All My Work, paste into Canvas Text Entry, Submit, and verify confirmation. Honor approved extra-time plans. CNN 10 is optional only at the very end if time remains; no News Log today.",
       "magicSchool": {
         "name": "BeCurrent: Your Job, Your Community",
         "starter": "START",
-        "intro": "Open the room linked in today's Canvas assignment, choose BeCurrent: Your Job, Your Community, and type START. The three page sections match the three chatbot rounds. Discuss briefly in chat; write your final answers only in the numbered boxes here.",
+        "intro": "After the full Be Smart video, open the room linked in today’s Canvas assignment, choose BeCurrent: Your Job, Your Community, and type START. Begin before lunch and continue afterward. Keep the same chat and BeCurrent page open. The three page sections match the three chatbot rounds. Discuss briefly in chat; write final answers only in the numbered boxes here.",
         "offline": "MagicSchool unavailable? Use the workplace case, comparison table, original-source passages, and checking notes on this page. Complete the same eight core answers; the extensions are optional. Device or network unavailable? Use the printable AI4 packet, then turn the paper in to your teacher. If you later enter paper answers into Canvas, do so only when your teacher directs; do not duplicate the assignment.",
         "scenario": "YOUR MISSION: What would you trust AI to do in a career you are curious about, and what evidence would you demand about its effects on your community? Choose an example career, not personal information.",
         "saveGroups": [
@@ -1044,49 +1033,69 @@ module.exports = {
           "Add two more career tasks and explain whether the same supervision rules apply.",
           "Try the optional practice sort and compare your reasoning with a suggested workflow. Different choices may be defensible when responsibility and risk are explained.",
           "After saving Q1-Q8, type BONUS for a clearly fictional worker, resident, or utility-planner question. A simulated perspective is not local testimony or evidence."
-        ]
+        ],
+        "lunchRecovery": "At lunch, save what you have written, note your current round and last question, and return to the same device and browser. After lunch, continue the same chat. If the chat restarts, use RESUME 2 after Q1-Q3 or RESUME 3 after Q1-Q5; otherwise tell the bot where you stopped. Do not clear your saved answers."
       },
       "canvasSteps": [
-        "Open AI4 on BeCurrent beside the MagicSchool room linked here. Choose BeCurrent: Your Job, Your Community and type START. The page has the same three rounds as the chatbot.",
-        "Investigate three career tasks, the Stanford/Yale evidence, and the Boone County source passages. Write your own final answers only on BeCurrent at Q1-Q3, Q4-Q5, and Q6-Q8. Most answers can be one or two short bullets; Q8 can use four brief bullets.",
-        "Use HELP or SUPPORT for scaffolding and RESUME 2 or RESUME 3 after an interrupted chat. Use RAPID when your teacher announces it. In Q7 say whether you used original pages, provided source passages, or summaries. Leave private information out; your teacher can read the chat.",
-        "Review all eight core answers. The practice sort, extra tasks, stakeholder question, and video are optional extensions; the video is used only if the teacher assigns it as a replacement. Gather All My Work, copy the current record, paste into Canvas Text Entry, Submit, and verify confirmation. If you revise, gather and submit again.",
-        "If MagicSchool is unavailable, use the on-page evidence and notes. If devices or the network fail, use the printable AI4 packet and turn the paper in to your teacher. Follow any approved extra-time continuation plan."
+        "Watch the full Be Smart video, The Real Cost of AI Will Shock You, from the beginning. Use the viewing cues on AI4; there is no separate video worksheet.",
+        "After the video, open AI4 on BeCurrent beside the existing MagicSchool room linked in this Canvas assignment. Choose BeCurrent: Your Job, Your Community and type START. Begin with the time left before lunch.",
+        "Work through three rounds: your future job (Q1-Q3), the Stanford/Yale headline challenge (Q4-Q5), and the Boone County decision (Q6-Q8). Write final answers once, in the eight numbered boxes on BeCurrent. Most answers can be one or two short bullets; Q8 can use four brief bullets.",
+        "At lunch, save what you have written, note your current round and last question, and return to the same device and browser. After lunch, continue the same chat. If the chat restarts, use RESUME 2 after Q1-Q3 or RESUME 3 after Q1-Q5; otherwise tell the bot where you stopped. Do not clear your saved answers.",
+        "Use HELP or SUPPORT for scaffolding and RAPID only when your teacher announces it. In Q7, identify whether you used original pages, provided source passages, or summaries. Leave private information out; your teacher can read the chat.",
+        "After lunch, finish and review all eight core answers. Gather All My Work, copy the current record, paste into Canvas Text Entry, click Submit, and verify confirmation. If you revise, gather and submit again. The chat alone is not your submission. Follow your approved extra-time plan.",
+        "CNN 10 is optional at the very end if time remains, after the AI4 work. No News Log is required today. The practice sort, extra career tasks, and stakeholder question are optional extensions.",
+        "If MagicSchool is unavailable, use the on-page evidence and notes for the same eight questions. If devices or the network fail, use the printable AI4 packet and turn the paper in to your teacher."
       ],
       "agenda": [
-        "Before lunch: open AI4 and the MagicSchool room from Canvas; type START.",
-        "Three rounds: three career tasks; the employment evidence; the Boone County decision.",
-        "Write final answers once, on BeCurrent: Q1-Q3, Q4-Q5, then Q6-Q8 together. Use short bullets and named evidence.",
-        "Review the eight core answers, Gather All My Work, and submit in Canvas. Extensions are optional.",
-        "After lunch: CNN 10 and News Log."
+        "Start with Be Smart: The Real Cost of AI Will Shock You. Watch the complete video.",
+        "After the video: open AI4 and the MagicSchool room from Canvas; type START and begin Round 1.",
+        "At lunch: save your answers and note your place. After lunch: resume the same investigation.",
+        "Complete Q1-Q3, Q4-Q5, and Q6-Q8 on BeCurrent. Gather All My Work and submit in Canvas.",
+        "At the very end only: optional CNN 10 if time remains. No News Log today."
       ],
       "boardFeature": {
-        "kicker": "Today's MagicSchool investigation",
-        "headline": "Your Job, Your Community",
-        "line": "Three rounds. Your future work. Competing evidence. A local decision.",
-        "logoLabel": "Built with",
-        "logo": "assets/images/partners/magicschool-logo.png",
-        "logoAlt": "MagicSchool",
-        "logoWidth": 792,
-        "logoHeight": 96
+        "kicker": "Today / video first, then investigate",
+        "headline": "The Real Cost of AI",
+        "line": "Be Smart overview. MagicSchool across lunch. Eight answers. Optional CNN 10 at the end."
       },
       "boardSlides": [
         {
-          "kicker": "Before lunch / independent investigation",
+          "kicker": "Start here / class video",
+          "title": "The Real Cost of AI Will Shock You",
+          "bullets": [
+            "Watch the complete Be Smart video from the beginning.",
+            "Notice electricity, water, jobs, and local community tradeoffs.",
+            "No separate video worksheet. Begin MagicSchool after the video."
+          ],
+          "url": "https://www.youtube.com/watch?v=YgoiujmwLKI",
+          "linkLabel": "Watch Be Smart"
+        },
+        {
+          "kicker": "After the video / continue across lunch",
           "title": "Your Job, Your Community",
           "bullets": [
             "Open the MagicSchool room from Canvas and type START.",
-            "Round 1: your future job. Save Q1-Q3.",
-            "Round 2: Stanford and Yale. Save Q4-Q5.",
-            "Round 3: Boone County evidence. Save Q6-Q8.",
-            "Review eight core answers, Gather All My Work, and submit. Extensions are optional."
+            "Round 1: career tasks, Q1-Q3. Round 2: research, Q4-Q5.",
+            "Save your place at lunch. Resume the same chat afterward.",
+            "Round 3: Boone County, Q6-Q8. Gather and submit all eight answers in Canvas."
           ],
           "url": "https://jeffandersonlogic.github.io/BeCurrent/ai/block-04.html",
           "linkLabel": "Open AI4"
+        },
+        {
+          "kicker": "Optional / very end only",
+          "title": "CNN 10 if time remains",
+          "bullets": [
+            "Finish the AI4 investigation and Canvas submission first.",
+            "CNN 10 is an optional closing activity.",
+            "No News Log is required today."
+          ],
+          "url": "https://www.cnn.com/cnn10",
+          "linkLabel": "Open today’s CNN 10"
         }
       ],
-      "homeAnnouncement": "Today: AI4 - What AI Changes. Three MagicSchool rounds, three career tasks, and eight short answers written once on BeCurrent. Gather and submit in Canvas; extensions are optional. After lunch: CNN 10 and News Log.",
-      "boardHomeworkDue": "before lunch today",
+      "homeAnnouncement": "Today: AI4 - What AI Changes. Start with the full Be Smart video, The Real Cost of AI Will Shock You. Begin MagicSchool after the video and continue after lunch. Complete eight answers on BeCurrent and submit in Canvas. CNN 10 is optional at the very end; no News Log today.",
+      "boardHomeworkDue": "by the end of class today (or your approved extra-time plan)",
       "responseAnchors": true,
       "responsePlacements": [
         [
@@ -1104,7 +1113,85 @@ module.exports = {
           7
         ]
       ],
-      "reviewed": "2026-11-29"
+      "reviewed": "2026-11-29",
+      "openingVideos": [
+        {
+          "title": "The Real Cost of AI Will Shock You",
+          "source": "Be Smart / PBS Digital Studios",
+          "date": "2026-10-22",
+          "duration": "40+ minutes / full video",
+          "url": "https://www.youtube.com/watch?v=YgoiujmwLKI",
+          "prompt": "How do electricity, cooling water, land, jobs, and community decisions connect to AI? Notice who benefits, who may pay, and which claims need checking.",
+          "note": "Watch from 00:00 to the end. These are viewing cues, not extra written questions. Use YouTube captions as needed. The eight-question investigation follows the video.",
+          "chapters": [
+            [
+              "00:00",
+              "Introduction"
+            ],
+            [
+              "02:20",
+              "The scale of the problem"
+            ],
+            [
+              "03:35",
+              "Computers and energy: the history"
+            ],
+            [
+              "04:57",
+              "Koomey’s law and computing efficiency"
+            ],
+            [
+              "06:38",
+              "How much electricity does AI use?"
+            ],
+            [
+              "09:12",
+              "AI and the Jevons paradox"
+            ],
+            [
+              "11:06",
+              "How data centers get electricity"
+            ],
+            [
+              "13:00",
+              "Building a power plant"
+            ],
+            [
+              "18:05",
+              "Measuring carbon emissions"
+            ],
+            [
+              "22:33",
+              "Heat and the water-bottle claim"
+            ],
+            [
+              "25:22",
+              "How much water is too much?"
+            ],
+            [
+              "29:55",
+              "The promise that AI will fix everything"
+            ],
+            [
+              "31:39",
+              "Living next to a data center"
+            ],
+            [
+              "34:00",
+              "Tax breaks, jobs, and other impacts"
+            ],
+            [
+              "37:52",
+              "Does it have to be built this way?"
+            ]
+          ]
+        }
+      ],
+      "openingVideoLabel": "START HERE / BE SMART OVERVIEW",
+      "openingVideoIntro": "Watch the complete Be Smart video together first. Then open AI4 beside the MagicSchool room linked in Canvas. Begin the investigation with the time left before lunch and resume it after lunch. No separate video worksheet is required.",
+      "afterLunch": "After lunch: resume the same MagicSchool investigation and finish Q1-Q8. CNN 10 is optional at the very end, after the AI4 work; no News Log is required today.",
+      "boardHomework": "Complete and submit the eight AI4 answers in Canvas after the investigation. Follow your approved extra-time plan.",
+      "showLead": false
     },
     {
       "n": 5,

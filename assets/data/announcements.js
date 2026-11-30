@@ -1456,40 +1456,51 @@ window.BECURRENT_ANNOUNCEMENTS = {
           "label": "Framing"
         }
       ],
-      "homework": "Finish and submit AI4 - What AI Changes in Canvas.",
-      "homeworkDue": "before lunch today",
-      "note": "Three rounds in MagicSchool: investigate three career tasks, compare employment evidence, and make a provisional judgment about Boone County. Write your own eight short answers on this page at three checkpoints. Optional extensions come after the core work.",
+      "homework": "Complete and submit the eight AI4 answers in Canvas after the investigation. Follow your approved extra-time plan.",
+      "homeworkDue": "by the end of class today (or your approved extra-time plan)",
+      "note": "Start with Be Smart: The Real Cost of AI Will Shock You, the full 40-plus-minute overview. Then investigate careers, employment evidence, and Boone County in MagicSchool. Begin after the video, save your place at lunch, and continue afterward. Write eight short answers once on BeCurrent, then submit in Canvas. CNN 10 is optional at the very end.",
       "doNow": "Who benefits from AI, and who absorbs its costs?",
       "agenda": [
-        "Before lunch: open AI4 and the MagicSchool room from Canvas; type START.",
-        "Three rounds: three career tasks; the employment evidence; the Boone County decision.",
-        "Write final answers once, on BeCurrent: Q1-Q3, Q4-Q5, then Q6-Q8 together. Use short bullets and named evidence.",
-        "Review the eight core answers, Gather All My Work, and submit in Canvas. Extensions are optional.",
-        "After lunch: CNN 10 and News Log."
+        "Start with Be Smart: The Real Cost of AI Will Shock You. Watch the complete video.",
+        "After the video: open AI4 and the MagicSchool room from Canvas; type START and begin Round 1.",
+        "At lunch: save your answers and note your place. After lunch: resume the same investigation.",
+        "Complete Q1-Q3, Q4-Q5, and Q6-Q8 on BeCurrent. Gather All My Work and submit in Canvas.",
+        "At the very end only: optional CNN 10 if time remains. No News Log today."
       ],
       "slides": [
         {
-          "kicker": "Before lunch / independent investigation",
+          "kicker": "Start here / class video",
+          "title": "The Real Cost of AI Will Shock You",
+          "bullets": [
+            "Watch the complete Be Smart video from the beginning.",
+            "Notice electricity, water, jobs, and local community tradeoffs.",
+            "No separate video worksheet. Begin MagicSchool after the video."
+          ],
+          "url": "https://www.youtube.com/watch?v=YgoiujmwLKI",
+          "linkLabel": "Watch Be Smart"
+        },
+        {
+          "kicker": "After the video / continue across lunch",
           "title": "Your Job, Your Community",
           "bullets": [
             "Open the MagicSchool room from Canvas and type START.",
-            "Round 1: your future job. Save Q1-Q3.",
-            "Round 2: Stanford and Yale. Save Q4-Q5.",
-            "Round 3: Boone County evidence. Save Q6-Q8.",
-            "Review eight core answers, Gather All My Work, and submit. Extensions are optional."
+            "Round 1: career tasks, Q1-Q3. Round 2: research, Q4-Q5.",
+            "Save your place at lunch. Resume the same chat afterward.",
+            "Round 3: Boone County, Q6-Q8. Gather and submit all eight answers in Canvas."
           ],
           "url": "https://jeffandersonlogic.github.io/BeCurrent/ai/block-04.html",
           "linkLabel": "Open AI4"
         },
         {
-          "kicker": "After lunch",
-          "title": "CNN 10 and News Log",
+          "kicker": "Optional / very end only",
+          "title": "CNN 10 if time remains",
           "bullets": [
-            "Watch CNN 10.",
-            "Then open The Desk and work on your News Log."
+            "Finish the AI4 investigation and Canvas submission first.",
+            "CNN 10 is an optional closing activity.",
+            "No News Log is required today."
           ],
-          "url": "https://jeffandersonlogic.github.io/BeCurrent/daily/index.html",
-          "linkLabel": "Open The Desk"
+          "url": "https://www.cnn.com/cnn10",
+          "linkLabel": "Open today’s CNN 10"
         }
       ]
     },

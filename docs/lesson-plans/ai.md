@@ -142,7 +142,11 @@ Watch the teacher-selected introduction, then investigate three AI cases indepen
 
 **Skill:** Causation and Framing. **Question:** Who benefits from AI, and who absorbs its costs?.
 
-Three rounds in MagicSchool: investigate three career tasks, compare employment evidence, and make a provisional judgment about Boone County. Write your own eight short answers on this page at three checkpoints. Optional extensions come after the core work.
+Start with Be Smart: The Real Cost of AI Will Shock You, the full 40-plus-minute overview. Then investigate careers, employment evidence, and Boone County in MagicSchool. Begin after the video, save your place at lunch, and continue afterward. Write eight short answers once on BeCurrent, then submit in Canvas. CNN 10 is optional at the very end.
+
+**Opening video:** [The Real Cost of AI Will Shock You](https://www.youtube.com/watch?v=YgoiujmwLKI). Full video first, no separate worksheet.
+
+**Pacing:** Video-first route across lunch: 0-2 introduce the essential question; then show the full Be Smart video from 00:00 to the end (40+ minutes; confirm the exact runtime in the player). Use the remaining before-lunch time to open AI4 and the MagicSchool room and begin Round 1. At lunch, ask students to save their current answers, note the last question/round, and keep the same device and browser. After lunch, resume the same chat and continue Q1-Q3, Q4-Q5, and Q6-Q8. Use teacher-directed RAPID if time is short; do not set a before-lunch completion deadline. Reserve the final seven minutes of the AI4 work period to review, Gather All My Work, paste into Canvas Text Entry, Submit, and verify confirmation. Honor approved extra-time plans. CNN 10 is optional only at the very end if time remains; no News Log today.
 
 **Learning targets**
 - I can trace AI activity through computers and local infrastructure.

@@ -251,6 +251,7 @@ function renderAiPlan(unit){
     o.push("","### AI"+t.n+" — "+p(t.title)+" ("+t.date+")","",
       "**Skill:** "+p(t.skill)+". **Question:** "+p(t.question)+".","",
       p(t.overview),"",
+      ...(t.n===4?["**Opening video:** ["+p(t.openingVideos[0].title)+"]("+t.openingVideos[0].url+"). Full video first, no separate worksheet.","","**Pacing:** "+p(t.teacherTiming),""]:[]),
       "**Learning targets**",...t.learningTargets.map(x=>"- "+p(x.target)),"",
       "**Success criteria**",...t.successCriteria.map(x=>"- "+p(x.criteria)),"",
       "**Chapters**",...t.chapters.map((c,i)=>"- "+(i+1)+". "+p(c.title)+": "+p(c.activity)),"",

@@ -25,6 +25,11 @@ assert.match(pages['teacher/ai-topic-03-os.html'],/filing at minute 48/);
 // AI4's three rounds reuse saved response IDs and place each checkpoint after
 // its actual answers, without inheriting AI3's courtroom-specific directions.
 const ai4=pages['ai/block-04.html'];
+assert(ai4.indexOf('id="opening-videos"')<ai4.indexOf('id="student-flow"'),'AI4 starts with the Be Smart overview');
+assert.strictEqual([...ai4.matchAll(/data-opening-video=/g)].length,1);
+assert.match(ai4,/watch\?v=YgoiujmwLKI/);
+assert.doesNotMatch(ai4,/60minutes-2026-09-20|Data Center Uproar|SIX OPENING VIDEOS|CNN 10 and the News Log are after lunch/);
+assert.match(ai4,/resume the same MagicSchool investigation/);
 assert.deepStrictEqual([...ai4.matchAll(/data-slot="(ai-q\d)"/g)].map(x=>x[1]),Array.from({length:8},(_,i)=>'ai-q'+(i+1)));
 assert.strictEqual([...ai4.matchAll(/data-save-checkpoint=/g)].length,3);
 for(const [n,last,next] of [[1,3,4],[2,5,6],[3,8,null]]){
@@ -60,6 +65,8 @@ assert.match(prompt,/RESUME 2:/);
 assert.match(prompt,/RESUME 3:/);
 assert.match(prompt,/SUPPORT:/);
 assert.match(prompt,/STUDENT-REPORTED EVIDENCE/);
+assert.match(prompt,/Lunch is a pause, not a completion deadline/);
+assert.doesNotMatch(prompt,/Teacher checks at minutes 18 and 26|video are optional extensions/);
 assert.match(prompt,/Do not reject it merely because/);
 const paper=pages['ai/print-topic-04.html'];
 assert.strictEqual([...paper.matchAll(/class="paper-answer"/g)].length,8);
@@ -110,6 +117,15 @@ assert.match(pages['ai/study-guide.html'],/AI6 - Study Guide Work Day/);
 assert.match(pages['ai/study-guide.html'],/AI5/);
 assert.match(pages['teacher/ai-review-os.html'],/December 8/);
 const canvas=pages['docs/canvas/ai-unit-calendar.html'];
+for(const file of ['docs/canvas/AI4-Canvas-Assignment.html','docs/canvas/AI4-Canvas-Calendar-Event.html']){
+ const block=pages[file];
+ assert.match(block,/YgoiujmwLKI/);
+ assert.match(block,/After lunch.*resume/i);
+ assert.match(block,/optional CNN 10/i);
+ assert.match(block,/No News Log/);
+ assert.match(block,/becurrent-wordmark-ink\.png/);
+ assert.doesNotMatch(block,/submit before lunch|60minutes-2026-09-20|Data Center Uproar/);
+}
 for(const event of cal.events){
  assert(canvas.includes(event.title),'Missing Canvas event '+event.title);
 }
@@ -132,6 +148,11 @@ assert.deepStrictEqual(JSON.parse(JSON.stringify(future)),cal.boardDays(unit));
 assert.strictEqual(future.find(d=>d.date==='2026-11-17').topicTitle,'AI1 - Intro to AI (Nova Video)');
 assert.strictEqual(future.find(d=>d.date==='2026-11-23').topicTitle,'AI3 - When AI Gets it Wrong');
 const todayAI3=future.find(d=>d.date==='2026-11-23');
+const todayAI4=future.find(d=>d.date==='2026-11-30');
+assert.strictEqual(todayAI4.slides.length,3,'AI4 has video, lunch continuation, and optional closing slides');
+assert.match(todayAI4.slides[0].url,/YgoiujmwLKI/);
+assert.match(todayAI4.homeworkDue,/end of class/);
+assert.doesNotMatch(JSON.stringify(todayAI4),/before lunch today|CNN 10 and News Log|Open The Desk/);
 assert.strictEqual(todayAI3.showLead,true,'AI3 projects the current Lead');
 assert.match(todayAI3.agenda.join(' '),/MagicSchool/);
 assert.match(todayAI3.agenda.join(' '),/Q1-Q3, Q4-Q5, and Q6-Q8/);
