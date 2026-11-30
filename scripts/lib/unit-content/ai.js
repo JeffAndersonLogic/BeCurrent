@@ -1056,7 +1056,12 @@ module.exports = {
       "boardFeature": {
         "kicker": "Today / video first, then investigate",
         "headline": "The Real Cost of AI",
-        "line": "Be Smart overview. MagicSchool across lunch. Eight answers. Optional CNN 10 at the end."
+        "line": "Be Smart overview. MagicSchool across lunch. Eight answers. Optional CNN 10 at the end.",
+        "logoLabel": "Built with",
+        "logo": "assets/images/partners/magicschool-logo.png",
+        "logoAlt": "MagicSchool",
+        "logoWidth": 792,
+        "logoHeight": 96
       },
       "boardSlides": [
         {
