@@ -766,6 +766,16 @@ window.BECURRENT_SCHEDULE={
           ],
           "url": "https://jeffandersonlogic.github.io/BeCurrent/ai/block-04.html",
           "linkLabel": "Open AI4"
+        },
+        {
+          "kicker": "After lunch",
+          "title": "CNN 10 and News Log",
+          "bullets": [
+            "Watch CNN 10.",
+            "Then open The Desk and work on your News Log."
+          ],
+          "url": "https://jeffandersonlogic.github.io/BeCurrent/daily/index.html",
+          "linkLabel": "Open The Desk"
         }
       ],
       "homeworkDue": "before lunch today"
