@@ -2,45 +2,48 @@
 window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-11-30",
   lead: {
-    category: "World / International",
-    headline: "Spain’s election opens the door to a new coalition",
-    dek: "The conservative Popular Party won the most seats and could form a majority with Vox. Pedro Sánchez stepped down as Socialist Party leader; parliament has yet to choose the next prime minister.",
-    source: "Associated Press",
+    category: "U.S. / Democracy",
+    headline: "The Supreme Court case that could change America's gun laws",
+    dek: "The Supreme Court this week is hearing arguments testing what — if any — power states have to make their own judgments about semi-automatic weapons.",
+    source: "NPR",
     published: "November 30, 2026",
-    url: "https://apnews.com/article/spain-election-pedro-sanchez-immigration-a28f1964d1f2be3d8231b1cec95be3b3"
+    url: "https://www.npr.org/2026/11/30/g-s1-155272/supreme-court-gun-laws",
+    image: "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/1920x1080+0+0/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Ff4%2Fd6%2Ffd23e8944363a64e7186eb4a3b24%2F7.jpg",
+    imageCredit: "Image: NPR",
+    imageCreditUrl: "https://www.npr.org/2026/11/30/g-s1-155272/supreme-court-gun-laws"
   },
   wire: [
     {
-      category: "Economy / Business",
-      headline: "First Citizens takes over deposits at an Indiana-based bank",
-      dek: "Federal regulators closed Evansville-based United Fidelity Bank. The FDIC says accounts transfer automatically and regular weekday branches are set to reopen Monday under First Citizens.",
-      source: "Associated Press via ABC News",
-      published: "November 28, 2026",
-      url: "https://abcnews.com/Business/wireStory/united-fidelity-bank-seized-biggest-us-bank-failure-138501489"
+      category: "World / International",
+      headline: "Former Philippine President Rodrigo Duterte faces trial at The Hague",
+      dek: "In a first for Asia, ex-Philippine President Rodrigo Duterte faces trial at the International Criminal Court in The Hague, as supporters rally for his release and victims' families demand justice.",
+      source: "NPR",
+      published: "November 30, 2026",
+      url: "https://www.npr.org/2026/11/30/nx-s1-6057275/former-philippine-president-rodrigo-duterte-faces-trial-at-the-hague"
     },
     {
-      category: "Climate / Environment",
-      headline: "Storms disrupt the trip home after Thanksgiving",
-      dek: "Wind delayed flights headed to San Francisco and flights in Austin. Forecasters expected rain and thunderstorms to continue across parts of the eastern U.S. into Monday.",
-      source: "Associated Press",
-      published: "November 29, 2026",
-      url: "https://apnews.com/article/travel-thanksgiving-airports-highways-3b69ca488898a3325505353f761c89db"
+      category: "Technology",
+      headline: "How the Nvidia scandal heightens scrutiny of Chinese access to American chip technology",
+      dek: "The scandal surrounding Nvidia CEO Jensen Huang is stirring debate over whether the U.S. is doing enough to keep advanced American-made microchips from going to China, its rival in the race to dominate artificial intelligence.",
+      source: "PBS News",
+      published: "November 30, 2026",
+      url: "https://www.pbs.org/newshour/world/how-the-nvidia-scandal-heightens-scrutiny-of-chinese-access-to-american-chip-technology"
     },
     {
-      category: "World / Security",
-      headline: "Ukraine says it could accept a pause in fighting along the front",
-      dek: "President Volodymyr Zelenskyy said Ukraine could pause fighting where the front lines now stand, but would not recognize occupied land as Russian. That is a position for talks, not a ceasefire agreement.",
-      source: "Al Jazeera",
-      published: "November 29, 2026",
-      url: "https://www.aljazeera.com/news/2026/11/29/zelenskyy-says-ukraine-respects-libyas-sovereignty-after-russian-ships-hit"
+      category: "U.S. / National",
+      headline: "Maps and charts show record number of measles cases in U.S. this year",
+      dek: "CBS News has been tracking a record number of measles cases and outbreaks around the country in 2026. The majority of cases are among those who haven",
+      source: "CBS News",
+      published: "November 30, 2026",
+      url: "https://www.cbsnews.com/news/measles-outbreak-us-map-2026/"
     },
     {
-      category: "Science / Technology",
-      headline: "Space station cargo mission carries new experiments into orbit",
-      dek: "A Cygnus spacecraft launched Sunday with about 11,000 pounds of cargo, including research on radiation sensors and growing food for long missions. NASA expects it to reach the station Tuesday.",
-      source: "NASA",
-      published: "November 29, 2026",
-      url: "https://www.nasa.gov/news-release/nasa-science-cargo-launch-aboard-northrop-grumman-crs-25/"
+      category: "World / International",
+      headline: "Carney blasts 'shameful' World Aquatics move to strip Canada of events over Russian athlete ban",
+      dek: "Carney defends his government’s refusal to allow Russian athletes to compete in Canada under their national flag while Russia’s war in Ukraine continues.",
+      source: "PBS News",
+      published: "November 30, 2026",
+      url: "https://www.pbs.org/newshour/world/carney-blasts-shameful-world-aquatics-move-to-strip-canada-of-events-over-russian-athlete-ban"
     }
   ]
 };
