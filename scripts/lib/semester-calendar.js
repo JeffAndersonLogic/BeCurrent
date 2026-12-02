@@ -37,6 +37,7 @@ function boardDays(unit){return events.map(e=>{
   if(t.boardFeature)day.feature=t.boardFeature;
   if(t.boardSlides)day.slides=t.boardSlides;
   if(typeof t.showLead==='boolean')day.showLead=t.showLead;
+  if(t.showWire)day.showWire=true;
   if(t.homeAnnouncement)day.homeAnnouncement=t.homeAnnouncement;
   if(t.boardHomework)day.homework=t.boardHomework;
   if(t.boardHomeworkDue)day.homeworkDue=t.boardHomeworkDue;

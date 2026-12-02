@@ -1545,7 +1545,7 @@ window.BECURRENT_ANNOUNCEMENTS = {
         "Open Escape Room Studio from Canvas. Make and play one puzzle.",
         "Test a rule. Change the rule and try again. Save your work in Q5–Q8.",
         "Gather All My Work. Paste it in Canvas, submit and check that it went through.",
-        "After lunch: CNN 10 and the News Log."
+        "After lunch: CNN 10."
       ]
     },
     {

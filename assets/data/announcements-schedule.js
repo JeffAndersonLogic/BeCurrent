@@ -804,9 +804,10 @@ window.BECURRENT_SCHEDULE={
         "Open Escape Room Studio from Canvas. Make and play one puzzle.",
         "Test a rule. Change the rule and try again. Save your work in Q5–Q8.",
         "Gather All My Work. Paste it in Canvas, submit and check that it went through.",
-        "After lunch: CNN 10 and the News Log."
+        "After lunch: CNN 10."
       ],
-      "homework": "Finish and submit AI5 - Who Makes the Rules? in Canvas."
+      "homework": "Finish and submit AI5 - Who Makes the Rules? in Canvas.",
+      "showWire": true
     },
     {
       "date": "2026-12-04",

@@ -47,7 +47,7 @@
 
 <script src="assets/data/announcements-schedule.js?v=20261130-ai4-logo"></script>
 <script src="assets/data/announcements.js?v=20261130-ai4-video"></script>
-<script src="assets/data/daily-news.js?v=20261119-news"></script>
+<script src="assets/data/daily-news.js?v=20261202-class"></script>
 <script src="assets/js/section-photos.js?v=20261020"></script>
 <script>
 (function () {
@@ -72,7 +72,7 @@
     if (!entry || !entry.date) return null;
     scheduledDates[entry.date] = true;
     var day = Object.assign({}, generatedByDate[entry.date] || {}, { date: entry.date });
-    ['homework','homeworkDue','note','doNow','agenda','slides','learningTargets','successCriteria','deskMode','showLead','feature'].forEach(function (key) {
+    ['homework','homeworkDue','note','doNow','agenda','slides','learningTargets','successCriteria','deskMode','showLead','showWire','feature'].forEach(function (key) {
       if (Object.prototype.hasOwnProperty.call(entry, key)) day[key] = entry[key];
     });
     if (typeof entry.topicTitle === 'string' && entry.topicTitle.trim()) day.topic = entry.topicTitle.trim();
@@ -192,6 +192,30 @@
       }
       s.appendChild(figure);
     }
+    return s;
+  }
+
+  function wireSlide(day) {
+    if (!day || !day.showWire) return null;
+    var stories = Array.isArray(NEWS.wire) ? NEWS.wire.filter(function (story) {
+      return story && has(story.headline) && has(story.url);
+    }).slice(0,4) : [];
+    if (!stories.length) return null;
+    var s = slide('content-slide wire-slide');
+    s.appendChild(kicker('The Wire'));
+    s.appendChild(el('h2','slide-title','Four stories to explore'));
+    var grid = el('div','upcoming-grid');
+    stories.forEach(function (story) {
+      var card = el('div','upcoming-card');
+      card.appendChild(el('span','upcoming-date',story.category));
+      var link = el('a','upcoming-title',story.headline);
+      link.href = story.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      card.appendChild(link);
+      card.appendChild(el('span','upcoming-detail',story.dek));
+      card.appendChild(el('span','upcoming-detail',[story.source,story.published].filter(Boolean).join(' · ')));
+      grid.appendChild(card);
+    });
+    s.appendChild(grid);
     return s;
   }
 
@@ -336,7 +360,7 @@
   function buildSlides() {
     stage.innerHTML = ''; slides = [];
     var day = currentDay();
-    [titleSlide(day),leadSlide(day),doNowSlide(day),agendaSlide(day)].concat(extraSlides(day)).concat([deskSlide(day),
+    [titleSlide(day),leadSlide(day),wireSlide(day),doNowSlide(day),agendaSlide(day)].concat(extraSlides(day)).concat([deskSlide(day),
       listSlide('Learning targets','What you are learning',day && day.learningTargets,'targets'),
       listSlide('Success criteria','You have it when',day && day.successCriteria,'criteria'),
       homeworkSlide(day),upcomingSlide()]).forEach(function (s) { if (s) { stage.appendChild(s); slides.push(s); } });

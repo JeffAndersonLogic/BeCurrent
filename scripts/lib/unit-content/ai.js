@@ -1376,13 +1376,15 @@ module.exports = {
       ],
       "substituteDay": false,
       "gameLab": true,
-      "teacherTiming": "0–4 opening puzzle demo. 4–17 read the three short examples and answer Q1–Q4. 17–22 open MagicSchool and start a puzzle. 22–31 play. 31–37 test one rule. 37–42 change the rule, try it again and export. 42–48 save Q5–Q8 and connect the game to a school rule. 48–55 submit and check Canvas. After lunch: CNN 10 and News Log.",
+      "showWire": true,
+      "afterLunch": "After lunch: CNN 10.",
+      "teacherTiming": "0–4 opening puzzle demo. 4–17 read the three short examples and answer Q1–Q4. 17–22 open MagicSchool and start a puzzle. 22–31 play. 31–37 test one rule. 37–42 change the rule, try it again and export. 42–48 save Q5–Q8 and connect the game to a school rule. 48–55 submit and check Canvas. After lunch: CNN 10.",
       "agenda": [
         "Open AI5. Read three short notes and answer Q1–Q4.",
         "Open Escape Room Studio from Canvas. Make and play one puzzle.",
         "Test a rule. Change the rule and try again. Save your work in Q5–Q8.",
         "Gather All My Work. Paste it in Canvas, submit and check that it went through.",
-        "After lunch: CNN 10 and the News Log."
+        "After lunch: CNN 10."
       ],
       "navLabels": [
         "Who makes rules?",
