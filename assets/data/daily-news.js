@@ -2,24 +2,24 @@
 window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-12-02",
   lead: {
-    category: "World / Security",
-    headline: "Huang showed \"willful blindness\" over national security risks, lawmaker says",
-    dek: "The top Republicans on two key House committees suggested Tuesday they weren",
-    source: "CBS News",
-    published: "December 1, 2026",
-    url: "https://www.cbsnews.com/news/jensen-huang-testimony-nvidia-house-foreign-affairs-megaspeed-china/",
-    image: "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/01/27171c23-69ba-4573-ab20-be5b0f5334bf/thumbnail/1200x630/f7d55a5e6e04c6ab0e89defdfe0b6cc9/cbsn-fusion-what-we-know-as-jensen-huang-sits-for-closed-door-capitol-hill-testimony-thumbnail.jpg",
-    imageCredit: "Image: CBS News",
-    imageCreditUrl: "https://www.cbsnews.com/news/jensen-huang-testimony-nvidia-house-foreign-affairs-megaspeed-china/"
+    category: "U.S. / Democracy",
+    headline: "Supreme Court tackles its latest gun controversy in test of AR-15-style weapon bans",
+    dek: "The Supreme Court hears arguments Wednesday in a major gun case that also assesses states' rights.",
+    source: "NPR",
+    published: "December 2, 2026",
+    url: "https://www.npr.org/2026/12/02/nx-s1-6037796/supreme-court-ar-15-semi-automatic-weapon-ban",
+    image: "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/4498x2530+1+0/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fe0%2F9a%2F227552314435bf134f11f4131507%2F2026-1117-gun-range-exports-5.jpg",
+    imageCredit: "Image: NPR",
+    imageCreditUrl: "https://www.npr.org/2026/12/02/nx-s1-6037796/supreme-court-ar-15-semi-automatic-weapon-ban"
   },
   wire: [
     {
-      category: "U.S. / National",
-      headline: "FAA head details causes behind November national ground stop",
-      dek: "The head of the FAA briefed House lawmakers on the state of needed upgrades to the nation's air traffic control system. The transportation secretary will do the same today before a Senate committee.",
+      category: "World / Security",
+      headline: "China and North Korea draw closer as Xi and Kim agree to deepen cooperation",
+      dek: "China and North Korea lauded their deepening cooperation Wednesday on the second day of North Korean leader Kim Jong Un 's first state visit to China, as Beijing and Pyongyang draw closer.",
       source: "NPR",
-      published: "December 1, 2026",
-      url: "https://www.npr.org/2026/12/01/nx-s1-6060121/faa-administrator-bedford-house-committee-air-traffic-control"
+      published: "December 2, 2026",
+      url: "https://www.npr.org/2026/12/02/nx-s1-6061713/china-north-korea"
     },
     {
       category: "Economy",
@@ -31,19 +31,19 @@ window.BECURRENT_DAILY_NEWS = {
     },
     {
       category: "World / Security",
-      headline: "Nvidia lawyer ran $10 million lobbying push for chip sales to China",
-      dek: "Nvidia general counsel Tim Teter has led an aggressive lobbying effort to sell more chips to China. Sources said he spoke multiple times a day with government officials, including Howard Lutnick.",
+      headline: "Trump says U.S. doesn't need a deal with Iran to end the war",
+      dek: "President Trump says he",
       source: "CBS News",
-      published: "December 1, 2026",
-      url: "https://www.cbsnews.com/news/nvidia-tim-teter-china-chip-sales-lobbying/"
+      published: "December 2, 2026",
+      url: "https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/"
     },
     {
-      category: "U.S. / Government",
-      headline: "WATCH LIVE: Duffy expected to testify in Senate hearing on 'preventing the next ground stop'",
-      dek: "Transportation Secretary Sean Duffy is expected to testify Wednesday in a Senate subcommittee hearing titled “Preventing the Next Ground Stop: Modernizing America’s Air Traffic Control System.” The hearing is set to begin at 10 a.m. EST on Wednesday, Dec. 2. Watch it live in the video player above. ",
-      source: "PBS News",
-      published: "December 1, 2026",
-      url: "https://www.pbs.org/newshour/politics/watch-live-duffy-expected-to-testify-in-senate-hearing-on-preventing-the-next-ground-stop"
+      category: "U.S. / National",
+      headline: "U.S. faces likely population loss for first time in nation's history",
+      dek: "The U.S. is expected to join countries like Japan, Italy and China that are grappling with sustained population loss. A new analysis blamed Trump's tough immigration policies for the decline.",
+      source: "NPR",
+      published: "December 2, 2026",
+      url: "https://www.npr.org/2026/12/02/nx-s1-6060320/report-trump-immigration-policies-shrink-us-population"
     }
   ]
 };
