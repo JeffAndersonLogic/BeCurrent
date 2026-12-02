@@ -208,11 +208,11 @@ Who makes the rules for AI? Read three short examples. Then make and play an esc
 - I can test and revise an AI rule, then defend it with evidence from the unit.
 
 **Chapters**
-- 1. Who makes AI rules?: Read the note. Answer Q1. The sorting game is extra practice.
+- 1. Who makes AI rules?: Read the background. Answer Q1. The sorting game is extra practice.
 - 2. Indiana’s rule for some campaign ads: Read the notes. Answer Q2.
 - 3. Should every state have the same AI rules?: Read the notes. Answer Q3 and Q4.
-- 4. Build and play an escape room: Follow the steps below. One puzzle is enough.
-- 5. Save your results and turn them in: Finish Q6–Q8. Then follow the Canvas steps at the bottom of the page.
+- 4. Build and play an escape room: Read how to write a rule you can test. Then follow the game steps below.
+- 5. Save your results and turn them in: Compare your results, connect them to a school rule, and turn in your work.
 
 **Eight answer prompts**
 1. Who makes AI rules? Name four groups. Which group’s rules affect you most?
@@ -228,7 +228,7 @@ Who makes the rules for AI? Read three short examples. Then make and play an esc
    - START HERE: The order tells the federal government to ____. Congress and the courts can ____.
    - PUSH FURTHER: How is asking for a law different from passing a law?
 5. Show what you made. Paste your final game plan and name two choices you made.
-   - START HERE: Final game plan: ____. I chose ____ and ____. On paper, give your game name, clue, and final rule.
+   - START HERE: Final game plan: ____. I chose ____ and ____.
    - PUSH FURTHER: Which idea did you change? Why?
 6. What rule did you test? What did you try? What actually happened?
    - START HERE: Rule: ____. I tried ____. What happened: ____.

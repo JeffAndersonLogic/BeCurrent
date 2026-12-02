@@ -1241,35 +1241,52 @@ module.exports = {
         {
           "title": "Who makes AI rules?",
           "paragraphs": [
-            "You decide what you share with AI and which answers to trust. Schools set rules for classwork. Companies set rules for using their apps. Governments make laws. More than one group can make rules about the same AI tool."
+            "Imagine you ask a chatbot for help with an essay. You decide what to share, whether to check its suggestions, and what to write in your own words. Those choices are your responsibility as the person using the tool.",
+            "Your school can decide when AI is allowed for classwork. A teacher might allow it for brainstorming and still ask you to write the essay yourself. The company that runs the chatbot can set rules about who can make an account and what people can do with it.",
+            "Governments can make laws about specific uses of AI. Indiana’s rule about certain campaign messages is one example. That means one tool can be subject to several rules at the same time. An app can let you generate an essay even when your class rules say you can’t turn it in.",
+            "As you answer Q1, think about a real choice you make at school or at home. Which group’s rule would change what you do?"
           ],
-          "activity": "Read the note. Answer Q1. The sorting game is extra practice."
+          "activity": "Read the background. Answer Q1. The sorting game is extra practice."
         },
         {
           "title": "Indiana’s rule for some campaign ads",
           "paragraphs": [
-            "Indiana law requires a label when a campaign message includes certain faked media showing a candidate. The label tells voters the picture, audio, or video was digitally changed or made. This rule covers certain campaign messages.",
-            "Think about what happens when people see the label. Then think about what happens if someone shares the clip without it."
+            "Picture a campaign video that makes a candidate appear to say something they never said. It could be made by changing real footage or creating a new voice or image. A realistic fake like this is often called a deepfake.",
+            "Indiana requires a disclaimer, or warning label, when a campaign communication includes certain fabricated media showing a candidate. For video covered by the rule, the label must stay on screen for the whole communication. The rule addresses a specific use of altered or generated media in elections.",
+            "A label can prompt someone to look for the original footage before believing or sharing the clip. But a short repost might crop the label out. A viewer might also miss it or still be unsure which part was changed.",
+            "For Q2, think of two moments: someone watches the full ad and sees the label, or someone sees a short clip shared by a friend. What can the label do in each case?"
           ],
           "activity": "Read the notes. Answer Q2."
         },
         {
           "title": "Should every state have the same AI rules?",
           "paragraphs": [
-            "One set of U.S. rules could make things simpler for companies and people across the country. States may want rules that fit the problems people face where they live.",
-            "In December 2025 the president issued an executive order. An executive order directs work in the federal government. This one called for a national AI plan and for some state laws to be challenged. The order alone did not cancel those laws. Congress can pass federal laws. Courts can decide legal disputes."
+            "Imagine a company offers the same AI app in Indiana and California. One national rule could give the company one standard to follow and give users the same basic protections across state lines. If rules differ by state, a company may need to change how it runs the app in different places.",
+            "States can also respond to problems people notice close to home. A state might want a rule for local elections before Congress acts. States can try different ways of handling a problem, and other states can learn from the results.",
+            "In December 2025, the president issued an executive order about AI. An executive order tells parts of the federal government what to do under existing authority. This one called for work on a national AI framework and directed federal officials to challenge certain state laws. The order alone did not cancel those laws. Congress can pass federal laws, and courts can decide whether a particular state law conflicts with federal law.",
+            "For Q3, explain the best reason for each approach before choosing a side. For Q4, explain the difference between asking federal officials to challenge a law and a court deciding what happens to that law."
           ],
           "activity": "Read the notes. Answer Q3 and Q4."
         },
         {
           "title": "Build and play an escape room",
-          "paragraphs": [],
-          "activity": "Follow the steps below. One puzzle is enough."
+          "paragraphs": [
+            "You are the game designer. You choose the setting and decide how the game should treat a player. MagicSchool will make a clue and act as the game host. Start with one small rule about hints, tries, or how the player can ask the host to check a rejected answer.",
+            "A useful rule tells the host what to do in a specific situation. Compare “Give me help if I get stuck” with “If I ask for a hint, give me one clue without revealing the answer.” The second version gives you something you can check during play.",
+            "When you play, notice what the AI actually does. Does it give just one clue? Does it keep the same answer? You can ask it to review a fair answer it rejected. Type TEST when you have a rule to check. One puzzle is enough.",
+            "After you change the rule and try your move again, use EXPORT to get the final game plan. Save that plan and two choices you made in Q5."
+          ],
+          "activity": "Read how to write a rule you can test. Then follow the game steps below."
         },
         {
           "title": "Save your results and turn them in",
-          "paragraphs": [],
-          "activity": "Finish Q6–Q8. Then follow the Canvas steps at the bottom of the page."
+          "paragraphs": [
+            "A good test starts with one move. For example, you might ask for a hint. Record what the host did under your first rule. Change the rule, try the same move, and compare what happened. Using the same move helps you see whether the rule change made a difference.",
+            "Your result might stay the same. That is useful to report. If you could not finish the second try, explain what stopped you. In Q6 and Q7, separate what you expected from what you actually saw.",
+            "Now think about school. Imagine an AI tool flags a student’s work as copied. The school can set a rule for when to use the tool, while a person can look at the work and hear the student’s side before making a decision. In Q8, choose a school example and decide who should write the rule and who should check a possible mistake.",
+            "Use two examples from the unit to explain why your rule makes sense. Checking a chatbot answer and thinking about what a campaign label can miss are two places to start. When you finish, click Gather All My Work and submit in Canvas."
+          ],
+          "activity": "Compare your results, connect them to a school rule, and turn in your work."
         }
       ],
       "clip": null,
@@ -1338,7 +1355,7 @@ module.exports = {
         },
         {
           "text": "Show what you made. Paste your final game plan and name two choices you made.",
-          "startHere": "Final game plan: ____. I chose ____ and ____. On paper, give your game name, clue, and final rule.",
+          "startHere": "Final game plan: ____. I chose ____ and ____.",
           "pushFurther": "Which idea did you change? Why?"
         },
         {
@@ -1400,7 +1417,7 @@ module.exports = {
       ],
       "showWire": true,
       "afterLunch": "After lunch: CNN 10.",
-      "teacherTiming": "0–4 opening puzzle demo. 4–17 read the three short examples and answer Q1–Q4. 17–22 open MagicSchool and start a puzzle. 22–31 play. 31–37 test one rule. 37–42 change the rule, try it again and export. 42–48 save Q5–Q8 and connect the game to a school rule. 48–55 submit and check Canvas. After lunch: CNN 10.",
+      "teacherTiming": "0–7 ABC clip and quick puzzle demo. 7–17 read the first three background sections and answer Q1–Q4. 17–22 open MagicSchool and start a puzzle. 22–31 play. 31–37 test one rule. 37–42 change the rule, try it again and export. 42–48 save Q5–Q8 and connect the game to a school rule. 48–55 submit and check Canvas. After lunch: CNN 10.",
       "agenda": [
         "Open AI5. Read three short notes and answer Q1–Q4.",
         "Open Escape Room Studio from Canvas. Make and play one puzzle.",
