@@ -1,46 +1,49 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  "reviewed": "2026-12-01",
-  "lead": {
-    "category": "U.S. / Democracy",
-    "headline": "Congress faces a funding deadline as Nvidia’s CEO heads to Capitol Hill",
-    "dek": "Lawmakers have until December 11 to keep federal agencies funded. They are also scheduled to question Nvidia CEO Jensen Huang this week, with a public Senate hearing set for Thursday.",
-    "source": "PBS News Hour",
-    "published": "November 30, 2026",
-    "url": "https://www.pbs.org/video/november-30-2026-pbs-news-hour-full-episode-1796014817/"
+  reviewed: "2026-12-02",
+  lead: {
+    category: "World / Security",
+    headline: "Huang showed \"willful blindness\" over national security risks, lawmaker says",
+    dek: "The top Republicans on two key House committees suggested Tuesday they weren",
+    source: "CBS News",
+    published: "December 1, 2026",
+    url: "https://www.cbsnews.com/news/jensen-huang-testimony-nvidia-house-foreign-affairs-megaspeed-china/",
+    image: "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/01/27171c23-69ba-4573-ab20-be5b0f5334bf/thumbnail/1200x630/f7d55a5e6e04c6ab0e89defdfe0b6cc9/cbsn-fusion-what-we-know-as-jensen-huang-sits-for-closed-door-capitol-hill-testimony-thumbnail.jpg",
+    imageCredit: "Image: CBS News",
+    imageCreditUrl: "https://www.cbsnews.com/news/jensen-huang-testimony-nvidia-house-foreign-affairs-megaspeed-china/"
   },
-  "wire": [
+  wire: [
     {
-      "category": "World / Security",
-      "headline": "North Korea’s Kim Jong Un arrives in Beijing for a state visit",
-      "dek": "Kim arrived by train Tuesday for his first state visit to China. He is expected to meet President Xi Jinping as North Korea seeks closer ties with its largest trading partner.",
-      "source": "Associated Press via WSB-TV",
-      "published": "December 1, 2026",
-      "url": "https://www.wsbtv.com/news/world/north-koreas-kim/6BKXTCCQWE7PRCQ2FPTQ2SGWYA/"
+      category: "U.S. / National",
+      headline: "FAA head details causes behind November national ground stop",
+      dek: "The head of the FAA briefed House lawmakers on the state of needed upgrades to the nation's air traffic control system. The transportation secretary will do the same today before a Senate committee.",
+      source: "NPR",
+      published: "December 1, 2026",
+      url: "https://www.npr.org/2026/12/01/nx-s1-6060121/faa-administrator-bedford-house-committee-air-traffic-control"
     },
     {
-      "category": "Science / Environment",
-      "headline": "Tiny microphones on seabirds pick up boats missing from tracking maps",
-      "dek": "Researchers compared engine sounds recorded by tagged birds with vessel tracking data. The recordings may show where birds encounter boats that tracking records miss, but they cannot tell whether a bird was caught in fishing gear.",
-      "source": "University of Oxford",
-      "published": "November 26, 2026",
-      "url": "https://www.ox.ac.uk/news/2026-11-24-the-birds-are-listening-seabirds-reveal-hidden-fishing-activity-at-sea"
+      category: "Economy",
+      headline: "WATCH: Vance tells GOP to 'stop licking our wounds' after losses and address economic insecurity",
+      dek: "Vance, whose own political future has been jeopardized by the party’s historic defeat last month as he weighs a 2028 presidential campaign, told students at a private Christian college in Alabama that he had “engaged in a bit of navel gazing myself over the last few weeks.”",
+      source: "PBS News",
+      published: "December 1, 2026",
+      url: "https://www.pbs.org/newshour/politics/watch-vance-tells-gop-to-stop-licking-our-wounds-after-losses-and-address-economic-insecurity"
     },
     {
-      "category": "Indiana / Health",
-      "headline": "Indiana plans a second round of rural health funding",
-      "dek": "Indiana received nearly $209 million for the second year of a federal program to improve rural health care. Regional teams reported on projects including a mobile dental clinic and shared electronic health records.",
-      "source": "WFYI",
-      "published": "November 30, 2026",
-      "url": "https://www.wfyi.org/2026-11-30/indiana-plans-for-nearly-209-million-in-second-round-of-rural-healthcare-funds"
+      category: "World / Security",
+      headline: "Nvidia lawyer ran $10 million lobbying push for chip sales to China",
+      dek: "Nvidia general counsel Tim Teter has led an aggressive lobbying effort to sell more chips to China. Sources said he spoke multiple times a day with government officials, including Howard Lutnick.",
+      source: "CBS News",
+      published: "December 1, 2026",
+      url: "https://www.cbsnews.com/news/nvidia-tim-teter-china-chip-sales-lobbying/"
     },
     {
-      "category": "World / Development",
-      "headline": "UN report finds global gains in living standards are slowing",
-      "dek": "The UN Development Programme tracks progress in health, education and income. Its new report finds unusually slow gains outside the pandemic years, with the poorest countries falling furthest behind.",
-      "source": "UN Development Programme",
-      "published": "December 1, 2026",
-      "url": "https://www.undp.org/arab-states/press-releases/global-human-development-progress-derailed-un-development-programme-warns"
+      category: "U.S. / Government",
+      headline: "WATCH LIVE: Duffy expected to testify in Senate hearing on 'preventing the next ground stop'",
+      dek: "Transportation Secretary Sean Duffy is expected to testify Wednesday in a Senate subcommittee hearing titled “Preventing the Next Ground Stop: Modernizing America’s Air Traffic Control System.” The hearing is set to begin at 10 a.m. EST on Wednesday, Dec. 2. Watch it live in the video player above. ",
+      source: "PBS News",
+      published: "December 1, 2026",
+      url: "https://www.pbs.org/newshour/politics/watch-live-duffy-expected-to-testify-in-senate-hearing-on-preventing-the-next-ground-stop"
     }
   ]
 };
