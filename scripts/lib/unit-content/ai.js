@@ -1376,6 +1376,18 @@ module.exports = {
       ],
       "substituteDay": false,
       "gameLab": true,
+      "openingVideoLabel": "START HERE / CLASS OPENER",
+      "openingVideoIntro": "Watch this short clip before you start Q1.",
+      "openingVideos": [
+        {
+          "title": "AI Regulations",
+          "source": "ABC Behind the News",
+          "duration": "5:45",
+          "url": "https://www.abc.net.au/btn/high/ai-regulations/103636484?utm_campaign=abc_btn&utm_content=link&utm_medium=content_shared&utm_source=abc_btn",
+          "prompt": "What’s one thing AI can do that might need a rule?",
+          "note": "The transcript is below the video on the ABC page."
+        }
+      ],
       "showWire": true,
       "afterLunch": "After lunch: CNN 10.",
       "teacherTiming": "0–4 opening puzzle demo. 4–17 read the three short examples and answer Q1–Q4. 17–22 open MagicSchool and start a puzzle. 22–31 play. 31–37 test one rule. 37–42 change the rule, try it again and export. 42–48 save Q5–Q8 and connect the game to a school rule. 48–55 submit and check Canvas. After lunch: CNN 10.",
