@@ -195,7 +195,7 @@ Start with Be Smart: The Real Cost of AI Will Shock You, the full 40-plus-minute
 
 **Skill:** Framing and Generalizing from Evidence. **Question:** Which decisions should a person still make, and who gets to set the rules?.
 
-Investigate individual, school, company, and government rules. Review a real Indiana disclosure law. Decide when AI should be allowed, restricted, or checked.
+Who makes the rules for AI? Read three short examples. Then make and play an escape room. Test one rule and see what happens when you change it.
 
 **Learning targets**
 - I can identify who makes rules in different settings.
@@ -205,42 +205,42 @@ Investigate individual, school, company, and government rules. Review a real Ind
 **Success criteria**
 - I can choose a realistic rule-maker for one scenario.
 - I can explain a limit of executive orders and a reason for national or state rules.
-- I can write an enforceable one-sentence policy and defend it.
+- I can test and revise an AI rule, then defend it with evidence from the unit.
 
 **Chapters**
-- 1. Four layers of rules: Sort example rules among individual, school, company, and government.
-- 2. Indiana already labels some AI election media: What is one benefit and one weakness of a disclosure rule?
-- 3. Fifty states and Washington: Who should decide when rules conflict?
-- 4. Classroom rules already exist: Try the question 'Should AI be allowed on homework?' or use this sample reply: 'It may help students learn but should not replace their own work.' Ask whose view is missing.
-- 5. Write the rule, then test it: Write one sentence you would propose for ZCHS, then challenge it with an edge case.
+- 1. Who makes AI rules?: Read the note. Answer Q1. The sorting game is extra practice.
+- 2. Indiana’s rule for some campaign ads: Read the notes. Answer Q2.
+- 3. Should every state have the same AI rules?: Read the notes. Answer Q3 and Q4.
+- 4. Build and play an escape room: Follow the steps below. One puzzle is enough.
+- 5. Save your results and turn them in: Finish Q6–Q8. Then follow the Canvas steps at the bottom of the page.
 
 **Eight answer prompts**
-1. Name four types of AI rule-makers. Which affects you most?
-   - START HERE: Individual, school, company, government.
-   - PUSH FURTHER: How can their rules overlap?
-2. Why might Indiana require a label on fabricated campaign media rather than ban all AI?
-   - START HERE: Explain one benefit and one limitation.
-   - PUSH FURTHER: What would make disclosure effective?
-3. Should AI rules be identical across all states? Give both sides and decide.
-   - START HERE: Think consistency versus local problems.
-   - PUSH FURTHER: Which level of government handles your example best?
-4. Why cannot a president's executive order alone cancel a state law?
-   - START HERE: Congress and courts have separate constitutional roles.
-   - PUSH FURTHER: What is the difference between a policy preference and binding law?
-5. Did the chatbot or printed sample take a side on AI homework? Whose voice was missing?
-   - START HERE: Name a perspective it did not include.
-   - PUSH FURTHER: How would the missing perspective change the answer?
-6. Pick a fictional scenario and decide Allowed, Allowed with conditions, or Not allowed.
-   - START HERE: Explain the rule and who enforces it.
-   - PUSH FURTHER: How could a student appeal a mistake?
-7. For the fake snow-day video, should the school, app, government, or several actors respond?
-   - START HERE: Choose a responsible actor and say why.
-   - PUSH FURTHER: What are each actor's limitations?
-8. CHECKPOINT: Which AI decisions should humans make, and who should set the rules? Use evidence from two topics.
-   - START HERE: Support your rule with two examples.
-   - PUSH FURTHER: Test the rule against a realistic exception.
+1. Who makes AI rules? Name four groups. Which group’s rules affect you most?
+   - START HERE: The four groups are ____. The group that affects me most is ____ because ____.
+   - PUSH FURTHER: When might two groups make different rules for the same tool?
+2. What is one way Indiana’s label could help voters? What is one problem the label might miss?
+   - START HERE: The label could help by ____. It might not help when ____.
+   - PUSH FURTHER: What would make the label easier to notice?
+3. Should all states have the same AI rules? Give one reason for each side. Then say what you think.
+   - START HERE: One U.S. rule could help because ____. State rules could help because ____. I think ____.
+   - PUSH FURTHER: Which rule would work better for the example you picked?
+4. Why did the president’s order alone leave state laws in place?
+   - START HERE: The order tells the federal government to ____. Congress and the courts can ____.
+   - PUSH FURTHER: How is asking for a law different from passing a law?
+5. Show what you made. Paste your final game plan and name two choices you made.
+   - START HERE: Final game plan: ____. I chose ____ and ____. On paper, give your game name, clue, and final rule.
+   - PUSH FURTHER: Which idea did you change? Why?
+6. What rule did you test? What did you try? What actually happened?
+   - START HERE: Rule: ____. I tried ____. What happened: ____.
+   - PUSH FURTHER: Did the game follow the rule you wrote?
+7. What rule did you change? What happened when you tried the same move again?
+   - START HERE: Old rule: ____. New rule: ____. When I tried again, ____. If you could not try again, say what stopped you.
+   - PUSH FURTHER: Who could check the result if the player thinks it was unfair?
+8. Pick one way AI could be used at school. Who should make the rule? Who should check if someone thinks AI made a mistake? Use two examples from this unit to explain why.
+   - START HERE: AI use: ____. Rule maker: ____. Person who checks mistakes: ____. Example 1 supports my rule because ____. Example 2 supports my rule because ____. Look back at AI3 on checking AI answers or today’s Indiana label rule for ideas.
+   - PUSH FURTHER: What makes a rule at school different from a rule in a game?
 
-**Submission:** eight short responses plus practice classification, copied through Gather All My Work into Canvas Text Entry. Student writing is not stored on GitHub.
+**Submission:** eight core responses; practice is optional and included only if attempted, copied through Gather All My Work into Canvas Text Entry. Student writing is not stored on GitHub.
 
 ## Assessment and privacy
 

@@ -1208,7 +1208,7 @@ module.exports = {
       "skill": "Framing and Generalizing from Evidence",
       "question": "Which decisions should a person still make, and who gets to set the rules?",
       "hook": "Should students be allowed to use AI to brainstorm homework? What about handing in an essay AI wrote?",
-      "overview": "Investigate individual, school, company, and government rules. Review a real Indiana disclosure law. Decide when AI should be allowed, restricted, or checked.",
+      "overview": "Who makes the rules for AI? Read three short examples. Then make and play an escape room. Test one rule and see what happens when you change it.",
       "learningTargets": [
         {
           "skill": "Policy",
@@ -1234,49 +1234,42 @@ module.exports = {
         },
         {
           "skill": "Argument",
-          "criteria": "I can write an enforceable one-sentence policy and defend it."
+          "criteria": "I can test and revise an AI rule, then defend it with evidence from the unit."
         }
       ],
       "chapters": [
         {
-          "title": "Four layers of rules",
+          "title": "Who makes AI rules?",
           "paragraphs": [
-            "Your choices shape what you type and trust. Schools define acceptable learning and academic integrity. Companies set terms and safety restrictions. Governments pass laws and regulations.",
-            "A useful rule must say what behavior it covers, who enforces it, and what happens when it is broken."
+            "You decide what you share with AI and which answers to trust. Schools set rules for classwork. Companies set rules for using their apps. Governments make laws. More than one group can make rules about the same AI tool."
           ],
-          "activity": "Sort example rules among individual, school, company, and government."
+          "activity": "Read the note. Answer Q1. The sorting game is extra practice."
         },
         {
-          "title": "Indiana already labels some AI election media",
+          "title": "Indiana’s rule for some campaign ads",
           "paragraphs": [
-            "Indiana Code 3-9-8-5 requires a specified disclosure on campaign communications containing fabricated media depicting a candidate. This is narrower than a total ban on deepfakes.",
-            "A label can preserve access to expression while warning voters. A label can also be ignored, missing, or shared separately from the original content."
+            "Indiana law requires a label when a campaign message includes certain faked media showing a candidate. The label tells voters the picture, audio, or video was digitally changed or made. This rule covers certain campaign messages.",
+            "Think about what happens when people see the label. Then think about what happens if someone shares the clip without it."
           ],
-          "activity": "What is one benefit and one weakness of a disclosure rule?"
+          "activity": "Read the notes. Answer Q2."
         },
         {
-          "title": "Fifty states and Washington",
+          "title": "Should every state have the same AI rules?",
           "paragraphs": [
-            "The president's December 2025 executive order advocates a coordinated national approach and challenges some state-level AI regulation. An executive order does not by itself erase a state statute.",
-            "A national approach might reduce inconsistency. State rules may respond to different local problems. Some federal laws already cover particular AI-related harms, even without a single comprehensive AI code."
+            "One set of U.S. rules could make things simpler for companies and people across the country. States may want rules that fit the problems people face where they live.",
+            "In December 2025 the president issued an executive order. An executive order directs work in the federal government. This one called for a national AI plan and for some state laws to be challenged. The order alone did not cancel those laws. Congress can pass federal laws. Courts can decide legal disputes."
           ],
-          "activity": "Who should decide when rules conflict?"
+          "activity": "Read the notes. Answer Q3 and Q4."
         },
         {
-          "title": "Classroom rules already exist",
-          "paragraphs": [
-            "Zionsville already has broader academic-integrity and acceptable-use rules. Whether it has a dedicated student generative-AI policy requires separate school confirmation. Do not assume using AI is automatically allowed just because a handbook does not name a specific chatbot.",
-            "MagicSchool's room is a school-managed tool. The Canvas assignment has any teacher-provided join link. Do not type private information."
-          ],
-          "activity": "Try the question 'Should AI be allowed on homework?' or use this sample reply: 'It may help students learn but should not replace their own work.' Ask whose view is missing."
+          "title": "Build and play an escape room",
+          "paragraphs": [],
+          "activity": "Follow the steps below. One puzzle is enough."
         },
         {
-          "title": "Write the rule, then test it",
-          "paragraphs": [
-            "In three fictional scenarios: a student asks AI for essay ideas; a student uses AI to study for a test; a student posts a fake video of the principal announcing a snow day. Decide Allowed, Allowed with conditions, or Not allowed.",
-            "A school rule should protect learning, transparency, fairness, privacy, and the ability to review consequences. Students may defend different rules if they support them with evidence."
-          ],
-          "activity": "Write one sentence you would propose for ZCHS, then challenge it with an edge case."
+          "title": "Save your results and turn them in",
+          "paragraphs": [],
+          "activity": "Finish Q6–Q8. Then follow the Canvas steps at the bottom of the page."
         }
       ],
       "clip": null,
@@ -1319,48 +1312,49 @@ module.exports = {
             "Government",
             "County authorities make local land-use decisions."
           ]
-        ]
+        ],
+        "optional": true
       },
       "questions": [
         {
-          "text": "Name four types of AI rule-makers. Which affects you most?",
-          "startHere": "Individual, school, company, government.",
-          "pushFurther": "How can their rules overlap?"
+          "text": "Who makes AI rules? Name four groups. Which group’s rules affect you most?",
+          "startHere": "The four groups are ____. The group that affects me most is ____ because ____.",
+          "pushFurther": "When might two groups make different rules for the same tool?"
         },
         {
-          "text": "Why might Indiana require a label on fabricated campaign media rather than ban all AI?",
-          "startHere": "Explain one benefit and one limitation.",
-          "pushFurther": "What would make disclosure effective?"
+          "text": "What is one way Indiana’s label could help voters? What is one problem the label might miss?",
+          "startHere": "The label could help by ____. It might not help when ____.",
+          "pushFurther": "What would make the label easier to notice?"
         },
         {
-          "text": "Should AI rules be identical across all states? Give both sides and decide.",
-          "startHere": "Think consistency versus local problems.",
-          "pushFurther": "Which level of government handles your example best?"
+          "text": "Should all states have the same AI rules? Give one reason for each side. Then say what you think.",
+          "startHere": "One U.S. rule could help because ____. State rules could help because ____. I think ____.",
+          "pushFurther": "Which rule would work better for the example you picked?"
         },
         {
-          "text": "Why cannot a president's executive order alone cancel a state law?",
-          "startHere": "Congress and courts have separate constitutional roles.",
-          "pushFurther": "What is the difference between a policy preference and binding law?"
+          "text": "Why did the president’s order alone leave state laws in place?",
+          "startHere": "The order tells the federal government to ____. Congress and the courts can ____.",
+          "pushFurther": "How is asking for a law different from passing a law?"
         },
         {
-          "text": "Did the chatbot or printed sample take a side on AI homework? Whose voice was missing?",
-          "startHere": "Name a perspective it did not include.",
-          "pushFurther": "How would the missing perspective change the answer?"
+          "text": "Show what you made. Paste your final game plan and name two choices you made.",
+          "startHere": "Final game plan: ____. I chose ____ and ____. On paper, give your game name, clue, and final rule.",
+          "pushFurther": "Which idea did you change? Why?"
         },
         {
-          "text": "Pick a fictional scenario and decide Allowed, Allowed with conditions, or Not allowed.",
-          "startHere": "Explain the rule and who enforces it.",
-          "pushFurther": "How could a student appeal a mistake?"
+          "text": "What rule did you test? What did you try? What actually happened?",
+          "startHere": "Rule: ____. I tried ____. What happened: ____.",
+          "pushFurther": "Did the game follow the rule you wrote?"
         },
         {
-          "text": "For the fake snow-day video, should the school, app, government, or several actors respond?",
-          "startHere": "Choose a responsible actor and say why.",
-          "pushFurther": "What are each actor's limitations?"
+          "text": "What rule did you change? What happened when you tried the same move again?",
+          "startHere": "Old rule: ____. New rule: ____. When I tried again, ____. If you could not try again, say what stopped you.",
+          "pushFurther": "Who could check the result if the player thinks it was unfair?"
         },
         {
-          "text": "CHECKPOINT: Which AI decisions should humans make, and who should set the rules? Use evidence from two topics.",
-          "startHere": "Support your rule with two examples.",
-          "pushFurther": "Test the rule against a realistic exception."
+          "text": "Pick one way AI could be used at school. Who should make the rule? Who should check if someone thinks AI made a mistake? Use two examples from this unit to explain why.",
+          "startHere": "AI use: ____. Rule maker: ____. Person who checks mistakes: ____. Example 1 supports my rule because ____. Example 2 supports my rule because ____. Look back at AI3 on checking AI answers or today’s Indiana label rule for ideas.",
+          "pushFurther": "What makes a rule at school different from a rule in a game?"
         }
       ],
       "sources": [
@@ -1380,7 +1374,23 @@ module.exports = {
           "note": "Existing academic-integrity rules; dedicated AI policy status to confirm."
         }
       ],
-      "substituteDay": false
+      "substituteDay": false,
+      "gameLab": true,
+      "teacherTiming": "0–4 opening puzzle demo. 4–17 read the three short examples and answer Q1–Q4. 17–22 open MagicSchool and start a puzzle. 22–31 play. 31–37 test one rule. 37–42 change the rule, try it again and export. 42–48 save Q5–Q8 and connect the game to a school rule. 48–55 submit and check Canvas. After lunch: CNN 10 and News Log.",
+      "agenda": [
+        "Open AI5. Read three short notes and answer Q1–Q4.",
+        "Open Escape Room Studio from Canvas. Make and play one puzzle.",
+        "Test a rule. Change the rule and try again. Save your work in Q5–Q8.",
+        "Gather All My Work. Paste it in Canvas, submit and check that it went through.",
+        "After lunch: CNN 10 and the News Log."
+      ],
+      "navLabels": [
+        "Who makes rules?",
+        "Indiana",
+        "States and U.S.",
+        "Build and play",
+        "Finish and turn in"
+      ]
     }
   ],
   "days": [

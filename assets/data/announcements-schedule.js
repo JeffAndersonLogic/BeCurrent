@@ -797,13 +797,13 @@ window.BECURRENT_SCHEDULE={
       "homeAnnouncement": "Today: AI5 - Who Makes the Rules?. Complete eight responses and submit the gathered record in Canvas.",
       "showLead": false,
       "topic": "AI5",
-      "note": "Investigate individual, school, company, and government rules. Review a real Indiana disclosure law. Decide when AI should be allowed, restricted, or checked.",
+      "note": "Who makes the rules for AI? Read three short examples. Then make and play an escape room. Test one rule and see what happens when you change it.",
       "doNow": "Which decisions should a person still make, and who gets to set the rules?",
       "agenda": [
-        "Open AI5 - Who Makes the Rules? and follow the five chapters in order.",
-        "Read the background and complete the practice sort.",
-        "Answer all eight private questions, then Gather All My Work.",
-        "Paste the complete record into the matching Canvas Text Entry assignment and submit before lunch.",
+        "Open AI5. Read three short notes and answer Q1–Q4.",
+        "Open Escape Room Studio from Canvas. Make and play one puzzle.",
+        "Test a rule. Change the rule and try again. Save your work in Q5–Q8.",
+        "Gather All My Work. Paste it in Canvas, submit and check that it went through.",
         "After lunch: CNN 10 and the News Log."
       ],
       "homework": "Finish and submit AI5 - Who Makes the Rules? in Canvas."

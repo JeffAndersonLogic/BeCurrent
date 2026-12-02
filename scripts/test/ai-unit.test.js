@@ -22,6 +22,13 @@ assert.deepStrictEqual([...ai3.matchAll(/data-opening-video="(\d)"/g)].map(x=>x[
 assert(ai3.indexOf('id="opening-videos"')<ai3.indexOf('id="student-flow"'));
 for(const id of ['mkbKUJRmnK4','7KqrfwGeCko','5VVgDQRIuBo','QvRZuHQBTps','wxEpPin8MWw','MtEe3NJnqQs'])assert(ai3.includes('watch?v='+id));
 assert.match(pages['teacher/ai-topic-03-os.html'],/filing at minute 48/);
+// The creation lab must preserve the eight saved response slots and Canvas route.
+const ai5=pages['ai/block-05.html'];
+assert.deepStrictEqual([...ai5.matchAll(/data-slot="(ai-q\d)"/g)].map(x=>x[1]),Array.from({length:8},(_,i)=>'ai-q'+(i+1)));
+assert(ai5.indexOf('id="escape-room-studio"')<ai5.indexOf('id="ai-q5"'));
+assert(ai5.indexOf('id="ai-q8"')<ai5.indexOf('id="gather-work"'));
+assert(pages['docs/ai-unit/AI5-MagicSchool-Chatbot-Prompt.txt']);
+assert(pages['teacher/ai-topic-05-os.html'].includes('AI5-MagicSchool-Chatbot-Prompt.txt'));
 // AI4's three rounds reuse saved response IDs and place each checkpoint after
 // its actual answers, without inheriting AI3's courtroom-specific directions.
 const ai4=pages['ai/block-04.html'];
