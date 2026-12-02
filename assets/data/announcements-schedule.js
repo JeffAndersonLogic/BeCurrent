@@ -807,6 +807,16 @@ window.BECURRENT_SCHEDULE={
         "After lunch: CNN 10."
       ],
       "homework": "Finish and submit AI5 - Who Makes the Rules? in Canvas.",
+      "feature": {
+        "kicker": "Today / build and play",
+        "headline": "AI5 Escape Room Studio",
+        "line": "Play one puzzle, test a rule, then change it and try again.",
+        "logoLabel": "Built with",
+        "logo": "assets/images/partners/magicschool-logo.png",
+        "logoAlt": "MagicSchool",
+        "logoWidth": 792,
+        "logoHeight": 96
+      },
       "showWire": true
     },
     {

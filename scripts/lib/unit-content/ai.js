@@ -1376,6 +1376,16 @@ module.exports = {
       ],
       "substituteDay": false,
       "gameLab": true,
+      "boardFeature": {
+        "kicker": "Today / build and play",
+        "headline": "AI5 Escape Room Studio",
+        "line": "Play one puzzle, test a rule, then change it and try again.",
+        "logoLabel": "Built with",
+        "logo": "assets/images/partners/magicschool-logo.png",
+        "logoAlt": "MagicSchool",
+        "logoWidth": 792,
+        "logoHeight": 96
+      },
       "openingVideoLabel": "START HERE / CLASS OPENER",
       "openingVideoIntro": "Watch this short clip before you start Q1.",
       "openingVideos": [
