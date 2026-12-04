@@ -14,36 +14,36 @@ window.BECURRENT_DAILY_NEWS = {
   },
   wire: [
     {
-      category: "World / International",
-      headline: "Leaflets demanding free elections dropped over Cuba, angering Havana",
-      dek: "Leaflets dropped over Havana called for free elections and freedom of speech. Cuba’s government condemned the drop.",
+      category: "World / Security",
+      headline: "France, U.K. dismiss Russia's claim of call about annexation",
+      dek: "Russia summoned the ambassadors of the United Kingdom and France Friday over a transcript of a call between their leaders widely dismissed as fabricated.",
       source: "CBS News",
       published: "December 4, 2026",
-      url: "https://www.cbsnews.com/news/cuba-havana-plane-leaflets-free-elections/"
+      url: "https://www.cbsnews.com/news/russia-macron-burnham-fake-call-transcript/"
     },
     {
-      category: "Economy",
-      headline: "U.S. labor market unexpectedly shed 6,000 jobs in November",
-      dek: "The latest jobs report signals that employers may be starting to hit the brakes on hiring as they grapple with elevated interest rates and inflation.",
+      category: "Climate / Environment",
+      headline: "Renewable energy is still growing globally, despite collapse of UN climate talks",
+      dek: "Interest in renewable energy is booming, even as recent U.N. climate talks yielded some progress on electrification but failed to produce an agreement on reducing fossil fuel use. Experts said cheap solar power and growing concerns over imported fuels are driving investment.",
+      source: "PBS News",
+      published: "December 4, 2026",
+      url: "https://www.pbs.org/newshour/world/renewable-energy-is-still-growing-globally-despite-collapse-of-un-climate-talks"
+    },
+    {
+      category: "U.S. / Democracy",
+      headline: "Supreme Court declines to stop execution of Fort Hood shooter",
+      dek: "Nidal Hasan, the former U.S. Army soldier who killed 13 people at Fort Hood, Texas, is set to be executed by firing squad Saturday.",
       source: "CBS News",
       published: "December 4, 2026",
-      url: "https://www.cbsnews.com/news/november-jobs-report-us-hiring-unemployment-rate/"
+      url: "https://www.cbsnews.com/news/supreme-court-nidal-hasan-fort-hood-execution/"
     },
     {
       category: "U.S. / National",
-      headline: "Judge allows Kennedy Center to close for 2 years for repairs",
-      dek: "A federal judge removed part of an earlier order, clearing the way for the Kennedy Center’s main building to close for roughly two years of repairs.",
+      headline: "Judge extends block on arch, siding with veterans and Kennedy family",
+      dek: "A federal judge extended her block on a 250-foot triumphal arch backed by President Trump, siding with city and state governments, Vietnam War veterans and Kennedy family members.",
       source: "CBS News",
       published: "December 4, 2026",
-      url: "https://www.cbsnews.com/news/judge-kennedy-center-renovations-close/"
-    },
-    {
-      category: "World / Security",
-      headline: "Iran doubles down on demands to end war, reopen Strait of Hormuz",
-      dek: "Iran’s top security official said the country would not negotiate on its seven conditions for a ceasefire that would reopen the Strait of Hormuz.",
-      source: "CBS News",
-      published: "December 4, 2026",
-      url: "https://www.cbsnews.com/live-updates/iran-war-donald-trump-strait-of-hormuz-israel-strikes-doubles-down-demands/"
+      url: "https://www.cbsnews.com/news/judge-extends-block-trump-triumphal-arch-veterans-kennedy-family/"
     }
   ]
 };
