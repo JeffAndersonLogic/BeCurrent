@@ -2,45 +2,48 @@
 window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-12-04",
   lead: {
-    category: "Technology",
-    headline: "Senators question Nvidia's CEO about AI chip exports",
-    dek: "Republicans and Democrats pressed Jensen Huang on how advanced Nvidia chips reached China despite U.S. export restrictions. Huang pointed to customers further down the supply chain.",
-    source: "Associated Press",
-    published: "December 3, 2026",
-    url: "https://apnews.com/article/nvidia-huang-senate-hearing-12fa076ae441296b2a8f456869eb0a30"
+    category: "U.S. / National",
+    headline: "16 U.S. states will raise their minimum wage in 2027 — see where",
+    dek: "While the federal minimum wage remains stuck at 2009 levels, some U.S. states, counties and cities are raising their baseline hourly pay in 2027.",
+    source: "CBS News",
+    published: "December 4, 2026",
+    url: "https://www.cbsnews.com/news/minimum-wage-increase-states-cities-counties-hourly-pay-2027/",
+    image: "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/04/4d8ec809-b845-42ca-b775-a503292012ab/thumbnail/1200x630/4160f9323de8fa9e4bb81d957ada2281/gettyimages-1439715214.jpg",
+    imageCredit: "Image: CBS News",
+    imageCreditUrl: "https://www.cbsnews.com/news/minimum-wage-increase-states-cities-counties-hourly-pay-2027/"
   },
   wire: [
     {
-      category: "World / International",
-      headline: "U.N. seeks $2.8 billion for hunger relief in three countries",
-      dek: "The U.N. chief warned that conflict, poor harvests and rising food prices are worsening hunger in Sudan, South Sudan and Somalia. He asked donors to close a $2.8 billion funding gap.",
-      source: "Associated Press",
-      published: "December 3, 2026",
-      url: "https://apnews.com/article/un-famine-threat-africa-sudan-somalia-guterres-b4951d7afe8d666942bc696c9612f9d3"
-    },
-    {
-      category: "Indiana",
-      headline: "Indiana seeks five new voices for its trails board",
-      dek: "The state is taking applications for five seats on a board that advises the Department of Natural Resources on trails. Open seats include representatives for cyclists and people who use water trails.",
-      source: "WFYI",
-      published: "December 3, 2026",
-      url: "https://www.wfyi.org/statewide/2026-12-03/indiana-looks-to-fill-five-spots-on-its-trails-advisory-board"
-    },
-    {
-      category: "Science / Space",
-      headline: "Why Mercury's north pole can be so cold",
-      dek: "NASA featured a BepiColombo image of craters near Mercury's north pole. Their floors can stay in permanent shadow even though Mercury is the planet closest to the Sun.",
-      source: "NASA Science",
-      published: "December 4, 2026",
-      url: "https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/"
-    },
-    {
-      category: "U.S. / Government",
-      headline: "Federal proposal would change school lunch standards",
-      dek: "Federal officials proposed reducing sugar and increasing protein in school meals. The proposed requirements are not final.",
+      category: "World / Security",
+      headline: "Nvidia \"core strategic partner\" has links to Chinese military",
+      dek: "Nvidia",
       source: "CBS News",
-      published: "December 3, 2026",
-      url: "https://www.cbsnews.com/news/school-lunch-rules-ultraprocessed-food-definition/"
+      published: "December 4, 2026",
+      url: "https://www.cbsnews.com/news/nvidia-core-partner-part-owned-beijing-links-chinese-military/"
+    },
+    {
+      category: "Economy",
+      headline: "U.S. hiring stalls as employers cut 6,000 jobs in November and wage growth was weak",
+      dek: "U.S. hiring unexpectedly stalled last month as employers cut 6,000 jobs. Economists had expected to see a solid 90,000 new jobs in November. The Labor Department also reported Friday that revisions had shaved 78,000 jobs from September and October payrolls.",
+      source: "PBS News",
+      published: "December 4, 2026",
+      url: "https://www.pbs.org/newshour/economy/u-s-hiring-stalls-as-employers-cut-6000-jobs-in-november-and-wage-growth-was-weak"
+    },
+    {
+      category: "U.S. / National",
+      headline: "WATCH LIVE: Trump defends his foreign policy legacy at Reagan National Defense Forum",
+      dek: "The moment gives President Donald Trump an opportunity to begin defining his legacy on foreign policy as he sees it, even as the Iran war remains unresolved and his attempts to broker peace in Ukraine and Gaza have been unsuccessful.",
+      source: "PBS News",
+      published: "December 4, 2026",
+      url: "https://www.pbs.org/newshour/politics/watch-live-trump-defends-his-foreign-policy-legacy-at-reagan-national-defense-forum"
+    },
+    {
+      category: "World / Security",
+      headline: "Iran doubles down on demands to end war, reopen Strait of Hormuz",
+      dek: "Iran says it will give",
+      source: "CBS News",
+      published: "December 4, 2026",
+      url: "https://www.cbsnews.com/live-updates/iran-war-donald-trump-strait-of-hormuz-israel-strikes-doubles-down-demands/"
     }
   ]
 };
