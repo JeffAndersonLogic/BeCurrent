@@ -126,7 +126,7 @@ module.exports=function renderAi(unit){
 }
 function redirectPage(file,label){return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${E(label)} | BeCurrent</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><meta http-equiv="refresh" content="0; url=${E(file)}"></head><body><main><h1>${E(label)}</h1><p>This lesson has been renumbered. <a href="${E(file)}">Open the updated lesson</a>.</p></main></body></html>\n`;}
  const files={"ai/opening-film.html":renderFilmDay(topics[0]),"ai/november-09-interview.html":semester.film(),"ai/print-topic-02.html":renderPrintableAI1(topics[0]),"teacher/ai-film-os.html":renderFilmTeacher(),"teacher/ai-film-projector.html":renderFilmProjector(),"ai/index.html":renderIndex(),"docs/canvas/ai-unit-calendar.html":renderCanvasGuide(),"teacher/ai-unit-os.html":renderTeacherHub(),"finals/study-guide.html":semester.finalGuide()};
- // AI6 Exam Review Desk: one module feeds the student page, the paper route, the teacher OS, the projector and the chatbot.
+ // AI6 Exam Review Desk: one module feeds the student page, the teacher OS, the projector and the chatbot.
  Object.assign(files,require('./ai6-review-desk').files());
  const ai4=topics.find(t=>t.n===4);
  const ai4Event=calendar.events.find(e=>e.code==='AI4');

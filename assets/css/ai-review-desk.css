@@ -1,5 +1,5 @@
 /* BeCurrent | AI6 Exam Review Desk | 2026-12-04
- * Components for ai/study-guide.html, ai/print-review-desk.html and the AI6 teacher pages.
+ * Components for ai/study-guide.html and the AI6 teacher pages.
  * Sits on top of ai-midnight-ember.css (its tokens and masthead). Generated pages come from
  * scripts/lib/ai6-review-desk.js. No remote fonts, images or scripts.
  */
@@ -176,7 +176,7 @@
 .rd-ms{margin:0;background:var(--ai-reading);padding:16px 20px;border-radius:4px;text-align:center}
 .rd-ms img{display:block;width:220px;height:auto}
 .rd-ms figcaption{margin-top:8px;font-size:12px;font-weight:800;color:#4c5568;letter-spacing:.04em}
-.rd-quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:30px 0 0}
+.rd-quick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:30px 0 0}
 .rd-quick a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--rd-card);border:1px solid var(--rd-line);border-top:4px solid var(--ai-ember);padding:14px 16px;border-radius:3px}
 .rd-quick a:nth-child(even){border-top-color:var(--ai-iris)}
 .rd-quick a:hover{border-color:var(--ai-ember)}
@@ -189,25 +189,3 @@
 .rd-pre-status{font-weight:850;color:#2f8a5f}
 .rd-table-wide td:first-child{white-space:normal;width:32%}
 @media (max-width:980px){.rd-quick{grid-template-columns:1fr 1fr}.rd-t-top{grid-template-columns:1fr}}
-
-/* paper route */
-body.rd-print{-webkit-print-color-adjust:exact;print-color-adjust:exact;margin:0;background:#fff;color:#111;font:13.5px/1.45 Georgia,'Times New Roman',serif}
-.rd-print main{max-width:800px;margin:0 auto;padding:22px}
-.rp-head{display:flex;gap:18px;align-items:center;border-bottom:4px solid #ce1400;padding-bottom:12px;margin-bottom:12px}
-.rp-head img{width:200px;height:auto}
-.rp-head p{margin:0;font:800 11px/1.2 system-ui,sans-serif;letter-spacing:.14em;color:#ce1400}
-.rp-head h1{margin:4px 0 0;font:850 24px/1.1 system-ui,sans-serif;letter-spacing:-.03em}
-.rp-how{background:#f4f0e8;padding:10px 12px;border-left:4px solid #1b3a5c}
-.rp-lesson{break-inside:avoid-page;margin:16px 0}
-.rp-lesson h2{font:850 19px/1.2 system-ui,sans-serif;margin:0 0 2px;border-bottom:1px solid #999;padding-bottom:4px}
-.rp-lesson h2 span{background:#111;color:#fff;padding:1px 7px;font-size:14px;margin-right:6px}
-.rp-big{margin:4px 0 6px;font-style:italic}
-.rp-lesson ol{margin:4px 0;padding-left:22px}
-.rp-lesson li{margin:4px 0;break-inside:avoid}
-.rp-q{margin:0;font-weight:700}
-.rp-c{margin:2px 0 0;font-size:12px;color:#333}
-.rp-c i{color:#555}
-.rp-apply,.rp-fake{border:1px solid #bbb;padding:6px 10px;margin:8px 0;break-inside:avoid}
-.rp-apply p,.rp-fake p{margin:0 0 4px}
-.rp-foot{border-top:2px solid #111;padding-top:8px;font-weight:700}
-@media print{.rd-print main{padding:0}@page{margin:.5in}}

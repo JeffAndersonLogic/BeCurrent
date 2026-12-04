@@ -16,7 +16,7 @@ Put the room link in the Canvas assignment **AI - Exam Reference Guide** only, n
 
 For each of four boxes (AI2 to AI5): Cold Read (five questions, no notes), Clue Ladder (two clues, then two choices), Apply It (one exam-style question), Spot the Fake (three notes, one wrong), Write Your Box (the bot checks each must-know as covered, inaccurate or missing, and never writes the notes), then a Quick Check (three new multiple-choice questions on that box). After all four boxes: PRETEST, a 12-question Practice Test with the guide open, three per lesson, ending in a readiness report per box. The bot writes the multiple-choice questions fresh from its fact sheet, so every retake is new; they are practice, not exam items. Commands: START, AI2 to AI5, HINT, SKIP, CHECK, QUIZ, PRETEST, SCORE, SUPPORT, RAPID, BOSS, HELP, DONE.
 
-The student page (`ai/study-guide.html`) shows only what the bot will check and a tracker of the five moves per box. The questions and clues are in the bot and on the printed paper route, never on the student page, so the chat stays the route. Print the paper route as the fallback if MagicSchool fails.
+The student page (`ai/study-guide.html`) shows only what the bot will check and a tracker of the five moves per box. The questions and clues are only in the bot, never on the student page, so the chat stays the route. There is no paper copy. If MagicSchool fails, students reopen a lesson from its box, draft that box in the PDF, and run CHECK when the chat is back.
 
 ## Preview before class
 

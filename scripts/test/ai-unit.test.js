@@ -154,7 +154,7 @@ assert.match(pages['teacher/ai-review-os.html'],/December 8/);
   for(const n of l.fake.notes)assert(!guideText.includes(n),l.code+' Spot the Fake stays in the bot');
  }
  for(const b of desk.BOSS){assert(!guideText.includes(b.q),'Final Boss stays in the bot');}
- assert.doesNotMatch(guide,/print-review-desk\.html/,'the paper route is the teacher\'s fallback, not a student link');
+ assert(!pages['ai/print-review-desk.html']&&!fs.existsSync(path.join(ROOT,'ai/print-review-desk.html')),'no paper copy of the Review Desk (Jeff, 2026-12-04)');
  assert.match(guide,/Type PRETEST in the chat/);assert.match(guide,/Quick Check/);
  assert.match(guide,/ai-review-desk\.css/);assert.match(guide,/ai-review-desk\.js/);
  assert.match(guide,/AI - Exam Reference Guide/);
@@ -171,9 +171,10 @@ assert.match(pages['teacher/ai-review-os.html'],/December 8/);
  assert.match(prompt,/^BOSS: /m);assert.match(prompt,/^PRETEST: /m);assert.match(prompt,/^QUIZ: /m);
  for(const want of [/QUICK CHECK \(after every BOX EARNED\)/,/PRACTICE TEST \(command PRETEST\)/,/READINESS REPORT/,/Never reuse a COLD READ, APPLY IT, or FINAL BOSS question/,/never facts about AI, studies, laws, numbers, dates, or events/,/If your answer was wrong, say so plainly/,/not exam questions/])assert.match(prompt,want,'the bot writes multiple-choice practice by '+want);
  assert(prompt.indexOf('WRITING MULTIPLE-CHOICE QUESTIONS')<prompt.indexOf('=== AI2'),'the multiple-choice rules sit above the fact sheet, so a cut-off paste keeps them');assert.match(prompt,/END OF FACT SHEET\n$/);
- for(const f of ['ai/study-guide.html','ai/print-review-desk.html','teacher/ai-review-os.html','teacher/ai-review-projector.html','docs/ai-unit/AI6-MagicSchool-Chatbot-Prompt.txt','docs/ai-unit/AI6-MagicSchool-Launch-Kit.md']){
+ for(const f of ['ai/study-guide.html','teacher/ai-review-os.html','teacher/ai-review-projector.html','docs/ai-unit/AI6-MagicSchool-Chatbot-Prompt.txt','docs/ai-unit/AI6-MagicSchool-Launch-Kit.md']){
   assert(pages[f],f+' is generated');
   assert.doesNotMatch(pages[f],/magicschool\.ai\//i,f+': MagicSchool join links stay in Canvas');
+  assert.doesNotMatch(pages[f].replace(/<[^>]+>/g,' '),/\bpaper (route|version|copy of the Review)|\bprinted paper|print-review-desk|\bhandwrit/i,f+': no paper option (Jeff, 2026-12-04)');
   const prose=pages[f].replace(/<[^>]+>/g,' ');
   assert.doesNotMatch(prose,/[–—]/,f+': no en or em dash in prose');
   assert.doesNotMatch(prose,/\bAP\b|Advanced Placement/,f+': no AP framing');
