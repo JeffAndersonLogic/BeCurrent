@@ -16,7 +16,7 @@ window.BECURRENT_DAILY_NEWS = {
     {
       category: "World / International",
       headline: "Leaflets demanding free elections dropped over Cuba, angering Havana",
-      dek: "Witnesses said they saw two planes flying over the Cuban capital as people and security officials gathered near the island",
+      dek: "Leaflets dropped over Havana called for free elections and freedom of speech. Cuba’s government condemned the drop.",
       source: "CBS News",
       published: "December 4, 2026",
       url: "https://www.cbsnews.com/news/cuba-havana-plane-leaflets-free-elections/"
@@ -32,7 +32,7 @@ window.BECURRENT_DAILY_NEWS = {
     {
       category: "U.S. / National",
       headline: "Judge allows Kennedy Center to close for 2 years for repairs",
-      dek: "The Kennedy Center",
+      dek: "A federal judge removed part of an earlier order, clearing the way for the Kennedy Center’s main building to close for roughly two years of repairs.",
       source: "CBS News",
       published: "December 4, 2026",
       url: "https://www.cbsnews.com/news/judge-kennedy-center-renovations-close/"
@@ -40,7 +40,7 @@ window.BECURRENT_DAILY_NEWS = {
     {
       category: "World / Security",
       headline: "Iran doubles down on demands to end war, reopen Strait of Hormuz",
-      dek: "Iran says it will give",
+      dek: "Iran’s top security official said the country would not negotiate on its seven conditions for a ceasefire that would reopen the Strait of Hormuz.",
       source: "CBS News",
       published: "December 4, 2026",
       url: "https://www.cbsnews.com/live-updates/iran-war-donald-trump-strait-of-hormuz-israel-strikes-doubles-down-demands/"
