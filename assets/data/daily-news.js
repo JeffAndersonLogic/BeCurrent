@@ -2,40 +2,40 @@
 window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-12-04",
   lead: {
-    category: "U.S. / National",
-    headline: "16 U.S. states will raise their minimum wage in 2027 — see where",
-    dek: "While the federal minimum wage remains stuck at 2009 levels, some U.S. states, counties and cities are raising their baseline hourly pay in 2027.",
-    source: "CBS News",
+    category: "U.S. / Democracy",
+    headline: "Supreme Court rejects appeal for religious exemption to Maine school vaccine requirements",
+    dek: "The high court turned back for now an emergency appeal from the group We The Patriots, which represented the father of a middle-school student who asked for an exception to two required shots.",
+    source: "PBS News",
     published: "December 4, 2026",
-    url: "https://www.cbsnews.com/news/minimum-wage-increase-states-cities-counties-hourly-pay-2027/",
-    image: "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/04/4d8ec809-b845-42ca-b775-a503292012ab/thumbnail/1200x630/4160f9323de8fa9e4bb81d957ada2281/gettyimages-1439715214.jpg",
-    imageCredit: "Image: CBS News",
-    imageCreditUrl: "https://www.cbsnews.com/news/minimum-wage-increase-states-cities-counties-hourly-pay-2027/"
+    url: "https://www.pbs.org/newshour/politics/supreme-court-rejects-appeal-for-religious-exemption-to-maine-school-vaccine-requirements",
+    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-03T141444Z_2094278882_RC2D0PA4HQMO_RTRMADP_3_USA-COURT-1024x683.jpg",
+    imageCredit: "Image: PBS News",
+    imageCreditUrl: "https://www.pbs.org/newshour/politics/supreme-court-rejects-appeal-for-religious-exemption-to-maine-school-vaccine-requirements"
   },
   wire: [
     {
-      category: "World / Security",
-      headline: "Nvidia \"core strategic partner\" has links to Chinese military",
-      dek: "Nvidia",
+      category: "World / International",
+      headline: "Leaflets demanding free elections dropped over Cuba, angering Havana",
+      dek: "Witnesses said they saw two planes flying over the Cuban capital as people and security officials gathered near the island",
       source: "CBS News",
       published: "December 4, 2026",
-      url: "https://www.cbsnews.com/news/nvidia-core-partner-part-owned-beijing-links-chinese-military/"
+      url: "https://www.cbsnews.com/news/cuba-havana-plane-leaflets-free-elections/"
     },
     {
       category: "Economy",
-      headline: "U.S. hiring stalls as employers cut 6,000 jobs in November and wage growth was weak",
-      dek: "U.S. hiring unexpectedly stalled last month as employers cut 6,000 jobs. Economists had expected to see a solid 90,000 new jobs in November. The Labor Department also reported Friday that revisions had shaved 78,000 jobs from September and October payrolls.",
-      source: "PBS News",
+      headline: "U.S. labor market unexpectedly shed 6,000 jobs in November",
+      dek: "The latest jobs report signals that employers may be starting to hit the brakes on hiring as they grapple with elevated interest rates and inflation.",
+      source: "CBS News",
       published: "December 4, 2026",
-      url: "https://www.pbs.org/newshour/economy/u-s-hiring-stalls-as-employers-cut-6000-jobs-in-november-and-wage-growth-was-weak"
+      url: "https://www.cbsnews.com/news/november-jobs-report-us-hiring-unemployment-rate/"
     },
     {
       category: "U.S. / National",
-      headline: "WATCH LIVE: Trump defends his foreign policy legacy at Reagan National Defense Forum",
-      dek: "The moment gives President Donald Trump an opportunity to begin defining his legacy on foreign policy as he sees it, even as the Iran war remains unresolved and his attempts to broker peace in Ukraine and Gaza have been unsuccessful.",
-      source: "PBS News",
+      headline: "Judge allows Kennedy Center to close for 2 years for repairs",
+      dek: "The Kennedy Center",
+      source: "CBS News",
       published: "December 4, 2026",
-      url: "https://www.pbs.org/newshour/politics/watch-live-trump-defends-his-foreign-policy-legacy-at-reagan-national-defense-forum"
+      url: "https://www.cbsnews.com/news/judge-kennedy-center-renovations-close/"
     },
     {
       category: "World / Security",
