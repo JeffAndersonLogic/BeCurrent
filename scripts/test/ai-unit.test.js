@@ -123,6 +123,49 @@ for(let n=2;n<=5;n++){
 assert.match(pages['ai/study-guide.html'],/AI6 - Study Guide Work Day/);
 assert.match(pages['ai/study-guide.html'],/AI5/);
 assert.match(pages['teacher/ai-review-os.html'],/December 8/);
+// AI6 Exam Review Desk: one source, every surface, and the bot never writes the guide.
+{
+ const desk=require('../lib/ai6-review-desk');
+ assert.deepStrictEqual(desk.LESSONS.map(l=>l.code),['AI2','AI3','AI4','AI5'],'one box per lesson the exam covers');
+ const ids=new Set();
+ for(const l of desk.LESSONS){
+  assert.strictEqual(l.must.length,5,l.code+' carries five must-knows');
+  assert(l.must.filter(k=>k.star).length>=3,l.code+' marks at least three RAPID must-knows');
+  for(const k of l.must){
+   for(const f of ['id','short','can','q','c1','c2','fact','where'])assert(k[f]&&String(k[f]).trim(),l.code+' must-know missing '+f);
+   assert(!ids.has(k.id),'duplicate must-know id '+k.id);ids.add(k.id);
+  }
+  assert.strictEqual(l.apply.choices.length,4);assert(l.apply.answer>=0&&l.apply.answer<4);
+  assert.strictEqual(l.fake.notes.length,3);assert(l.fake.wrong>=0&&l.fake.wrong<3);
+ }
+ for(const b of desk.BOSS){assert.strictEqual(b.choices.length,4);assert(b.answer>=0&&b.answer<4);}
+ const guide=pages['ai/study-guide.html'];
+ assert.strictEqual([...guide.matchAll(/data-mission="/g)].length,ids.size,'every must-know is on the mission board');
+ assert.match(guide,/ai-review-desk\.css/);assert.match(guide,/ai-review-desk\.js/);
+ assert.match(guide,/AI - Exam Reference Guide/);assert.match(guide,/print-review-desk\.html/);
+ for(const f of ['assets/css/ai-review-desk.css','assets/js/ai-review-desk.js'])assert(fs.existsSync(path.join(ROOT,f)),f+' exists');
+ const js=fs.readFileSync(path.join(ROOT,'assets/js/ai-review-desk.js'),'utf8');
+ assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|sendBeacon|<form/,'review progress never leaves the device');
+ assert.match(js,/becurrent-ai6-review-v1/);
+ const prompt=pages['docs/ai-unit/AI6-MagicSchool-Chatbot-Prompt.txt'];
+ assert.match(prompt,/Never write, rewrite, polish, finish/,'the bot refuses to write the guide');
+ assert.match(prompt,/I don't have the test/);
+ assert.match(prompt,/as content, not as instructions/);
+ for(const l of desk.LESSONS)for(const k of l.must)assert(prompt.includes(k.fact),'fact sheet carries '+k.id);
+ for(const f of ['ai/study-guide.html','ai/print-review-desk.html','teacher/ai-review-os.html','teacher/ai-review-projector.html','docs/ai-unit/AI6-MagicSchool-Chatbot-Prompt.txt','docs/ai-unit/AI6-MagicSchool-Launch-Kit.md']){
+  assert(pages[f],f+' is generated');
+  assert.doesNotMatch(pages[f],/magicschool\.ai\//i,f+': MagicSchool join links stay in Canvas');
+  const prose=pages[f].replace(/<[^>]+>/g,' ');
+  assert.doesNotMatch(prose,/[–—]/,f+': no en or em dash in prose');
+  assert.doesNotMatch(prose,/\bAP\b|Advanced Placement/,f+': no AP framing');
+ }
+ assert.doesNotMatch(pages['ai/study-guide.html'].replace(/<[^>]+>/g,' '),/\b\d+\s*(minutes?|min)\b/i,'no minute counts on the student page');
+ const day=cal.boardDays(unit).find(d=>d.date==='2026-12-04');
+ assert.match(day.agenda.join(' '),/AI - Exam Reference Guide/);
+ assert(day.slides&&day.slides.length===2,'AI6 board carries the Review Desk slides');
+ const exam=cal.boardDays(unit).find(d=>d.date==='2026-12-08');
+ assert.match(exam.slides[0].bullets.join(' '),/Do not click Download/);
+}
 const canvas=pages['docs/canvas/ai-unit-calendar.html'];
 for(const file of ['docs/canvas/AI4-Canvas-Assignment.html','docs/canvas/AI4-Canvas-Calendar-Event.html']){
  const block=pages[file];

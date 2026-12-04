@@ -822,30 +822,70 @@ window.BECURRENT_SCHEDULE={
     {
       "date": "2026-12-04",
       "topicTitle": "AI6 - Study Guide Work Day",
-      "homeAnnouncement": "Today: AI6 - Study Guide Work Day. Review the AI unit for the December 8 exam.",
+      "homeAnnouncement": "Today: AI6 - Study Guide Work Day. AI6 Exam Review Desk: build your one-page guide for the December 8 exam.",
       "showLead": false,
       "topic": "AI6",
-      "note": "AI6 is the study-guide work day; review AI2–AI5 and the opening NOVA film for the December 8 exam.",
+      "note": "AI6 is the Exam Review Desk: students earn the four boxes of their one-page reference guide (AI2 to AI5) by retrieving, applying and checking every must-know. The MagicSchool bot checks the guide; it never writes it.",
       "agenda": [
-        "Open the AI study guide.",
-        "Review AI2–AI5: how AI works, errors and verification, local impacts, and rule-making.",
-        "Connect the full NOVA film from AI1 to the four investigations.",
-        "Check weak areas and prepare for the AI Unit Exam on December 8."
+        "Canvas: open AI - Exam Reference Guide and download the blank guide.",
+        "MagicSchool: open BeCurrent Exam Review Desk (AI6) and type START.",
+        "Each box: Cold Read, Clue Ladder, Apply It, Spot the Fake, Write Your Box.",
+        "Save the PDF with your changes, reopen it to check, then upload it to AI - Exam Reference Guide."
       ],
-      "homework": "Finish studying AI2–AI5 and the NOVA introduction for December 8."
+      "homework": "Finish and upload your reference guide to AI - Exam Reference Guide before the December 8 exam.",
+      "slides": [
+        {
+          "kicker": "AI6 / Exam Review Desk",
+          "title": "Build your guide. Prove you know it.",
+          "bullets": [
+            "1. Canvas: open AI - Exam Reference Guide and download the blank guide.",
+            "2. MagicSchool: BeCurrent Exam Review Desk (AI6). Type START.",
+            "3. Shakiest lesson first. The bot checks your notes; it never writes them.",
+            "4. Save with your changes, reopen to check, upload."
+          ],
+          "url": "https://jeffandersonlogic.github.io/BeCurrent/ai/study-guide.html",
+          "linkLabel": "Open the Exam Review Desk"
+        },
+        {
+          "kicker": "Every box / five moves",
+          "title": "Cold Read. Clue Ladder. Apply It. Spot the Fake. Write Your Box.",
+          "bullets": [
+            "Cold Read: five questions, no notes.",
+            "Clue Ladder: a clue, a smaller clue, then two choices.",
+            "Apply It: one exam-style question about a new situation.",
+            "Spot the Fake: three notes, one wrong. Find it and fix it.",
+            "Write Your Box: your words, checked against the lessons."
+          ]
+        }
+      ]
     },
     {
       "date": "2026-12-08",
       "topicTitle": "AI Unit Exam",
       "homeAnnouncement": "Today: AI Unit Exam. Complete the AI assessment in Canvas.",
       "showLead": false,
-      "note": "AI unit assessment in Canvas. Review materials remain on BeCurrent; questions and answers stay in Canvas.",
+      "note": "AI Unit Exam in Canvas: 25 multiple-choice questions on AI2 to AI5. Students may use the one-page reference guide they submitted to AI - Exam Reference Guide; questions and answers stay in Canvas.",
       "agenda": [
-        "Open Canvas when instructed.",
-        "Complete and submit the AI Unit Exam.",
-        "Check your submission confirmation."
+        "Open your submitted reference guide (steps on screen).",
+        "Open the AI Unit Exam in Canvas when instructed.",
+        "Read each question fully and choose the answer the evidence supports.",
+        "Submit and check your confirmation."
       ],
-      "homework": "No additional AI assignment."
+      "homework": "No additional AI assignment.",
+      "slides": [
+        {
+          "kicker": "AI Unit Exam / your reference guide",
+          "title": "How to open your guide",
+          "bullets": [
+            "1. Open Canvas, then Assignments.",
+            "2. Click AI - Exam Reference Guide.",
+            "3. Click Submission Details.",
+            "4. Click your file to open it.",
+            "5. Do not click Download.",
+            "Only a guide you submitted can be used on the exam."
+          ]
+        }
+      ]
     },
     {
       "date": "2026-12-10",
