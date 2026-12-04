@@ -90,6 +90,11 @@
 .rd-boss-cta h2{font-size:clamp(34px,4.4vw,58px)}
 .rd-boss-cta h2:after{content:"";display:block;width:90px;height:5px;background:var(--rd-signal);margin:16px auto 0}
 .rd-boss-cta .rd-sub{margin:0 auto}
+.rd-pt{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:22px auto 0;padding:0;max-width:980px}
+.rd-pt li{border:1px solid var(--rd-line);background:#151a29;color:#dfe2ee;padding:10px 16px;border-radius:999px;font-size:15px}
+.rd-pt b{color:var(--ai-ember);letter-spacing:.04em}
+.rd-qc{color:#283044;margin:12px 0 0;padding:10px 12px;border-left:4px solid var(--rd-signal);background:rgba(224,83,63,.08);font-size:15px;line-height:1.45}
+.rd-qc b{color:#a8321f}
 .rd-reset{text-align:right}
 
 /* buttons */

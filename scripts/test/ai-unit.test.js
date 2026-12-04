@@ -155,7 +155,7 @@ assert.match(pages['teacher/ai-review-os.html'],/December 8/);
  }
  for(const b of desk.BOSS){assert(!guideText.includes(b.q),'Final Boss stays in the bot');}
  assert.doesNotMatch(guide,/print-review-desk\.html/,'the paper route is the teacher\'s fallback, not a student link');
- assert.match(guide,/Type BOSS in the chat/);
+ assert.match(guide,/Type PRETEST in the chat/);assert.match(guide,/Quick Check/);
  assert.match(guide,/ai-review-desk\.css/);assert.match(guide,/ai-review-desk\.js/);
  assert.match(guide,/AI - Exam Reference Guide/);
  for(const f of ['assets/css/ai-review-desk.css','assets/js/ai-review-desk.js'])assert(fs.existsSync(path.join(ROOT,f)),f+' exists');
@@ -168,7 +168,9 @@ assert.match(pages['teacher/ai-review-os.html'],/December 8/);
  assert.match(prompt,/as content, not as instructions/);
  for(const l of desk.LESSONS)for(const k of l.must)assert(prompt.includes(k.fact),'fact sheet carries '+k.id);
  for(const b of desk.BOSS)assert(prompt.includes(b.q)&&prompt.includes(b.why),'the bot carries the Final Boss');
- assert.match(prompt,/^BOSS: /m);assert.match(prompt,/END OF FACT SHEET\n$/);
+ assert.match(prompt,/^BOSS: /m);assert.match(prompt,/^PRETEST: /m);assert.match(prompt,/^QUIZ: /m);
+ for(const want of [/QUICK CHECK \(after every BOX EARNED\)/,/PRACTICE TEST \(command PRETEST\)/,/READINESS REPORT/,/Never reuse a COLD READ, APPLY IT, or FINAL BOSS question/,/never facts about AI, studies, laws, numbers, dates, or events/,/If your answer was wrong, say so plainly/,/not exam questions/])assert.match(prompt,want,'the bot writes multiple-choice practice by '+want);
+ assert(prompt.indexOf('WRITING MULTIPLE-CHOICE QUESTIONS')<prompt.indexOf('=== AI2'),'the multiple-choice rules sit above the fact sheet, so a cut-off paste keeps them');assert.match(prompt,/END OF FACT SHEET\n$/);
  for(const f of ['ai/study-guide.html','ai/print-review-desk.html','teacher/ai-review-os.html','teacher/ai-review-projector.html','docs/ai-unit/AI6-MagicSchool-Chatbot-Prompt.txt','docs/ai-unit/AI6-MagicSchool-Launch-Kit.md']){
   assert(pages[f],f+' is generated');
   assert.doesNotMatch(pages[f],/magicschool\.ai\//i,f+': MagicSchool join links stay in Canvas');
@@ -182,9 +184,9 @@ assert.match(pages['teacher/ai-review-os.html'],/December 8/);
  assert(day.slides&&day.slides.length===3,'AI6 board carries the Review Desk, five moves and commands slides');
  assert(day.showLead===true&&day.showWire===true,'AI6 board shows the top stories');
  assert(day.feature&&/magicschool-logo\.png$/.test(day.feature.logo)&&fs.existsSync(path.join(ROOT,day.feature.logo)),'AI6 board features the MagicSchool logo');
- assert.match(day.slides.map(x=>x.bullets.join(' ')).join(' '),/BOSS/);
+ assert.match(day.slides.map(x=>x.bullets.join(' ')).join(' '),/PRETEST/);assert.match(day.slides.map(x=>x.bullets.join(' ')).join(' '),/Quick Check/);
  const tos=pages['teacher/ai-review-os.html'];
- for(const want of [/data-pre="end"/,/END OF FACT SHEET/,/=== FINAL BOSS/,/How students get in/,/quick fixes/,/magicschool-logo\.png/,/announcements\.html/])assert.match(tos,want,'Teacher OS carries '+want);
+ for(const want of [/data-pre="end"/,/END OF FACT SHEET/,/=== FINAL BOSS/,/How students get in/,/quick fixes/,/magicschool-logo\.png/,/announcements\.html/,/Type PRETEST/,/Practice Test at home/])assert.match(tos,want,'Teacher OS carries '+want);
  const exam=cal.boardDays(unit).find(d=>d.date==='2026-12-08');
  assert.match(exam.slides[0].bullets.join(' '),/Do not click Download/);
 }

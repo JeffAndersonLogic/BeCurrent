@@ -869,7 +869,8 @@ window.BECURRENT_SCHEDULE={
             "Apply It: one exam-style question about a new situation.",
             "Spot the Fake: three notes, one wrong. Find it and fix it.",
             "Write Your Box: your words, checked by the bot. Then type them into the PDF.",
-            "All four boxes earned? Type BOSS for the Final Boss."
+            "After every box: a 3-question Quick Check.",
+            "All four boxes earned? Type PRETEST: 12 new questions, guide open, just like Tuesday."
           ]
         },
         {
@@ -879,6 +880,8 @@ window.BECURRENT_SCHEDULE={
             "HINT: the next clue.",
             "SUPPORT: shorter steps, a word bank, and sentence starters.",
             "HELP: where am I, and what do I do now?",
+            "QUIZ AI4 (or any box): three fresh questions on one lesson.",
+            "PRETEST: the Practice Test. Type it again for a new set.",
             "SCORE: your score and your review-later list.",
             "DONE: your summary and what to study before Tuesday."
           ]
