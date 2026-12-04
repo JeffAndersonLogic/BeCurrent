@@ -16,6 +16,9 @@
 .rd-start li{counter-increment:s;position:relative;padding:10px 0 10px 46px;border-bottom:1px solid #e6dfd2;font-size:16px;line-height:1.45}
 .rd-start li:last-child{border-bottom:0}
 .rd-start li:before{content:counter(s);position:absolute;left:0;top:9px;width:32px;height:32px;border-radius:50%;background:#1b2234;color:#fff;font-weight:850;display:grid;place-items:center;font-size:15px}
+.rd-built{display:flex;align-items:center;gap:10px;margin:14px 0 0;padding-top:12px;border-top:1px solid #e6dfd2;font-size:10.5px;font-weight:900;letter-spacing:.14em;text-transform:uppercase;color:#4c5568}
+.rd-built img{width:150px;height:auto}
+.rd-proj .rd-built img{width:210px}
 .rd-start-foot{margin:12px 0 0;font-size:13px;color:#4c5568}
 
 .rd-section{padding:56px 0 8px}
@@ -162,6 +165,25 @@
  .rd-box-body{padding:18px 16px 20px}
 }
 @media (prefers-reduced-motion:reduce){.rd-ring-fg,.rd-bar span{transition:none}}
+
+/* teacher run of show */
+.rd-t-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:end}
+.rd-ms{margin:0;background:var(--ai-reading);padding:16px 20px;border-radius:4px;text-align:center}
+.rd-ms img{display:block;width:220px;height:auto}
+.rd-ms figcaption{margin-top:8px;font-size:12px;font-weight:800;color:#4c5568;letter-spacing:.04em}
+.rd-quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:30px 0 0}
+.rd-quick a{display:flex;flex-direction:column;gap:2px;text-decoration:none;background:var(--rd-card);border:1px solid var(--rd-line);border-top:4px solid var(--ai-ember);padding:14px 16px;border-radius:3px}
+.rd-quick a:nth-child(even){border-top-color:var(--ai-iris)}
+.rd-quick a:hover{border-color:var(--ai-ember)}
+.rd-quick b{font-size:16px}
+.rd-quick span{font-size:13px;color:#c7cbe0}
+.rd-preflight{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rd-preflight label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:#fff;border:1px solid #e3dccd;border-left:5px solid #c9bfab;border-radius:3px;cursor:pointer;line-height:1.5}
+.rd-preflight input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:#2f8a5f}
+.rd-preflight .rd-done-step label{border-left-color:#2f8a5f;background:#f3faf5}
+.rd-pre-status{font-weight:850;color:#2f8a5f}
+.rd-table-wide td:first-child{white-space:normal;width:32%}
+@media (max-width:980px){.rd-quick{grid-template-columns:1fr 1fr}.rd-t-top{grid-template-columns:1fr}}
 
 /* paper route */
 body.rd-print{-webkit-print-color-adjust:exact;print-color-adjust:exact;margin:0;background:#fff;color:#111;font:13.5px/1.45 Georgia,'Times New Roman',serif}

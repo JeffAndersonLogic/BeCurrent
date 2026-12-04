@@ -179,7 +179,12 @@ assert.match(pages['teacher/ai-review-os.html'],/December 8/);
  assert.doesNotMatch(pages['ai/study-guide.html'].replace(/<[^>]+>/g,' '),/\b\d+\s*(minutes?|min)\b/i,'no minute counts on the student page');
  const day=cal.boardDays(unit).find(d=>d.date==='2026-12-04');
  assert.match(day.agenda.join(' '),/AI - Exam Reference Guide/);
- assert(day.slides&&day.slides.length===2,'AI6 board carries the Review Desk slides');
+ assert(day.slides&&day.slides.length===3,'AI6 board carries the Review Desk, five moves and commands slides');
+ assert(day.showLead===true&&day.showWire===true,'AI6 board shows the top stories');
+ assert(day.feature&&/magicschool-logo\.png$/.test(day.feature.logo)&&fs.existsSync(path.join(ROOT,day.feature.logo)),'AI6 board features the MagicSchool logo');
+ assert.match(day.slides.map(x=>x.bullets.join(' ')).join(' '),/BOSS/);
+ const tos=pages['teacher/ai-review-os.html'];
+ for(const want of [/data-pre="end"/,/END OF FACT SHEET/,/=== FINAL BOSS/,/How students get in/,/quick fixes/,/magicschool-logo\.png/,/announcements\.html/])assert.match(tos,want,'Teacher OS carries '+want);
  const exam=cal.boardDays(unit).find(d=>d.date==='2026-12-08');
  assert.match(exam.slides[0].bullets.join(' '),/Do not click Download/);
 }

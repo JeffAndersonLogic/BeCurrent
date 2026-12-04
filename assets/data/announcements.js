@@ -1570,12 +1570,14 @@ window.BECURRENT_ANNOUNCEMENTS = {
         }
       ],
       "homework": "Finish and upload your reference guide to AI - Exam Reference Guide before the December 8 exam.",
-      "note": "AI6 is the Exam Review Desk: students earn the four boxes of their one-page reference guide (AI2 to AI5) by retrieving, applying and checking every must-know. The MagicSchool bot checks the guide; it never writes it.",
+      "note": "AI6 is the Exam Review Desk: students earn the four boxes of their one-page reference guide (AI2 to AI5) in the MagicSchool chat by retrieving, applying and checking every must-know. The bot checks the guide; it never writes it.",
+      "doNow": "Which lesson, AI2 to AI5, feels shakiest right now? Start your review there.",
       "agenda": [
         "Canvas: open AI - Exam Reference Guide and download the blank guide.",
-        "MagicSchool: open BeCurrent Exam Review Desk (AI6) and type START.",
-        "Each box: Cold Read, Clue Ladder, Apply It, Spot the Fake, Write Your Box.",
-        "Save the PDF with your changes, reopen it to check, then upload it to AI - Exam Reference Guide."
+        "MagicSchool: open the room from that assignment, choose BeCurrent Exam Review Desk (AI6), and type START.",
+        "Keep the Review Desk page open beside the chat and tick each move as you finish it.",
+        "Save the PDF with your changes, reopen it to check, then upload it to AI - Exam Reference Guide.",
+        "After lunch: CNN 10 and today’s top stories."
       ],
       "slides": [
         {
@@ -1583,22 +1585,35 @@ window.BECURRENT_ANNOUNCEMENTS = {
           "title": "Build your guide. Prove you know it.",
           "bullets": [
             "1. Canvas: open AI - Exam Reference Guide and download the blank guide.",
-            "2. MagicSchool: BeCurrent Exam Review Desk (AI6). Type START.",
-            "3. Shakiest lesson first. The bot checks your notes; it never writes them.",
-            "4. Save with your changes, reopen to check, upload."
+            "2. MagicSchool: open the room from that assignment. Choose BeCurrent Exam Review Desk (AI6). Type START.",
+            "3. Keep the Review Desk page open beside the chat. Tick each move as you finish it.",
+            "4. Shakiest lesson first. The bot checks your notes; it never writes them.",
+            "5. Save with your changes, reopen to check, upload."
           ],
           "url": "https://jeffandersonlogic.github.io/BeCurrent/ai/study-guide.html",
           "linkLabel": "Open the Exam Review Desk"
         },
         {
-          "kicker": "Every box / five moves",
+          "kicker": "Every box / five moves in the chat",
           "title": "Cold Read. Clue Ladder. Apply It. Spot the Fake. Write Your Box.",
           "bullets": [
             "Cold Read: five questions, no notes.",
             "Clue Ladder: a clue, a smaller clue, then two choices.",
             "Apply It: one exam-style question about a new situation.",
             "Spot the Fake: three notes, one wrong. Find it and fix it.",
-            "Write Your Box: your words, checked against the lessons."
+            "Write Your Box: your words, checked by the bot. Then type them into the PDF.",
+            "All four boxes earned? Type BOSS for the Final Boss."
+          ]
+        },
+        {
+          "kicker": "Stuck? Type a word in the chat",
+          "title": "The bot has commands.",
+          "bullets": [
+            "HINT: the next clue.",
+            "SUPPORT: shorter steps, a word bank, and sentence starters.",
+            "HELP: where am I, and what do I do now?",
+            "SCORE: your score and your review-later list.",
+            "DONE: your summary and what to study before Tuesday."
           ]
         }
       ]
