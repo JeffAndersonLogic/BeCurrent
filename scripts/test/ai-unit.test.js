@@ -188,6 +188,7 @@ assert.match(pages['teacher/ai-review-os.html'],/December 8/);
  assert.match(day.slides.map(x=>x.bullets.join(' ')).join(' '),/PRETEST/);assert.match(day.slides.map(x=>x.bullets.join(' ')).join(' '),/Quick Check/);
  const tos=pages['teacher/ai-review-os.html'];
  for(const want of [/data-pre="end"/,/END OF FACT SHEET/,/=== FINAL BOSS/,/How students get in/,/quick fixes/,/magicschool-logo\.png/,/announcements\.html/,/Type PRETEST/,/Practice Test at home/])assert.match(tos,want,'Teacher OS carries '+want);
+ assert.doesNotMatch(tos,/jpe?g|png\)/,'the guide upload takes PDF only (Jeff, 2026-12-04)');assert.match(tos,/pdf only/);
  const exam=cal.boardDays(unit).find(d=>d.date==='2026-12-08');
  assert.match(exam.slides[0].bullets.join(' '),/Do not click Download/);
 }
