@@ -1,46 +1,43 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-12-03",
+  reviewed: "2026-12-04",
   lead: {
-    category: "U.S. / Democracy",
-    headline: "News Wrap: Congress approves bill to force release of more Epstein records",
-    dek: "In our news wrap Wednesday, the House and Senate have passed a bill to force the release of more Epstein records by giving states and victims the ability to sue the federal government, Transportation Secretary Sean Duffy made his plea for an additional $50 billion to build a new air traffic control ",
-    source: "PBS News",
-    published: "December 2, 2026",
-    url: "https://www.pbs.org/newshour/show/news-wrap-congress-approves-bill-to-force-release-of-more-epstein-records",
-    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/newswrapepstein-1024x683.jpg",
-    imageCredit: "Image: PBS News",
-    imageCreditUrl: "https://www.pbs.org/newshour/show/news-wrap-congress-approves-bill-to-force-release-of-more-epstein-records"
+    category: "Technology",
+    headline: "Senators question Nvidia's CEO about AI chip exports",
+    dek: "Republicans and Democrats pressed Jensen Huang on how advanced Nvidia chips reached China despite U.S. export restrictions. Huang pointed to customers further down the supply chain.",
+    source: "Associated Press",
+    published: "December 3, 2026",
+    url: "https://apnews.com/article/nvidia-huang-senate-hearing-12fa076ae441296b2a8f456869eb0a30"
   },
   wire: [
     {
       category: "World / International",
-      headline: "India's parliament expansion draws scrutiny over gerrymandering, Modi gains",
-      dek: "The expansion ties to delimitation, potentially affecting representation between northern and southern states. Critics fear it could advantage Modi's strongholds, despite government assurances of fairness.",
-      source: "NPR",
+      headline: "U.N. seeks $2.8 billion for hunger relief in three countries",
+      dek: "The U.N. chief warned that conflict, poor harvests and rising food prices are worsening hunger in Sudan, South Sudan and Somalia. He asked donors to close a $2.8 billion funding gap.",
+      source: "Associated Press",
       published: "December 3, 2026",
-      url: "https://www.npr.org/2026/12/03/g-s1-156762/indias-parliament-expansion-draws-scrutiny-over-gerrymandering-modi-gains"
+      url: "https://apnews.com/article/un-famine-threat-africa-sudan-somalia-guterres-b4951d7afe8d666942bc696c9612f9d3"
     },
     {
-      category: "Climate / Environment",
-      headline: "Gazans face grim winter as tents flood, Trump's peace plan stalls",
-      dek: "As President Trump",
-      source: "CBS News",
+      category: "Indiana",
+      headline: "Indiana seeks five new voices for its trails board",
+      dek: "The state is taking applications for five seats on a board that advises the Department of Natural Resources on trails. Open seats include representatives for cyclists and people who use water trails.",
+      source: "WFYI",
       published: "December 3, 2026",
-      url: "https://www.cbsnews.com/news/israel-gaza-trump-peace-stalls-palestinians-tent-camps-floods/"
+      url: "https://www.wfyi.org/statewide/2026-12-03/indiana-looks-to-fill-five-spots-on-its-trails-advisory-board"
     },
     {
-      category: "World / Security",
-      headline: "Iran claims more tankers hit sea mines in Strait of Hormuz",
-      dek: "Iran",
-      source: "CBS News",
-      published: "December 3, 2026",
-      url: "https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/"
+      category: "Science / Space",
+      headline: "Why Mercury's north pole can be so cold",
+      dek: "NASA featured a BepiColombo image of craters near Mercury's north pole. Their floors can stay in permanent shadow even though Mercury is the planet closest to the Sun.",
+      source: "NASA Science",
+      published: "December 4, 2026",
+      url: "https://science.nasa.gov/image-article/apod-2026-december-4-northern-mercury-from-bepicolombo/"
     },
     {
       category: "U.S. / Government",
-      headline: "New federal school lunch rules would cut sugar, boost protein",
-      dek: "Federal officials are proposing new requirements for school lunches as part of an effort to combat obesity and other chronic health conditions. Officials also unveiled their first proposed definition of ultraprocessed food.",
+      headline: "Federal proposal would change school lunch standards",
+      dek: "Federal officials proposed reducing sugar and increasing protein in school meals. The proposed requirements are not final.",
       source: "CBS News",
       published: "December 3, 2026",
       url: "https://www.cbsnews.com/news/school-lunch-rules-ultraprocessed-food-definition/"
