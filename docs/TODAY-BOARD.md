@@ -118,9 +118,14 @@ ground.
 - **Board mode**, a projector kiosk: one panel at a time, auto advancing, with
   Space to pause, arrows to step, F for full screen, R to reload and H for the
   controls card.
+  It also reloads itself at the end of a full cycle once it has been open ten
+  minutes, so a board left up all day picks up a republish or the morning news
+  refresh without anyone pressing R. Never mid-cycle, never while paused, never
+  on a `?date=` preview. `scripts/test/board-reload.test.js` proves all four.
 - **Page mode**, under 900px: every panel stacked on one scrollable page, no
   timer, nothing to wait for. The clock stops advancing so a student reading on a
   phone is never scrolled out from under.
+  Page mode never reloads itself, for the same reason.
 
 The board rebuilds itself when the date rolls over, so it can stay up overnight.
 

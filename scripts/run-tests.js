@@ -53,7 +53,8 @@ const SUITES = {
     ['scripts/test/video-first-browser.test.js', 'midterms: lesson flow, target layout, autosave, and Canvas gathering'],
     ['scripts/test/ai-unit-browser.test.js', 'AI: interview opening, investigation, Canvas copy and parser round trip'],
     ['scripts/test/ballot-browser.test.js', 'midterms Election Day: Reading a Real Ballot saves, gathers and parses'],
-    ['scripts/test/control-room-browser.test.js', 'teacher Control Room: synchronized projector, timer and saved notes']
+    ['scripts/test/control-room-browser.test.js', 'teacher Control Room: synchronized projector, timer and saved notes'],
+    ['scripts/test/board-reload.test.js', 'TODAY board: reloads itself at a cycle end after ten minutes, never mid-cycle or paused']
   ]
 };
 

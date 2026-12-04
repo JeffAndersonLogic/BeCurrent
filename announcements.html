@@ -45,9 +45,9 @@
   </div>
 </div>
 
-<script src="assets/data/announcements-schedule.js?v=20261202-ai5-logo"></script>
-<script src="assets/data/announcements.js?v=20261130-ai4-video"></script>
-<script src="assets/data/daily-news.js?v=20261202-class"></script>
+<script src="assets/data/announcements-schedule.js?v=20261204-ai6-review"></script>
+<script src="assets/data/announcements.js?v=20261204-ai6-review"></script>
+<script src="assets/data/daily-news.js?v=20261204-ai6-review"></script>
 <script src="assets/js/section-photos.js?v=20261020"></script>
 <script>
 (function () {
@@ -96,6 +96,8 @@
   var hint = document.getElementById('help-hint');
   var slides = [];
   var index = 0;
+  var LOADED_AT = Date.now();
+  var RELOAD_AFTER_MS = 10*60*1000;
   var paused = false;
   var startedAt = performance.now();
   var elapsedBeforePause = 0;
@@ -380,7 +382,13 @@
     if (!paused && slides.length) {
       var elapsed = elapsedBeforePause + (now - startedAt);
       var pct = Math.min(100,(elapsed/SLIDE_MS)*100); fill.style.width=pct+'%';
-      if (elapsed >= SLIDE_MS) show(index+1,true);
+      if (elapsed >= SLIDE_MS) {
+        // A board left open all day would never see a republish (it reloaded only on R).
+        // At the end of a full cycle, after ten minutes open, fetch the current version.
+        // Board mode only: page mode (900px and under) is read by scrolling and never reloads.
+        if (index+1 >= slides.length && Date.now()-LOADED_AT >= RELOAD_AFTER_MS && !/[?&]date=/.test(location.search) && window.matchMedia('(min-width:901px)').matches) { location.reload(); return; }
+        show(index+1,true);
+      }
     }
     timer=requestAnimationFrame(tick);
   }
