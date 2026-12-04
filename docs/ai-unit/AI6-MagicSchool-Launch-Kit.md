@@ -14,7 +14,9 @@ Put the room link in the Canvas assignment **AI - Exam Reference Guide** only, n
 
 ## What students do
 
-For each of four boxes (AI2 to AI5): Cold Read (five questions, no notes), Clue Ladder (two clues, then two choices), Apply It (one exam-style question), Spot the Fake (three notes, one wrong), Write Your Box (the bot checks each must-know as covered, inaccurate or missing, and never writes the notes). Commands: START, AI2 to AI5, HINT, SKIP, CHECK, SCORE, SUPPORT, RAPID, HELP, DONE.
+For each of four boxes (AI2 to AI5): Cold Read (five questions, no notes), Clue Ladder (two clues, then two choices), Apply It (one exam-style question), Spot the Fake (three notes, one wrong), Write Your Box (the bot checks each must-know as covered, inaccurate or missing, and never writes the notes). Commands: START, AI2 to AI5, HINT, SKIP, CHECK, SCORE, SUPPORT, RAPID, BOSS, HELP, DONE.
+
+The student page (`ai/study-guide.html`) shows only what the bot will check and a tracker of the five moves per box. The questions and clues are in the bot and on the printed paper route, never on the student page, so the chat stays the route. Print the paper route as the fallback if MagicSchool fails.
 
 ## Preview before class
 

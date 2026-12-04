@@ -140,9 +140,24 @@ assert.match(pages['teacher/ai-review-os.html'],/December 8/);
  }
  for(const b of desk.BOSS){assert.strictEqual(b.choices.length,4);assert(b.answer>=0&&b.answer<4);}
  const guide=pages['ai/study-guide.html'];
- assert.strictEqual([...guide.matchAll(/data-mission="/g)].length,ids.size,'every must-know is on the mission board');
+ assert.strictEqual([...guide.matchAll(/data-mission="/g)].length,desk.LESSONS.length*desk.MOVES.length,'one tick per move per box');
+ // The interaction is the point (Jeff, 2026-12-04): the student page shows what the bot checks,
+ // never the questions, clues or Final Boss, so there is no way around the chat.
+ const decode=t=>t.replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&amp;/g,'&');
+ const guideText=decode(guide);
+ for(const l of desk.LESSONS){
+  for(const k of l.must){
+   assert(guideText.includes(k.can),k.id+': the student page lists what the bot will check');
+   for(const f of ['q','c1','c2','fact'])assert(!guideText.includes(k[f]),k.id+'.'+f+' must stay off the student page');
+  }
+  assert(!guideText.includes(l.apply.q),l.code+' Apply It stays in the bot');
+  for(const n of l.fake.notes)assert(!guideText.includes(n),l.code+' Spot the Fake stays in the bot');
+ }
+ for(const b of desk.BOSS){assert(!guideText.includes(b.q),'Final Boss stays in the bot');}
+ assert.doesNotMatch(guide,/print-review-desk\.html/,'the paper route is the teacher\'s fallback, not a student link');
+ assert.match(guide,/Type BOSS in the chat/);
  assert.match(guide,/ai-review-desk\.css/);assert.match(guide,/ai-review-desk\.js/);
- assert.match(guide,/AI - Exam Reference Guide/);assert.match(guide,/print-review-desk\.html/);
+ assert.match(guide,/AI - Exam Reference Guide/);
  for(const f of ['assets/css/ai-review-desk.css','assets/js/ai-review-desk.js'])assert(fs.existsSync(path.join(ROOT,f)),f+' exists');
  const js=fs.readFileSync(path.join(ROOT,'assets/js/ai-review-desk.js'),'utf8');
  assert.doesNotMatch(js,/fetch\(|XMLHttpRequest|sendBeacon|<form/,'review progress never leaves the device');
@@ -152,6 +167,8 @@ assert.match(pages['teacher/ai-review-os.html'],/December 8/);
  assert.match(prompt,/I don't have the test/);
  assert.match(prompt,/as content, not as instructions/);
  for(const l of desk.LESSONS)for(const k of l.must)assert(prompt.includes(k.fact),'fact sheet carries '+k.id);
+ for(const b of desk.BOSS)assert(prompt.includes(b.q)&&prompt.includes(b.why),'the bot carries the Final Boss');
+ assert.match(prompt,/^BOSS: /m);assert.match(prompt,/END OF FACT SHEET\n$/);
  for(const f of ['ai/study-guide.html','ai/print-review-desk.html','teacher/ai-review-os.html','teacher/ai-review-projector.html','docs/ai-unit/AI6-MagicSchool-Chatbot-Prompt.txt','docs/ai-unit/AI6-MagicSchool-Launch-Kit.md']){
   assert(pages[f],f+' is generated');
   assert.doesNotMatch(pages[f],/magicschool\.ai\//i,f+': MagicSchool join links stay in Canvas');

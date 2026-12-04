@@ -1,4 +1,4 @@
-/* BeCurrent | AI6 Exam Review Desk | mission board progress and Final Boss checks.
+/* BeCurrent | AI6 Exam Review Desk | the move tracker beside the MagicSchool chat.
  * Progress lives in this browser only (localStorage). Nothing is sent anywhere.
  */
 (function () {
@@ -28,7 +28,7 @@
       });
       done += got;
       var count = box.querySelector('[data-count="' + code + '"]');
-      if (count) count.textContent = got + ' of ' + own.length + (got === own.length ? ' · ready' : '');
+      if (count) count.textContent = got + ' of ' + own.length + (got === own.length ? ' · earned' : '');
       var bar = box.querySelector('[data-bar="' + code + '"]');
       if (bar) bar.style.width = (own.length ? 100 * got / own.length : 0) + '%';
       box.classList.toggle('rd-done', got === own.length && own.length > 0);
@@ -39,7 +39,7 @@
       ring.style.strokeDashoffset = (C * (1 - (checks.length ? done / checks.length : 0))).toFixed(1);
     }
     var label = document.querySelector('.rd-ring');
-    if (label) label.setAttribute('aria-label', 'Overall progress: ' + done + ' of ' + checks.length + ' must-knows checked');
+    if (label) label.setAttribute('aria-label', 'Overall progress: ' + done + ' of ' + checks.length + ' moves done');
   }
 
   checks.forEach(function (c) {
@@ -57,30 +57,6 @@
     state = {};
     save();
     render();
-  });
-
-  Array.prototype.forEach.call(document.querySelectorAll('.rd-mc'), function (set) {
-    var btn = set.querySelector('[data-lock]');
-    var fb = set.querySelector('.rd-feedback');
-    var why = set.querySelector('.rd-why');
-    var answer = Number(set.getAttribute('data-answer'));
-    btn.addEventListener('click', function () {
-      var picked = set.querySelector('input:checked');
-      fb.hidden = false;
-      if (!picked) { fb.textContent = 'Pick a letter first.'; return; }
-      var labels = set.querySelectorAll('.rd-choice');
-      Array.prototype.forEach.call(labels, function (l) { l.classList.remove('rd-right', 'rd-wrong'); });
-      var v = Number(picked.value);
-      if (v === answer) {
-        labels[v].classList.add('rd-right');
-        fb.textContent = 'Correct. ' + 'ABCD'.charAt(answer) + ' is the best answer.';
-        why.hidden = false;
-      } else {
-        labels[v].classList.add('rd-wrong');
-        fb.textContent = 'Not quite. Reread the question: what evidence does it give? Try another letter.';
-        why.hidden = true;
-      }
-    });
   });
 
   render();
