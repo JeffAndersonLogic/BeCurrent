@@ -1,49 +1,46 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-12-04",
+  reviewed: "2026-12-05",
   lead: {
-    category: "U.S. / Democracy",
-    headline: "Supreme Court rejects appeal for religious exemption to Maine school vaccine requirements",
-    dek: "The high court turned back for now an emergency appeal from the group We The Patriots, which represented the father of a middle-school student who asked for an exception to two required shots.",
-    source: "PBS News",
-    published: "December 4, 2026",
-    url: "https://www.pbs.org/newshour/politics/supreme-court-rejects-appeal-for-religious-exemption-to-maine-school-vaccine-requirements",
-    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-03T141444Z_2094278882_RC2D0PA4HQMO_RTRMADP_3_USA-COURT-1024x683.jpg",
-    imageCredit: "Image: PBS News",
-    imageCreditUrl: "https://www.pbs.org/newshour/politics/supreme-court-rejects-appeal-for-religious-exemption-to-maine-school-vaccine-requirements"
+    category: "World / Democracy",
+    headline: "Venezuelan opposition candidate returns after two years in exile",
+    dek: "Edmundo González returned from Spain after more than two years away. Opposition tally sheets indicated he won the 2024 vote, but Venezuela’s election authorities declared Nicolás Maduro the winner.",
+    source: "Associated Press",
+    published: "December 3, 2026",
+    url: "https://apnews.com/article/venezuela-opposition-edmundo-gonzalez-return-exile-maduro-37d39d9db59fbf1b3a1e598006a8eaf6"
   },
   wire: [
     {
-      category: "World / Security",
-      headline: "France, U.K. dismiss Russia's claim of call about annexation",
-      dek: "Russia summoned the ambassadors of the United Kingdom and France Friday over a transcript of a call between their leaders widely dismissed as fabricated.",
-      source: "CBS News",
-      published: "December 4, 2026",
-      url: "https://www.cbsnews.com/news/russia-macron-burnham-fake-call-transcript/"
-    },
-    {
-      category: "Climate / Environment",
-      headline: "Renewable energy is still growing globally, despite collapse of UN climate talks",
-      dek: "Interest in renewable energy is booming, even as recent U.N. climate talks yielded some progress on electrification but failed to produce an agreement on reducing fossil fuel use. Experts said cheap solar power and growing concerns over imported fuels are driving investment.",
-      source: "PBS News",
-      published: "December 4, 2026",
-      url: "https://www.pbs.org/newshour/world/renewable-energy-is-still-growing-globally-despite-collapse-of-un-climate-talks"
-    },
-    {
       category: "U.S. / Democracy",
-      headline: "Supreme Court declines to stop execution of Fort Hood shooter",
-      dek: "Nidal Hasan, the former U.S. Army soldier who killed 13 people at Fort Hood, Texas, is set to be executed by firing squad Saturday.",
+      headline: "U.N. ambassador Mike Waltz tapped to lead White House briefings",
+      dek: "President Trump announced that Waltz, the current U.S. ambassador to the United Nations, will become White House press secretary in January.",
       source: "CBS News",
       published: "December 4, 2026",
-      url: "https://www.cbsnews.com/news/supreme-court-nidal-hasan-fort-hood-execution/"
+      url: "https://www.cbsnews.com/news/trump-mike-waltz-white-house-press-secretary/"
     },
     {
-      category: "U.S. / National",
-      headline: "Judge extends block on arch, siding with veterans and Kennedy family",
-      dek: "A federal judge extended her block on a 250-foot triumphal arch backed by President Trump, siding with city and state governments, Vietnam War veterans and Kennedy family members.",
+      category: "Economy / Business",
+      headline: "India’s central bank raises key interest rate to 6%",
+      dek: "The Reserve Bank of India raised its benchmark rate from 5.5% to 6% as it tries to slow inflation. The higher rate can make borrowing more expensive.",
+      source: "The Indian Express",
+      published: "December 5, 2026",
+      url: "https://indianexpress.com/article/business/economy/rbi-hikes-repo-rate-by-50-bps-to-6-in-fight-against-inflation-10992302/"
+    },
+    {
+      category: "Indiana / Statewide",
+      headline: "Indiana clears child care voucher waitlist, but enrollment remains below its peak",
+      dek: "State officials say about 49,000 children now receive vouchers, compared with about 69,000 at the 2024 peak when federal pandemic aid helped support the program.",
+      source: "WFYI",
+      published: "December 4, 2026",
+      url: "https://www.wfyi.org/statewide/2026-12-04/indiana-clears-childcare-voucher-waitlist-but-fewer-children-receive-aid-than-in-2024"
+    },
+    {
+      category: "Science / Technology",
+      headline: "Two Canadian radar satellites launch to monitor Earth",
+      dek: "The satellites can collect images through clouds and in darkness, giving responders another way to track damage after disasters.",
       source: "CBS News",
       published: "December 4, 2026",
-      url: "https://www.cbsnews.com/news/judge-extends-block-trump-triumphal-arch-veterans-kennedy-family/"
+      url: "https://www.cbsnews.com/news/spacex-launch-satellites-canadian-earth-observation-stations/"
     }
   ]
 };
