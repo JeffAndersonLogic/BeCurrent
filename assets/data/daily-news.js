@@ -1,46 +1,46 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-12-05",
+  reviewed: "2026-12-06",
   lead: {
-    category: "World / Democracy",
-    headline: "Venezuelan opposition candidate returns after two years in exile",
-    dek: "Edmundo González returned from Spain after more than two years away. Opposition tally sheets indicated he won the 2024 vote, but Venezuela’s election authorities declared Nicolás Maduro the winner.",
+    category: "World / Elections",
+    headline: "The Gambia counts marbles after its presidential vote",
+    dek: "Voters placed a marble in the drum for their chosen candidate instead of marking a paper ballot. President Adama Barrow is seeking a third term, and the national result is expected Sunday.",
     source: "Associated Press",
-    published: "December 3, 2026",
-    url: "https://apnews.com/article/venezuela-opposition-edmundo-gonzalez-return-exile-maduro-37d39d9db59fbf1b3a1e598006a8eaf6"
+    published: "December 5, 2026",
+    url: "https://apnews.com/article/gambia-president-election-marbles-83fafad617e61a00124e8229472a4306"
   },
   wire: [
     {
-      category: "U.S. / Democracy",
-      headline: "U.N. ambassador Mike Waltz tapped to lead White House briefings",
-      dek: "President Trump announced that Waltz, the current U.S. ambassador to the United Nations, will become White House press secretary in January.",
-      source: "CBS News",
-      published: "December 4, 2026",
-      url: "https://www.cbsnews.com/news/trump-mike-waltz-white-house-press-secretary/"
-    },
-    {
-      category: "Economy / Business",
-      headline: "India’s central bank raises key interest rate to 6%",
-      dek: "The Reserve Bank of India raised its benchmark rate from 5.5% to 6% as it tries to slow inflation. The higher rate can make borrowing more expensive.",
-      source: "The Indian Express",
-      published: "December 5, 2026",
-      url: "https://indianexpress.com/article/business/economy/rbi-hikes-repo-rate-by-50-bps-to-6-in-fight-against-inflation-10992302/"
+      category: "Technology / Social Media",
+      headline: "Meta reports 1.5 million account removals under Australia’s age rules",
+      dek: "Meta says it removed about 1.5 million accounts across Facebook and Instagram as Australia’s under-16 restrictions near their first anniversary. Australia’s online safety regulator is still investigating whether major platforms are complying.",
+      source: "ABC News (Australia)",
+      published: "December 6, 2026",
+      url: "https://www.abc.net.au/news/2026-12-06/meta-removes-750-000-more-under-16s-accounts/107467630"
     },
     {
       category: "Indiana / Statewide",
-      headline: "Indiana clears child care voucher waitlist, but enrollment remains below its peak",
-      dek: "State officials say about 49,000 children now receive vouchers, compared with about 69,000 at the 2024 peak when federal pandemic aid helped support the program.",
+      headline: "Indiana’s temporary gas tax suspension ends",
+      dek: "Indiana resumed collecting its gasoline use and excise taxes on December 5 after the governor’s temporary suspension expired.",
       source: "WFYI",
       published: "December 4, 2026",
-      url: "https://www.wfyi.org/statewide/2026-12-04/indiana-clears-childcare-voucher-waitlist-but-fewer-children-receive-aid-than-in-2024"
+      url: "https://video.wfyi.org/video/the-gas-tax-holiday-comes-to-an-end-december-4-2026-natshq/"
     },
     {
-      category: "Science / Technology",
-      headline: "Two Canadian radar satellites launch to monitor Earth",
-      dek: "The satellites can collect images through clouds and in darkness, giving responders another way to track damage after disasters.",
-      source: "CBS News",
-      published: "December 4, 2026",
-      url: "https://www.cbsnews.com/news/spacex-launch-satellites-canadian-earth-observation-stations/"
+      category: "Science / Space",
+      headline: "What does the solar wind sound like in NASA’s data?",
+      dek: "A NASA feature turns measurements from the Parker Solar Probe into audio. The sounds represent data from particles and changing fields near the Sun, rather than sound recorded by a microphone.",
+      source: "NASA Science",
+      published: "December 6, 2026",
+      url: "https://science.nasa.gov/image-article/apod-2026-december-6-parker-sounds-of-the-solar-wind/"
+    },
+    {
+      category: "Sports / College Football",
+      headline: "Indiana’s Big Ten title secures a playoff spot",
+      dek: "The Hoosiers beat UCLA 31–21 in Indianapolis to earn an automatic College Football Playoff berth. Georgia, Wake Forest and Utah also earned places by winning their conference titles.",
+      source: "Associated Press",
+      published: "December 5, 2026",
+      url: "https://apnews.com/article/college-football-cfp-86b4e21dcd4ce4789098598a59b01f34"
     }
   ]
 };
