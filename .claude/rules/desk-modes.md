@@ -1,12 +1,12 @@
 # The Desk has two scheduled modes
 
-This rule supersedes the legacy fixed-cadence language in the root `CLAUDE.md` that says the full Desk is the first half of every class and that every student files two stories every class period.
+This rule supersedes the legacy fixed-cadence language, now in `docs/claude/the-desk.md`, that said every student files two stories every class period. For timing, the standing schedule of 2026-10-18 wins: unit instruction before lunch, CNN10 and the Desk after lunch (`docs/claude/class-schedule-and-midterms.md`).
 
 The current student architecture is **The Lead + Your Pick**, not the retired Local / National-or-International lane model. Internal ids may still be `local` and `world` for backwards compatibility; do not rename them casually.
 
 ## Non-negotiable course rhythm
 
-Every BeCurrent class begins with current news. **Daily exposure is non-negotiable; daily production volume is not identical.**
+Every BeCurrent class includes current news (after lunch since 2026-10-18). **Daily exposure is non-negotiable; daily production volume is not identical.**
 
 - **Full Desk is the default.** Students Know the Lead, Choose Your Pick, File Both, Make One Judgment, and Copy My Desk.
 - **Lead Mode is scheduled deliberately** on high-cognitive-load investigation days. Students still open/read the shared Lead, file what happened and why it matters, and copy that filing into the same News Log. Your Pick is removed for that date.

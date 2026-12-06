@@ -76,7 +76,7 @@ npm test
 
 Every week is generated from its content module. `week-NN/`, `assets/data/week-NN.js`,
 and `index.html` are all build output, and the offline suite fails if any of them is
-hand-edited. See `CLAUDE.md`, "The Content Model", for why that is worth enforcing.
+hand-edited. See `docs/claude/content-model.md` for why that is worth enforcing.
 
 ## How student work reaches the teacher
 
@@ -133,7 +133,7 @@ committed.
 
 GitHub Pages serves `main`, so what is on `main` is what students have. Push to a
 working branch, let Validate go green, then fast-forward `main` to that commit.
-`CLAUDE.md` has the branch rule and how to apply it.
+`docs/claude/git-and-the-gate.md` has the branch rule and how to apply it.
 
 ## Status
 
@@ -142,7 +142,7 @@ Canvas and unit-contract tests. The Desk, its two-week News Log, the orientation
 week, Social Media and the eight-topic Iran at War Reverse History investigation
 are complete. Iran carries 41 recoverable filing responses, generated lesson-plan
 and Canvas materials, and the `IR1` through `IR8` TODAY-board codes. War in Ukraine,
-Midterm Elections, Artificial Intelligence and Immigration remain planned rather
-than built. The teacher-facing Skills Lens has not been built. The full list of
-known gaps is at the bottom of `CLAUDE.md` under "What is missing", so nobody has
+Midterms and the AI investigation (The Machine in the Room) are built too;
+Immigration is not. The teacher-facing Skills Lens has not been built. The full list of
+known gaps is in `docs/claude/known-gaps.md`, so nobody has
 to guess what is covered.
