@@ -60,7 +60,7 @@ function boardDays(unit){return events.map(e=>{
    bullets:[
     'In Canvas, go to Assignments and open AI - Exam Reference Guide.',
     'Select Submission Details.',
-    'Click your submitted PDF to open it in Canvas.',
+    'Click your submitted PDF to open it in Canvas. Do not click Download.',
     'Keep that page open. Use only the guide you submitted.'
    ]
   }]
