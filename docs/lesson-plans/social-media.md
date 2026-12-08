@@ -314,7 +314,7 @@ We take one real hoax apart, name the four tactics that carry false information,
 
 **The Road Not Taken.** The echo chamber may be the part of this that is wrong
 
-**BeReady, the 10-second takeaway.** False stories spread because they are new and because they produce strong emotions, and the best available evidence says that people, not bots, do most of the spreading. Checking a claim takes about two minutes, and a real check names what you looked at. In an election every tactic in this reading appears at once, and how much any of it changes a result is still argued about.
+**BeReady, the 10-second takeaway.** False stories spread because they are new and because they produce strong emotions, and the best available evidence says that people, not bots, are why they outrun true ones. Checking a claim takes about two minutes, and a real check names what you looked at. In an election every tactic in this reading appears at once, and how much any of it changes a result is still argued about.
 
 ### The questions
 

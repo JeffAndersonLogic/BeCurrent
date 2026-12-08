@@ -834,8 +834,9 @@ const TOPIC_5 = {
         + 'eleven years. They found that false stories reached more people, and reached them faster, than '
         + 'true stories did. The difference was large.',
         'Then they did the step that makes the study important. They removed all of the automated '
-        + 'accounts from the data and repeated the analysis. The result did not change. People, not bots, '
-        + 'did most of the spreading.',
+        + 'accounts from the data and repeated the analysis. False stories still spread faster than true '
+        + 'ones. Bots spread true and false stories at about the same rate, so the difference came from '
+        + 'people, not bots.',
         'Their explanation was novelty and emotion. False stories are newer than true ones, because a '
         + 'true story is limited to what actually happened and a false story is not. Novelty is what '
         + 'people pass along.',
@@ -858,7 +859,7 @@ const TOPIC_5 = {
           body: '"It was bots" and "it was foreign interference" both describe real things, and both are '
             + 'comfortable explanations, because they place the problem outside our own behavior. The '
             + 'best available evidence says that ordinary people, forwarding things they did not check, '
-            + 'do most of the work.' }
+            + 'are what make false stories outrun true ones.' }
       ]
     },
     {
@@ -967,7 +968,7 @@ const TOPIC_5 = {
   },
 
   takeaway: 'False stories spread because they are new and because they produce strong emotions, and '
-    + 'the best available evidence says that people, not bots, do most of the spreading. Checking a '
+    + 'the best available evidence says that people, not bots, are why they outrun true ones. Checking a '
     + 'claim takes about two minutes, and a real check names what you looked at. In an election every '
     + 'tactic in this reading appears at once, and how much any of it changes a result is still argued '
     + 'about.',
