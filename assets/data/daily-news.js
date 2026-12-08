@@ -2,45 +2,48 @@
 window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-12-08",
   lead: {
-    category: "U.S. / Transportation",
-    headline: "Lawmakers reach deal on aviation safety proposal",
-    dek: "House and Senate negotiators agreed on a proposal to improve how pilots detect nearby aircraft in busy airspace. It draws on safety investigators’ recommendations after the 2025 midair collision near Washington, D.C., and still needs a vote.",
-    source: "Associated Press",
-    published: "December 7, 2026",
-    url: "https://apnews.com/article/aviation-safety-dc-midair-collision-black-hawk-fdfbc62d112c42087068d30c7bf904f5"
+    category: "U.S. / National",
+    headline: "Only half of U.S. workers can cover their basic needs, study finds",
+    dek: "The share of U.S. workers who earn enough to afford basics like food and housing has fallen sharply in recent years, according to a recent analysis.",
+    source: "CBS News",
+    published: "December 8, 2026",
+    url: "https://www.cbsnews.com/news/living-wage-study-full-time-workers-basic-expenses/",
+    image: "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/08/110be708-d25a-4fb0-877b-b943d37cbfc2/thumbnail/1200x630/7d9b84bccb749c8402f57ca5823c9cf9/gettyimages-2250800871.jpg",
+    imageCredit: "Image: CBS News",
+    imageCreditUrl: "https://www.cbsnews.com/news/living-wage-study-full-time-workers-basic-expenses/"
   },
   wire: [
     {
-      category: "World / Elections",
-      headline: "Canada’s Liberals expand their majority in special elections",
-      dek: "Prime Minister Mark Carney’s party won a longtime Conservative seat in Ontario, strengthening its position in Parliament. The Liberals also lost a seat in Montreal.",
-      source: "Associated Press",
+      category: "World / International",
+      headline: "Syria celebrates two years after Assad's fall",
+      dek: "Two years after Assad's fall, Syrians mark the anniversary with celebrations and reflection.",
+      source: "NPR",
       published: "December 8, 2026",
-      url: "https://apnews.com/article/canada-special-elections-carney-c67b0f5c7f57d684450e4b6405d2aaab"
+      url: "https://www.npr.org/2026/12/08/nx-s1-6054883/syria-celebrates-two-years-after-assads-fall"
     },
     {
-      category: "Indiana / Education",
-      headline: "Federal housing inquiry includes two Indiana colleges",
-      dek: "Federal officials are reviewing student housing practices at 28 colleges and universities, including Earlham College and the University of Indianapolis. The inquiry has not determined that either school broke the law.",
-      source: "WFYI",
-      published: "December 7, 2026",
-      url: "https://www.wfyi.org/statewide/2026-12-07/federal-agency-investigates-indiana-schools-part-of-large-scale-probe-on-discrimination"
-    },
-    {
-      category: "Science / Space",
-      headline: "NASA unveils the Roman telescope’s first images",
-      dek: "One of the new views of the Orion Nebula combines eight telescope fields into a single image. The wide view shows stars at different stages of formation in the same region.",
-      source: "NASA Science",
-      published: "December 7, 2026",
-      url: "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-image-of-orion-nebula-showcases-widespread-star-birth/"
-    },
-    {
-      category: "Economy / Public Policy",
-      headline: "Schumer outlines economic bills for the next Congress",
-      dek: "The incoming Senate majority leader said Democrats plan to introduce bills on stock trading by government officials, health insurance tax credits and tariffs. These are proposals, not new laws.",
+      category: "Technology",
+      headline: "Nvidia and China agreed to 'non-public' conditions for key technology, testimony shows",
+      dek: "Nvidia agreed to “non-public” conditions with Chinese regulators in order to get them to approve a key deal for the U.S. company, according to a transcript of congressional testimony from the company's top lawyer that was released Monday.",
       source: "PBS News",
-      published: "December 7, 2026",
-      url: "https://www.pbs.org/newshour/politics/schumer-says-democrats-will-launch-new-majority-with-bills-on-stock-trading-healthcare-and-tariffs"
+      published: "December 8, 2026",
+      url: "https://www.pbs.org/newshour/politics/nvidia-and-china-agreed-to-non-public-conditions-for-key-technology-testimony-shows"
+    },
+    {
+      category: "U.S. / National",
+      headline: "WATCH LIVE: Speaker Emerita Nancy Pelosi gives farewell speech on the House floor",
+      dek: "On Tuesday, the California Democrat will deliver her farewell speech on the House floor.",
+      source: "PBS News",
+      published: "December 8, 2026",
+      url: "https://www.pbs.org/newshour/politics/watch-live-speaker-emerita-nancy-pelosi-gives-farewell-speech-on-the-house-floor"
+    },
+    {
+      category: "World / Security",
+      headline: "'NAZA' filmmakers expose Israeli military's killing of civilians in Gaza",
+      dek: "\"NAZA\" is an acronym for the Hebrew term for collateral damage. Israeli filmmakers Yuval Abraham and Rachel Szor say the concept has helped \"normalize\" the killing of civilians in Gaza.",
+      source: "NPR",
+      published: "December 8, 2026",
+      url: "https://www.npr.org/2026/12/08/nx-s1-6069539/naza-filmmakers"
     }
   ]
 };
