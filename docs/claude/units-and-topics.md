@@ -8,7 +8,7 @@ section is here. -->
 > **Status 2026-12-05.** Built and on the front door: News Literacy (week 01), Social
 > Media, Iran at War (Reverse History, `iran.js`), The War in Ukraine (bespoke pages in
 > `ukraine/`, no content module), Midterms (civics, `midterms.js`) and The Machine in the
-> Room (AI, `ai.js`, the current investigation). `finals/` holds the finals study guide.
+> Room (AI, `ai.js`, the current investigation). `finals/` holds the finals study guide (source: `scripts/lib/final-study-guide.js`, written by `npm run build:ai`).
 > Immigration, once a planned card, is not built and not on the front door. Since the
 > 2026-10-18 schedule, a topic fills the before-lunch unit time rather than "the unit half
 > of one 90-minute block".
