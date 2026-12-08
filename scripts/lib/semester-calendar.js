@@ -43,7 +43,28 @@ function boardDays(unit){return events.map(e=>{
   if(t.boardHomeworkDue)day.homeworkDue=t.boardHomeworkDue;
  }
  if(e.kind==='ai-review')Object.assign(day,{showLead:true,showWire:true,doNow:'Which lesson, AI2 to AI5, feels shakiest right now? Start your review there.',note:'AI6 is the Exam Review Desk: students earn the four boxes of their one-page reference guide (AI2 to AI5) in the MagicSchool chat by retrieving, applying and checking every must-know. The bot checks the guide; it never writes it.',feature:{kicker:'Today\u2019s MagicSchool review',headline:'The Exam Review Desk',line:'Earn each box of your guide in the chat. The bot checks your notes; it never writes them.',logoLabel:'Built with',logo:'assets/images/partners/magicschool-logo.png',logoAlt:'MagicSchool',logoWidth:792,logoHeight:96},agenda:['Canvas: open AI - Exam Reference Guide and download the blank guide.','MagicSchool: open the room from that assignment, choose BeCurrent Exam Review Desk (AI6), and type START.','Keep the Review Desk page open beside the chat and tick each move as you finish it.','Save the PDF with your changes, reopen it to check, then upload it to AI - Exam Reference Guide.','After lunch: CNN 10 and today\u2019s top stories.'],homework:'Finish and upload your reference guide to AI - Exam Reference Guide before the December 8 exam.',homeAnnouncement:day.homeAnnouncement+'AI6 Exam Review Desk: earn your one-page guide in MagicSchool for the December 8 exam.',slides:[{kicker:'AI6 / Exam Review Desk',title:'Build your guide. Prove you know it.',bullets:['1. Canvas: open AI - Exam Reference Guide and download the blank guide.','2. MagicSchool: open the room from that assignment. Choose BeCurrent Exam Review Desk (AI6). Type START.','3. Keep the Review Desk page open beside the chat. Tick each move as you finish it.','4. Shakiest lesson first. The bot checks your notes; it never writes them.','5. Save with your changes, reopen to check, upload.'],url:'https://jeffandersonlogic.github.io/BeCurrent/ai/study-guide.html',linkLabel:'Open the Exam Review Desk'},{kicker:'Every box / five moves in the chat',title:'Cold Read. Clue Ladder. Apply It. Spot the Fake. Write Your Box.',bullets:['Cold Read: five questions, no notes.','Clue Ladder: a clue, a smaller clue, then two choices.','Apply It: one exam-style question about a new situation.','Spot the Fake: three notes, one wrong. Find it and fix it.','Write Your Box: your words, checked by the bot. Then type them into the PDF.','After every box: a 3-question Quick Check.','All four boxes earned? Type PRETEST: 12 new questions, guide open, just like Tuesday.']},{kicker:'Stuck? Type a word in the chat',title:'The bot has commands.',bullets:['HINT: the next clue.','SUPPORT: shorter steps, a word bank, and sentence starters.','HELP: where am I, and what do I do now?','QUIZ AI4 (or any box): three fresh questions on one lesson.','PRETEST: the Practice Test. Type it again for a new set.','SCORE: your score and your review-later list.','DONE: your summary and what to study before Tuesday.']}]});
- if(e.kind==='ai-exam')Object.assign(day,{note:'AI Unit Exam in Canvas: 25 multiple-choice questions on AI2 to AI5. Students may use the one-page reference guide they submitted to AI - Exam Reference Guide; questions and answers stay in Canvas.',agenda:['Open your submitted reference guide (steps on screen).','Open the AI Unit Exam in Canvas when instructed.','Read each question fully and choose the answer the evidence supports.','Submit and check your confirmation.'],homework:'No additional AI assignment.',homeAnnouncement:day.homeAnnouncement+'Complete the AI assessment in Canvas.',slides:[{kicker:'AI Unit Exam / your reference guide',title:'How to open your guide',bullets:['1. Open Canvas, then Assignments.','2. Click AI - Exam Reference Guide.','3. Click Submission Details.','4. Click your file to open it.','5. Do not click Download.','Only a guide you submitted can be used on the exam.']}]});
+ if(e.kind==='ai-exam')Object.assign(day,{
+  subtitle:'25 multiple-choice questions in Canvas',
+  note:'Use the one-page guide you submitted in Canvas.',
+  agenda:[
+   'Open your submitted one-page reference guide.',
+   'Wait for directions, then open the AI Unit Exam in Canvas.',
+   'Choose the best answer for each of the 25 questions.',
+   'Submit the exam and check for confirmation.'
+  ],
+  homework:'No additional AI assignment.',
+  homeAnnouncement:day.homeAnnouncement+'Open your submitted guide, then take the exam in Canvas.',
+  slides:[{
+   kicker:'Before the exam',
+   title:'Open your submitted reference guide',
+   bullets:[
+    'In Canvas, go to Assignments and open AI - Exam Reference Guide.',
+    'Select Submission Details.',
+    'Click your submitted PDF to open it in Canvas.',
+    'Keep that page open. Use only the guide you submitted.'
+   ]
+  }]
+ });
  if(e.kind==='final-review')Object.assign(day,{note:'Traditional semester final exam on Wednesday, December 16. No final project.',agenda:['Open the semester final exam study guide.','Review News Literacy, Social Media, Iran at War, Midterms and Artificial Intelligence.','Practice explaining claims, evidence, cause and effect, source limits and competing perspectives.','Identify weak areas and ask questions before December 16.'],homework:'Finish your final exam study guide and study for December 16.',homeAnnouncement:day.homeAnnouncement+'Prepare for the traditional final on December 16; no final project.'});
  if(e.kind==='final-exam')Object.assign(day,{note:'Traditional semester final exam today. No final project.',agenda:['Follow the teacher’s final exam directions.','Complete the traditional semester final exam.','Check that your exam is turned in before leaving.'],homework:'No final project.',homeAnnouncement:day.homeAnnouncement+'Traditional semester final today. No final project.'});
 

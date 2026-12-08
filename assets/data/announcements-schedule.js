@@ -891,27 +891,26 @@ window.BECURRENT_SCHEDULE={
     {
       "date": "2026-12-08",
       "topicTitle": "AI Unit Exam",
-      "homeAnnouncement": "Today: AI Unit Exam. Complete the AI assessment in Canvas.",
+      "homeAnnouncement": "Today: AI Unit Exam. Open your submitted guide, then take the exam in Canvas.",
       "showLead": false,
-      "note": "AI Unit Exam in Canvas: 25 multiple-choice questions on AI2 to AI5. Students may use the one-page reference guide they submitted to AI - Exam Reference Guide; questions and answers stay in Canvas.",
+      "subtitle": "25 multiple-choice questions in Canvas",
+      "note": "Use the one-page guide you submitted in Canvas.",
       "agenda": [
-        "Open your submitted reference guide (steps on screen).",
-        "Open the AI Unit Exam in Canvas when instructed.",
-        "Read each question fully and choose the answer the evidence supports.",
-        "Submit and check your confirmation."
+        "Open your submitted one-page reference guide.",
+        "Wait for directions, then open the AI Unit Exam in Canvas.",
+        "Choose the best answer for each of the 25 questions.",
+        "Submit the exam and check for confirmation."
       ],
       "homework": "No additional AI assignment.",
       "slides": [
         {
-          "kicker": "AI Unit Exam / your reference guide",
-          "title": "How to open your guide",
+          "kicker": "Before the exam",
+          "title": "Open your submitted reference guide",
           "bullets": [
-            "1. Open Canvas, then Assignments.",
-            "2. Click AI - Exam Reference Guide.",
-            "3. Click Submission Details.",
-            "4. Click your file to open it.",
-            "5. Do not click Download.",
-            "Only a guide you submitted can be used on the exam."
+            "In Canvas, go to Assignments and open AI - Exam Reference Guide.",
+            "Select Submission Details.",
+            "Click your submitted PDF to open it in Canvas.",
+            "Keep that page open. Use only the guide you submitted."
           ]
         }
       ]
