@@ -2,24 +2,24 @@
 window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-12-08",
   lead: {
-    category: "U.S. / National",
-    headline: "Only half of U.S. workers can cover their basic needs, study finds",
-    dek: "The share of U.S. workers who earn enough to afford basics like food and housing has fallen sharply in recent years, according to a recent analysis.",
-    source: "CBS News",
+    category: "World / International",
+    headline: "Syria faces multiple crises and slow progress two years after Assad's regime ended",
+    dek: "Two years after Assad’s fall, Syria is facing multiple crises, from sectarian tensions to Israeli incursions, crumbling infrastructure and a deteriorating economy despite the lifting of Western sanctions.",
+    source: "PBS News",
     published: "December 8, 2026",
-    url: "https://www.cbsnews.com/news/living-wage-study-full-time-workers-basic-expenses/",
-    image: "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/08/110be708-d25a-4fb0-877b-b943d37cbfc2/thumbnail/1200x630/7d9b84bccb749c8402f57ca5823c9cf9/gettyimages-2250800871.jpg",
-    imageCredit: "Image: CBS News",
-    imageCreditUrl: "https://www.cbsnews.com/news/living-wage-study-full-time-workers-basic-expenses/"
+    url: "https://www.pbs.org/newshour/world/syria-faces-multiple-crises-and-slow-progress-two-years-after-assads-regime-ended",
+    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-07T100051Z_821724278_RC23TOA2FF81_RTRMADP_3_SYRIA-ANNIVERSARY-RECONSTRUCTION-1024x684.jpg",
+    imageCredit: "Image: PBS News",
+    imageCreditUrl: "https://www.pbs.org/newshour/world/syria-faces-multiple-crises-and-slow-progress-two-years-after-assads-regime-ended"
   },
   wire: [
     {
-      category: "World / International",
-      headline: "Syria celebrates two years after Assad's fall",
-      dek: "Two years after Assad's fall, Syrians mark the anniversary with celebrations and reflection.",
-      source: "NPR",
+      category: "U.S. / National",
+      headline: "James Taylor's Massachusetts home suffers \"catastrophic damage\" in fire",
+      dek: "The Massachusetts home belonging to singer James Taylor was destroyed by fire late Monday night.",
+      source: "CBS News",
       published: "December 8, 2026",
-      url: "https://www.npr.org/2026/12/08/nx-s1-6054883/syria-celebrates-two-years-after-assads-fall"
+      url: "https://www.cbsnews.com/news/james-taylor-massachusetts-house-fire/"
     },
     {
       category: "Technology",
@@ -30,20 +30,20 @@ window.BECURRENT_DAILY_NEWS = {
       url: "https://www.pbs.org/newshour/politics/nvidia-and-china-agreed-to-non-public-conditions-for-key-technology-testimony-shows"
     },
     {
-      category: "U.S. / National",
-      headline: "WATCH LIVE: Speaker Emerita Nancy Pelosi gives farewell speech on the House floor",
-      dek: "On Tuesday, the California Democrat will deliver her farewell speech on the House floor.",
-      source: "PBS News",
+      category: "World / International",
+      headline: "New Russian tactics have killed Ukrainians, damaged buildings and changed life in Kyiv",
+      dek: "Before this year, Russians attacked at night with drones that were easier to intercept. Now, they are using fast-moving, jet-powered drones and missiles, hitting Kyiv day and night.",
+      source: "NPR",
       published: "December 8, 2026",
-      url: "https://www.pbs.org/newshour/politics/watch-live-speaker-emerita-nancy-pelosi-gives-farewell-speech-on-the-house-floor"
+      url: "https://www.npr.org/2026/12/08/nx-s1-6061951/new-russian-tactics-have-killed-ukrainians-damaged-buildings-and-changed-life-in-kyiv"
     },
     {
       category: "World / Security",
-      headline: "'NAZA' filmmakers expose Israeli military's killing of civilians in Gaza",
-      dek: "\"NAZA\" is an acronym for the Hebrew term for collateral damage. Israeli filmmakers Yuval Abraham and Rachel Szor say the concept has helped \"normalize\" the killing of civilians in Gaza.",
-      source: "NPR",
+      headline: "Navy tallies suicides in carrier strike groups since Iran war began",
+      dek: "Acting Navy Secretary Hung Cao provided the suicide data figures at the request of Democratic Sen. Tammy Duckworth of Illinois.",
+      source: "CBS News",
       published: "December 8, 2026",
-      url: "https://www.npr.org/2026/12/08/nx-s1-6069539/naza-filmmakers"
+      url: "https://www.cbsnews.com/news/navy-14-suicides-carrier-strike-groups-iran-war/"
     }
   ]
 };
