@@ -3,47 +3,47 @@ window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-12-07",
   lead: {
     category: "U.S. / National",
-    headline: "Trump seeks to divert TikTok settlement funds to build his triumphal arch",
-    dek: "The Trump administration has secretly tapped at least $300 million in settlement payments from TikTok and other defendants to fund the president’s controversial makeover of Washington, including the White House ballroom and his proposed triumphal arch. That’s according to a new report from The New Y",
-    source: "PBS News",
+    headline: "Ruby Franke tells parole board she treated her kids like prisoners",
+    dek: "A Utah parole board is considering the release date for Ruby Franke, who dispensed online parenting advice before being convicted of abusing her children.",
+    source: "CBS News",
     published: "December 7, 2026",
-    url: "https://www.pbs.org/newshour/show/trump-seeks-to-divert-tiktok-settlement-funds-to-build-his-triumphal-arch",
-    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/trumparch-1024x683.jpg",
-    imageCredit: "Image: PBS News",
-    imageCreditUrl: "https://www.pbs.org/newshour/show/trump-seeks-to-divert-tiktok-settlement-funds-to-build-his-triumphal-arch"
+    url: "https://www.cbsnews.com/news/ruby-franke-utah-parole-board-hearing/",
+    image: "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/08/c5b21935-cf01-463f-a4ea-fc7e37314fab/thumbnail/1200x630/cb6fa153404805a3db9edf1ce2191d71/ap26341725313524.jpg",
+    imageCredit: "Image: CBS News",
+    imageCreditUrl: "https://www.cbsnews.com/news/ruby-franke-utah-parole-board-hearing/"
   },
   wire: [
     {
-      category: "World / Security",
-      headline: "Family of immigrant chef killed in NYC subway attack speaks out",
-      dek: "Jie Cai Liang, 42, died nine days after he was brutally attacked on a subway platform, allegedly by two teenagers with the help of a third.",
+      category: "World / International",
+      headline: "Inside Nvidia's \"secret agreement\" with Beijing",
+      dek: "The story begins in 2020, when Nvidia was trying to buy an Israeli firm that made technology that CEO Jensen Huang believed was highly valuable to his company.",
       source: "CBS News",
       published: "December 7, 2026",
-      url: "https://www.cbsnews.com/news/jie-cai-liang-family-nyc-subway-attack-visas/"
+      url: "https://www.cbsnews.com/news/nvidia-secret-agreement-china-jensen-huang/"
     },
     {
       category: "Economy",
-      headline: "House releases transcript with Nvidia general counsel Tim Teter",
-      dek: "Two House committees have released a transcript of their hourslong interview with Nvidia general counsel Tim Teter.",
-      source: "CBS News",
+      headline: "Schumer says Democrats will launch new majority with bills on stock trading, healthcare and tariffs",
+      dek: "The new majority also wants to “stop funding that damn war, get people’s gas prices lower, and get us out of that mess” in Iran, Schumer told The Associated Press.",
+      source: "PBS News",
       published: "December 7, 2026",
-      url: "https://www.cbsnews.com/news/tim-teter-nvidia-general-counsel-house-transcript-jensen-huang-china/"
-    },
-    {
-      category: "World / Security",
-      headline: "A Palestinian journalist started an online TV show with Gaza's children",
-      dek: "From a basement in the ruins of Gaza, a group of children tell the world about their lives through an online TV show.",
-      source: "NPR",
-      published: "December 7, 2026",
-      url: "https://www.npr.org/2026/12/07/nx-s1-6034586/a-palestinian-journalist-started-an-online-tv-show-with-gazas-children"
+      url: "https://www.pbs.org/newshour/politics/schumer-says-democrats-will-launch-new-majority-with-bills-on-stock-trading-healthcare-and-tariffs"
     },
     {
       category: "U.S. / National",
-      headline: "Muslims, South Asians in Texas hope their time as political targets is ending",
-      dek: "Muslim and South Asian communities in Texas were targets of political attacks during the election season. Now they are hoping to engage with newly elected leaders to put an end to those attacks.",
-      source: "NPR",
+      headline: "Lawmakers pursue DEA whistleblower's fentanyl claims",
+      dek: "The entire congressional delegation of New Mexico called for Senate action after a whistleblower claimed the DEA allowed millions of fentanyl pills to remain in circulation.",
+      source: "CBS News",
       published: "December 7, 2026",
-      url: "https://www.npr.org/2026/12/07/nx-s1-6061949/muslims-south-asians-in-texas-hope-their-time-as-political-targets-is-ending"
+      url: "https://www.cbsnews.com/news/new-mexico-dea-walking-fentanyl-hearings/"
+    },
+    {
+      category: "World / International",
+      headline: "How friendly fire brought down a U.S. fighter jet near the Strait of Hormuz",
+      dek: "We're learning more about the rescue of an F-16 fighter pilot whose jet was mistakenly shot down by another U.S. aircraft over the Persian Gulf. Nick Schifrin reports.",
+      source: "PBS News",
+      published: "December 7, 2026",
+      url: "https://www.pbs.org/newshour/show/how-friendly-fire-brought-down-a-u-s-fighter-jet-near-strait-of-hormuz"
     }
   ]
 };
