@@ -1,49 +1,46 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-12-08",
-  lead: {
-    category: "World / International",
-    headline: "Syria faces multiple crises and slow progress two years after Assad's regime ended",
-    dek: "Two years after Assad’s fall, Syria is facing multiple crises, from sectarian tensions to Israeli incursions, crumbling infrastructure and a deteriorating economy despite the lifting of Western sanctions.",
-    source: "PBS News",
-    published: "December 8, 2026",
-    url: "https://www.pbs.org/newshour/world/syria-faces-multiple-crises-and-slow-progress-two-years-after-assads-regime-ended",
-    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-07T100051Z_821724278_RC23TOA2FF81_RTRMADP_3_SYRIA-ANNIVERSARY-RECONSTRUCTION-1024x684.jpg",
-    imageCredit: "Image: PBS News",
-    imageCreditUrl: "https://www.pbs.org/newshour/world/syria-faces-multiple-crises-and-slow-progress-two-years-after-assads-regime-ended"
+  "reviewed": "2026-12-09",
+  "lead": {
+    "category": "World / Elections",
+    "headline": "Germany’s AfD wins its first state governorship",
+    "dek": "Lawmakers in Saxony-Anhalt elected Ulrich Siegmund to lead the eastern state. This is the first time a far-right party has headed a German state government since World War II.",
+    "source": "Associated Press",
+    "published": "December 9, 2026",
+    "url": "https://apnews.com/article/far-right-alternative-for-germany-afd-63c1dbc6dbec88a96ea8d3eb9b52163e"
   },
-  wire: [
+  "wire": [
     {
-      category: "U.S. / National",
-      headline: "James Taylor's Massachusetts home suffers \"catastrophic damage\" in fire",
-      dek: "The Massachusetts home belonging to singer James Taylor was destroyed by fire late Monday night.",
-      source: "CBS News",
-      published: "December 8, 2026",
-      url: "https://www.cbsnews.com/news/james-taylor-massachusetts-house-fire/"
+      "category": "Indiana / Education",
+      "headline": "Indianapolis school board votes to close six schools",
+      "dek": "The board voted 6–1 to close six schools and move three academic programs. The district expects the changes to save about $4 million against a projected shortfall of at least $20 million.",
+      "source": "WFYI",
+      "published": "December 8, 2026",
+      "url": "https://www.wfyi.org/education/2026-12-08/ips-school-board-votes-to-close-6-schools"
     },
     {
-      category: "Technology",
-      headline: "Nvidia and China agreed to 'non-public' conditions for key technology, testimony shows",
-      dek: "Nvidia agreed to “non-public” conditions with Chinese regulators in order to get them to approve a key deal for the U.S. company, according to a transcript of congressional testimony from the company's top lawyer that was released Monday.",
-      source: "PBS News",
-      published: "December 8, 2026",
-      url: "https://www.pbs.org/newshour/politics/nvidia-and-china-agreed-to-non-public-conditions-for-key-technology-testimony-shows"
+      "category": "Technology / Policy",
+      "headline": "U.K. puts minimum age for social media accounts before Parliament",
+      "dek": "If Parliament approves the rules, covered platforms would have to keep children under 16 from holding accounts starting May 26, 2027. Platforms would have to check users’ ages to enforce the rule.",
+      "source": "GOV.UK",
+      "published": "December 8, 2026",
+      "url": "https://www.gov.uk/guidance/social-media-and-under-16s-what-schools-and-colleges-should-know"
     },
     {
-      category: "World / International",
-      headline: "New Russian tactics have killed Ukrainians, damaged buildings and changed life in Kyiv",
-      dek: "Before this year, Russians attacked at night with drones that were easier to intercept. Now, they are using fast-moving, jet-powered drones and missiles, hitting Kyiv day and night.",
-      source: "NPR",
-      published: "December 8, 2026",
-      url: "https://www.npr.org/2026/12/08/nx-s1-6061951/new-russian-tactics-have-killed-ukrainians-damaged-buildings-and-changed-life-in-kyiv"
+      "category": "U.S. / Economy",
+      "headline": "Trump calls for lower rates ahead of the Fed’s decision",
+      "dek": "President Trump publicly urged the Federal Reserve to cut rates. Ahead of Wednesday’s announcement, analysts widely expected a rise instead as the central bank weighed persistent inflation.",
+      "source": "Associated Press",
+      "published": "December 9, 2026",
+      "url": "https://apnews.com/article/inflation-federal-reserve-rates-trump-0fc218e17a32a2ec3a4d9d17aee0137b"
     },
     {
-      category: "World / Security",
-      headline: "Navy tallies suicides in carrier strike groups since Iran war began",
-      dek: "Acting Navy Secretary Hung Cao provided the suicide data figures at the request of Democratic Sen. Tammy Duckworth of Illinois.",
-      source: "CBS News",
-      published: "December 8, 2026",
-      url: "https://www.cbsnews.com/news/navy-14-suicides-carrier-strike-groups-iran-war/"
+      "category": "Science / Space",
+      "headline": "NASA maps a changing boundary around the solar system",
+      "dek": "Early data from NASA’s IMAP mission show a thin structure that suggests the edge of the bubble created by the Sun isn’t smooth and changes over time.",
+      "source": "NASA Science",
+      "published": "December 8, 2026",
+      "url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/"
     }
   ]
 };
