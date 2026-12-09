@@ -920,12 +920,37 @@ window.BECURRENT_SCHEDULE={
       "topicTitle": "Final Exam Study Guide Work Day",
       "homeAnnouncement": "Today: Final Exam Study Guide Work Day. Prepare for the traditional final on December 16; no final project.",
       "showLead": false,
-      "note": "Traditional semester final exam on Wednesday, December 16. No final project.",
+      "note": "Traditional semester final exam on Wednesday, December 16. No final project. Optional: the Final Review Desk in MagicSchool.",
+      "feature": {
+        "kicker": "Optional MagicSchool practice",
+        "headline": "The Final Review Desk",
+        "line": "Pick your shakiest unit and quiz yourself. Type PRETEST for a practice test, no notes.",
+        "logoLabel": "Built with",
+        "logo": "assets/images/partners/magicschool-logo.png",
+        "logoAlt": "MagicSchool",
+        "logoWidth": 792,
+        "logoHeight": 96
+      },
       "agenda": [
         "Open the semester final exam study guide.",
-        "Review News Literacy, Social Media, Iran at War, Midterms and Artificial Intelligence.",
-        "Practice explaining claims, evidence, cause and effect, source limits and competing perspectives.",
+        "Test yourself on each unit’s “Be ready to” list before you check the lesson pages.",
+        "Optional: in Canvas, open Optional: Final Review Desk (MagicSchool), type START and pick your shakiest unit.",
         "Identify weak areas and ask questions before December 16."
+      ],
+      "slides": [
+        {
+          "kicker": "Final review / optional practice",
+          "title": "Quiz yourself at the Final Review Desk",
+          "bullets": [
+            "1. Open the study guide. Test yourself on one unit before you check the lesson pages.",
+            "2. Optional: in Canvas, open Optional: Final Review Desk (MagicSchool).",
+            "3. Type START. Pick your shakiest unit: NEWS, SOCIAL, IRAN, MIDTERMS or AI.",
+            "4. Ready? Type PRETEST: 15 new practice questions, no notes.",
+            "Stuck? HINT, SUPPORT, QUIZ IRAN, SCORE, HELP, DONE."
+          ],
+          "url": "https://jeffandersonlogic.github.io/BeCurrent/finals/study-guide.html",
+          "linkLabel": "Open the study guide"
+        }
       ],
       "homework": "Finish your final exam study guide and study for December 16."
     },

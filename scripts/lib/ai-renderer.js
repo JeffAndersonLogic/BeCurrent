@@ -128,6 +128,7 @@ function redirectPage(file,label){return `<!doctype html><html lang="en"><head><
  const files={"ai/opening-film.html":renderFilmDay(topics[0]),"ai/november-09-interview.html":semester.film(),"ai/print-topic-02.html":renderPrintableAI1(topics[0]),"teacher/ai-film-os.html":renderFilmTeacher(),"teacher/ai-film-projector.html":renderFilmProjector(),"ai/index.html":renderIndex(),"docs/canvas/ai-unit-calendar.html":renderCanvasGuide(),"teacher/ai-unit-os.html":renderTeacherHub(),"finals/study-guide.html":semester.finalGuide()};
  // AI6 Exam Review Desk: one module feeds the student page, the teacher OS, the projector and the chatbot.
  Object.assign(files,require('./ai6-review-desk').files());
+ Object.assign(files,require('./final-review-desk').files());
  const ai4=topics.find(t=>t.n===4);
  const ai4Event=calendar.events.find(e=>e.code==='AI4');
  const ai4Assignment=semester.copyBody(unit,ai4Event,true);

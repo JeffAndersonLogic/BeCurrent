@@ -287,6 +287,31 @@ function unitSection(u) {
     + topics + '</section>';
 }
 
+// The optional MagicSchool practice room (final-review-desk.js). The room link is posted
+// in Canvas only; this box never carries it.
+function reviewDesk() {
+  const desk = require('./final-review-desk');
+  return '<section class="fg-panel fg-desk" aria-labelledby="desk-h">'
+    + '<div class="fg-desk-head"><div><p class="eyebrow">Optional practice</p>'
+    + '<h2 id="desk-h">Quiz yourself at the Final Review Desk</h2></div>'
+    + '<img class="fg-desk-logo" src="../assets/images/partners/magicschool-logo.png" alt="MagicSchool" width="792" height="96"></div>'
+    + '<p>A MagicSchool chatbot that quizzes you on this guide, one unit at a time. It is optional and not graded. '
+    + 'It does not have the real exam: it asks you to explain each idea, gives you clues when you are stuck, and checks your answers.</p>'
+    + '<div class="fg-two"><ol class="fg-steps">'
+    + '<li>In Canvas, open <strong>Optional: Final Review Desk (MagicSchool)</strong>.</li>'
+    + '<li>Type <strong>START</strong>, then pick your shakiest unit: '
+    + desk.UNITS.map(u => '<strong>' + E(u.code) + '</strong>').join(', ') + '.</li>'
+    + '<li>Each unit is five moves: Cold Read, Clue Ladder, Apply It, Spot the Fake, Quick Check.</li>'
+    + '<li>When you are ready, type <strong>PRETEST</strong>: ' + desk.PRETEST.reduce((n, p) => n + p[1], 0)
+    + ' new practice questions, no notes, just like Wednesday.</li>'
+    + '</ol><div class="fg-callout"><p class="fg-small-head">Stuck? Type a word in the chat</p>'
+    + '<ul class="fg-commands"><li><strong>HINT</strong> the next clue</li><li><strong>SUPPORT</strong> shorter steps and a word bank</li>'
+    + '<li><strong>QUIZ IRAN</strong> three new questions on one unit</li><li><strong>SCORE</strong> what to review later</li>'
+    + '<li><strong>HELP</strong> what do I do now?</li><li><strong>DONE</strong> your summary</li></ul></div></div>'
+    + '<p class="fg-note">Your teacher can read the chat, so keep private information out. If MagicSchool is not working, use the steps above on your own.</p>'
+    + '</section>';
+}
+
 function render(scheduleHtml) {
   const total = units.reduce((n, u) => n + u.questions, 0);
   const jump = units.map(u =>
@@ -298,7 +323,7 @@ function render(scheduleHtml) {
     + '<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">'
     + '<link rel="stylesheet" href="../assets/css/becurrent-brand.css">'
     + '<link rel="stylesheet" href="../assets/css/video-first.css?v=20261019r3">'
-    + '<link rel="stylesheet" href="../assets/css/final-guide.css?v=20261208">'
+    + '<link rel="stylesheet" href="../assets/css/final-guide.css?v=20261209">'
     + '</head><body class="fg-page"><a class="skip" href="#main">Skip to the study guide</a>'
     + '<header class="mast"><div class="mast-inner"><a class="brand brand-logo" href="../index.html">'
     + '<img src="../assets/images/brand/becurrent-wordmark-ink.svg" alt="BeCurrent" width="1786" height="266"></a>'
@@ -335,6 +360,7 @@ function render(scheduleHtml) {
     + '</ol>'
     + '<p class="fg-note">The parts are not the same size. Iran at War has the most questions and News Literacy the fewest, so plan your time to match.</p>'
     + '</section>'
+    + reviewDesk()
     + '<nav class="fg-jump" aria-label="Jump to a unit"><ol>' + jump + '</ol></nav>'
     + units.map(unitSection).join('')
     + '<section class="fg-panel fg-skills" aria-labelledby="skills-h"><p class="eyebrow">Every unit</p>'
