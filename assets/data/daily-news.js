@@ -2,45 +2,48 @@
 window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-12-08",
   lead: {
-    category: "U.S. / Transportation",
-    headline: "Lawmakers reach deal on aviation safety proposal",
-    dek: "House and Senate negotiators agreed on a proposal to improve how pilots detect nearby aircraft in busy airspace. It draws on safety investigators’ recommendations after the 2025 midair collision near Washington, D.C., and still needs a vote.",
-    source: "Associated Press",
-    published: "December 7, 2026",
-    url: "https://apnews.com/article/aviation-safety-dc-midair-collision-black-hawk-fdfbc62d112c42087068d30c7bf904f5"
+    category: "World / International",
+    headline: "Syria faces multiple crises and slow progress two years after Assad's regime ended",
+    dek: "Two years after Assad’s fall, Syria is facing multiple crises, from sectarian tensions to Israeli incursions, crumbling infrastructure and a deteriorating economy despite the lifting of Western sanctions.",
+    source: "PBS News",
+    published: "December 8, 2026",
+    url: "https://www.pbs.org/newshour/world/syria-faces-multiple-crises-and-slow-progress-two-years-after-assads-regime-ended",
+    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-07T100051Z_821724278_RC23TOA2FF81_RTRMADP_3_SYRIA-ANNIVERSARY-RECONSTRUCTION-1024x684.jpg",
+    imageCredit: "Image: PBS News",
+    imageCreditUrl: "https://www.pbs.org/newshour/world/syria-faces-multiple-crises-and-slow-progress-two-years-after-assads-regime-ended"
   },
   wire: [
     {
-      category: "World / Elections",
-      headline: "Canada’s Liberals expand their majority in special elections",
-      dek: "Prime Minister Mark Carney’s party won a longtime Conservative seat in Ontario, strengthening its position in Parliament. The Liberals also lost a seat in Montreal.",
-      source: "Associated Press",
+      category: "U.S. / National",
+      headline: "James Taylor's Massachusetts home suffers \"catastrophic damage\" in fire",
+      dek: "The Massachusetts home belonging to singer James Taylor was destroyed by fire late Monday night.",
+      source: "CBS News",
       published: "December 8, 2026",
-      url: "https://apnews.com/article/canada-special-elections-carney-c67b0f5c7f57d684450e4b6405d2aaab"
+      url: "https://www.cbsnews.com/news/james-taylor-massachusetts-house-fire/"
     },
     {
-      category: "Indiana / Education",
-      headline: "Federal housing inquiry includes two Indiana colleges",
-      dek: "Federal officials are reviewing student housing practices at 28 colleges and universities, including Earlham College and the University of Indianapolis. The inquiry has not determined that either school broke the law.",
-      source: "WFYI",
-      published: "December 7, 2026",
-      url: "https://www.wfyi.org/statewide/2026-12-07/federal-agency-investigates-indiana-schools-part-of-large-scale-probe-on-discrimination"
-    },
-    {
-      category: "Science / Space",
-      headline: "NASA unveils the Roman telescope’s first images",
-      dek: "One of the new views of the Orion Nebula combines eight telescope fields into a single image. The wide view shows stars at different stages of formation in the same region.",
-      source: "NASA Science",
-      published: "December 7, 2026",
-      url: "https://science.nasa.gov/missions/roman-space-telescope/nasas-roman-image-of-orion-nebula-showcases-widespread-star-birth/"
-    },
-    {
-      category: "Economy / Public Policy",
-      headline: "Schumer outlines economic bills for the next Congress",
-      dek: "The incoming Senate majority leader said Democrats plan to introduce bills on stock trading by government officials, health insurance tax credits and tariffs. These are proposals, not new laws.",
+      category: "Technology",
+      headline: "Nvidia and China agreed to 'non-public' conditions for key technology, testimony shows",
+      dek: "Nvidia agreed to “non-public” conditions with Chinese regulators in order to get them to approve a key deal for the U.S. company, according to a transcript of congressional testimony from the company's top lawyer that was released Monday.",
       source: "PBS News",
-      published: "December 7, 2026",
-      url: "https://www.pbs.org/newshour/politics/schumer-says-democrats-will-launch-new-majority-with-bills-on-stock-trading-healthcare-and-tariffs"
+      published: "December 8, 2026",
+      url: "https://www.pbs.org/newshour/politics/nvidia-and-china-agreed-to-non-public-conditions-for-key-technology-testimony-shows"
+    },
+    {
+      category: "World / International",
+      headline: "New Russian tactics have killed Ukrainians, damaged buildings and changed life in Kyiv",
+      dek: "Before this year, Russians attacked at night with drones that were easier to intercept. Now, they are using fast-moving, jet-powered drones and missiles, hitting Kyiv day and night.",
+      source: "NPR",
+      published: "December 8, 2026",
+      url: "https://www.npr.org/2026/12/08/nx-s1-6061951/new-russian-tactics-have-killed-ukrainians-damaged-buildings-and-changed-life-in-kyiv"
+    },
+    {
+      category: "World / Security",
+      headline: "Navy tallies suicides in carrier strike groups since Iran war began",
+      dek: "Acting Navy Secretary Hung Cao provided the suicide data figures at the request of Democratic Sen. Tammy Duckworth of Illinois.",
+      source: "CBS News",
+      published: "December 8, 2026",
+      url: "https://www.cbsnews.com/news/navy-14-suicides-carrier-strike-groups-iran-war/"
     }
   ]
 };
