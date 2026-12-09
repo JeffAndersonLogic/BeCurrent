@@ -298,7 +298,7 @@ function reviewDesk() {
     + '<p>A MagicSchool chatbot that quizzes you on this guide, one unit at a time. It is optional and not graded. '
     + 'It does not have the real exam: it asks you to explain each idea, gives you clues when you are stuck, and checks your answers.</p>'
     + '<div class="fg-two"><ol class="fg-steps">'
-    + '<li>In Canvas, open <strong>Optional: Final Review Desk (MagicSchool)</strong>.</li>'
+    + '<li>In Canvas, open the December 10 calendar event, <strong>Final Exam Study Guide Work Day</strong>, and click <strong>Open the Final Review Desk</strong>. The study guide page in Canvas has the same button.</li>'
     + '<li>Type <strong>START</strong>, then pick your shakiest unit: '
     + desk.UNITS.map(u => '<strong>' + E(u.code) + '</strong>').join(', ') + '.</li>'
     + '<li>Each unit is five moves: Cold Read, Clue Ladder, Apply It, Spot the Fake, Quick Check.</li>'
@@ -374,4 +374,91 @@ function render(scheduleHtml) {
     + '</body></html>\n';
 }
 
-module.exports = { units, render };
+// ---------------------------------------------------------------- the Canvas copy
+// A Canvas-safe version of the same guide: inline styles only, no classes, scripts or
+// local paths, so it survives Canvas's HTML editor and also works as an uploaded .html
+// file. The MagicSchool room link never enters this public repo: the committed copy
+// carries ROOM_PLACEHOLDER, and fillRoom() swaps in the real link on the teacher's
+// machine (Jeff, 2026-12-09: the room link lives in Canvas only).
+const BASE = 'https://jeffandersonlogic.github.io/BeCurrent/';
+const ROOM_PLACEHOLDER = '[ADD THE MAGICSCHOOL ROOM LINK HERE]';
+const ROOM_LINE = '<p><strong>BeCurrent MagicSchool room:</strong> ' + ROOM_PLACEHOLDER + '</p>';
+const INK = '#141414', RED = '#CE1400', DEEP = '#A31000', SOFT = '#454545', LINE = '#d9d6cf', PAPER = '#fffefb', NEWS = '#f4f2ed';
+const LABEL = 'font-family:Arial,sans-serif;font-size:12px;font-weight:bold;letter-spacing:1px;text-transform:uppercase;color:' + DEEP + ';';
+
+function fillRoom(html, url) {
+  if (!/^https:\/\/[^\s"'<>]+$/.test(url)) throw new Error('fillRoom needs an https link');
+  const button = '<p><a href="' + E(url) + '" target="_blank" rel="noopener noreferrer" style="display:inline-block;background-color:' + INK
+    + ';color:#ffffff;text-decoration:none;font-weight:bold;padding:12px 18px;border-radius:6px;">Open the Final Review Desk (MagicSchool) &rarr;</a></p>';
+  if (!html.includes(ROOM_LINE)) throw new Error('no room placeholder to fill');
+  return html.split(ROOM_LINE).join(button);
+}
+
+function canvasDeskSection() {
+  const desk = require('./final-review-desk');
+  const n = desk.PRETEST.reduce((t, p) => t + p[1], 0);
+  return '<div style="border:1px solid ' + LINE + ';border-top:4px solid ' + RED + ';background-color:' + PAPER + ';padding:16px 20px;margin:20px 0;">'
+    + '<p style="' + LABEL + 'margin:0 0 4px;">Optional practice &middot; MagicSchool</p>'
+    + '<h2 style="margin:0 0 8px;color:' + INK + ';">Quiz yourself at the Final Review Desk</h2>'
+    + '<p>A MagicSchool chatbot that quizzes you on this guide, one unit at a time. It is optional and not graded. It does not have the real exam: it asks you to explain each idea, gives you clues when you are stuck, and checks your answers.</p>'
+    + ROOM_LINE
+    + '<ol><li>Open the room and choose <strong>' + E(desk.BOT_NAME) + '</strong>.</li>'
+    + '<li>Type <strong>START</strong>, then pick your shakiest unit: ' + desk.UNITS.map(u => '<strong>' + E(u.code) + '</strong>').join(', ') + '.</li>'
+    + '<li>Each unit is five moves: Cold Read, Clue Ladder, Apply It, Spot the Fake, Quick Check.</li>'
+    + '<li>When you are ready, type <strong>PRETEST</strong>: ' + n + ' new practice questions, no notes, just like Wednesday.</li></ol>'
+    + '<p><strong>Stuck? Type a word in the chat:</strong> HINT (the next clue), SUPPORT (shorter steps and a word bank), QUIZ IRAN (three new questions on one unit), SCORE (what to review later), HELP (what do I do now?), DONE (your summary).</p>'
+    + '<p style="color:' + SOFT + ';margin-bottom:0;">Your teacher can read the chat, so keep private information out. If MagicSchool is not working, use the study steps above on your own.</p></div>';
+}
+
+function canvasUnit(u) {
+  const head = '<div style="border-bottom:3px solid ' + INK + ';padding:0 0 8px;margin:28px 0 4px;">'
+    + '<p style="' + LABEL + 'margin:0;">Part ' + u.part + ' &middot; ' + u.questions + ' questions</p>'
+    + '<h2 style="margin:2px 0 4px;color:' + INK + ';"><span style="color:' + RED + ';">' + String(u.part).padStart(2, '0') + '</span> ' + E(u.name) + '</h2>'
+    + '<p style="font-family:Georgia,serif;font-style:italic;color:' + SOFT + ';margin:0 0 6px;">' + E(u.question) + '</p>'
+    + '<p style="margin:0;"><a href="' + BASE + E(u.page) + '" target="_blank" rel="noopener noreferrer">' + E(u.pageLabel) + '</a>'
+    + (u.guide ? ' &nbsp;&middot;&nbsp; <a href="' + BASE + E(u.guide) + '" target="_blank" rel="noopener noreferrer">Unit study guide</a>' : '') + '</p></div>';
+  const rows = u.topics.map(t =>
+    '<tr><td style="vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid ' + LINE + ';width:28%;">'
+    + '<p style="' + LABEL + 'margin:0 0 4px;">' + E(topicLabel(u, t)) + '</p>'
+    + '<p style="margin:0;font-weight:bold;"><a href="' + BASE + E(t.page) + '" target="_blank" rel="noopener noreferrer">' + E(t.title) + '</a></p>'
+    + (t.paper ? '<p style="margin:6px 0 0;font-size:13px;color:' + SOFT + ';">Done on paper in class. Use your notes from that day.</p>' : '') + '</td>'
+    + '<td style="vertical-align:top;padding:12px 0;border-bottom:1px solid ' + LINE + ';">'
+    + '<p style="' + LABEL + 'margin:0 0 4px;">Be ready to</p>'
+    + t.ready.map(r => '<p style="margin:0 0 6px;">&#9744;&nbsp; ' + E(r) + '</p>').join('')
+    + '<p style="margin:8px 0 0;font-size:14px;"><strong>Key terms (can you explain each one?):</strong> ' + t.terms.map(E).join(' &middot; ') + '</p></td></tr>').join('');
+  return head + '<table style="width:100%;border-collapse:collapse;">' + rows + '</table>';
+}
+
+function renderCanvas() {
+  const total = units.reduce((n, u) => n + u.questions, 0);
+  const box = (h, body) => '<div style="border:1px solid ' + LINE + ';border-top:3px solid ' + INK + ';background-color:' + PAPER + ';padding:16px 20px;margin:20px 0;"><h2 style="margin:0 0 8px;color:' + INK + ';">' + h + '</h2>' + body + '</div>';
+  return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Semester Final Exam Study Guide | BeCurrent</title></head><body>\n'
+    + '<div style="font-family:Arial,sans-serif;font-size:16px;line-height:1.6;color:' + INK + ';border:1px solid ' + LINE + ';background-color:' + NEWS + ';max-width:900px;">'
+    + '<div style="background-color:#eceeec;border-bottom:3px solid ' + RED + ';padding:18px 20px;"><a href="' + BASE + '" target="_blank" rel="noopener noreferrer">'
+    + '<img src="' + BASE + 'assets/images/brand/becurrent-wordmark-ink.png" alt="BeCurrent" width="240" height="36" style="display:block;max-width:100%;height:auto;border:0;"></a>'
+    + '<p style="margin:12px 0 0;font-size:12px;font-weight:bold;color:' + DEEP + ';">CURRENT EVENTS &middot; READ IT. CHECK IT. THEN DECIDE.</p></div>'
+    + '<div style="padding:20px;">'
+    + '<p style="' + LABEL + 'margin:0 0 6px;">Semester Final Exam Study Guide</p>'
+    + '<h1 style="margin:0 0 10px;font-size:34px;line-height:1.1;color:' + INK + ';">Know the story. <span style="font-family:Georgia,serif;font-style:italic;font-weight:normal;color:' + DEEP + ';">Show the evidence.</span></h1>'
+    + '<p>The semester ends with a traditional final exam on <strong>Wednesday, December 16</strong>. There is no final project. This guide lists what to study in each unit. It does not give you the answers: working them out is how you study.</p>'
+    + '<p style="font-size:15px;"><strong>' + total + '</strong> multiple-choice questions &nbsp;&middot;&nbsp; <strong>' + units.length + '</strong> parts, one per unit &nbsp;&middot;&nbsp; <strong>' + (total * 2) + '</strong> points, two per question &nbsp;&middot;&nbsp; in Canvas, <strong>closed notes</strong></p>'
+    + box('What the exam looks like', '<ul><li><strong>Where:</strong> in Canvas, during class on Wednesday, December 16.</li>'
+      + '<li><strong>What:</strong> ' + total + ' multiple-choice questions, two points each, ' + (total * 2) + ' points in all.</li>'
+      + '<li><strong>Closed notes:</strong> no notes, other tabs, or other devices.</li>'
+      + '<li><strong>Labels:</strong> every question names its unit and topic.</li>'
+      + '<li><strong>Some questions give you a source to read:</strong> a quotation, a map, a chart, or two statements side by side. Read the source first, then ask what it can show and what it cannot.</li></ul>')
+    + box('How to use this guide', '<ol><li><strong>Test yourself first.</strong> Pick a unit. Without opening anything, try every &ldquo;Be ready to&rdquo; item. Say or write your answer.</li>'
+      + '<li><strong>Check it.</strong> Open the topic&rsquo;s page (each title below is a link) and compare. Tick the items you got right.</li>'
+      + '<li><strong>Mark what is shaky.</strong> Anything you could not explain goes on a short list. Start your next session there.</li>'
+      + '<li><strong>Explain the key terms in your own words.</strong> If you can only repeat a definition word for word, you do not know it yet.</li>'
+      + '<li><strong>Ask your teacher.</strong> Bring specific questions to the December 10 work day.</li></ol>'
+      + '<p style="margin-bottom:0;">The parts are not the same size. Iran at War has the most questions and News Literacy the fewest, so plan your time to match.</p>')
+    + canvasDeskSection()
+    + units.map(canvasUnit).join('')
+    + box('The questions that run through the whole course', '<p>Many exam questions are really one of these, asked about a new example.</p><ul>'
+      + skills.map(s => '<li>' + E(s) + '</li>').join('') + '</ul><p style="margin-bottom:0;">Your political opinions are not graded. Every answer is about what the evidence shows.</p>')
+    + '<p style="font-size:14px;color:' + SOFT + ';">Also on the BeCurrent site: <a href="' + BASE + 'finals/study-guide.html" target="_blank" rel="noopener noreferrer">Semester Final Exam Study Guide</a></p>'
+    + '</div></div>\n</body></html>\n';
+}
+
+module.exports = { units, render, renderCanvas, fillRoom, ROOM_PLACEHOLDER, ROOM_LINE };

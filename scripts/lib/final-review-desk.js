@@ -388,7 +388,7 @@ Optional and ungraded practice for the Semester Final on Wednesday, December 16.
 
 **Instructions for Chatbot:** replace the whole field with [Final-MagicSchool-Chatbot-Prompt.txt](Final-MagicSchool-Chatbot-Prompt.txt). The greeting is built in; students type START. No Knowledge upload or browsing is needed: the fact sheet is inside the instructions.
 
-**The room link goes in Canvas only, never on the public website.** There is no assignment. Post it as a Canvas announcement or a module item titled **Optional: Final Review Desk (MagicSchool)**. The study guide page tells students to look for that title.
+**The room link goes in Canvas only, never on the public website or this repository.** There is no assignment. It goes in two Canvas places, both of which carry the placeholder \`[ADD THE MAGICSCHOOL ROOM LINK HERE]\` in this repo: the December 10 calendar event **CE - Final Exam Study Guide Work Day** (from \`docs/canvas/ai-unit-calendar.html\`) and the Canvas copy of the study guide (\`docs/canvas/final-study-guide-canvas.html\`). The study guide page and the TODAY board send students to the December 10 calendar event.
 
 ## What students do
 

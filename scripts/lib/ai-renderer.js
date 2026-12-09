@@ -129,6 +129,7 @@ function redirectPage(file,label){return `<!doctype html><html lang="en"><head><
  // AI6 Exam Review Desk: one module feeds the student page, the teacher OS, the projector and the chatbot.
  Object.assign(files,require('./ai6-review-desk').files());
  Object.assign(files,require('./final-review-desk').files());
+ files['docs/canvas/final-study-guide-canvas.html']=require('./final-study-guide').renderCanvas();
  const ai4=topics.find(t=>t.n===4);
  const ai4Event=calendar.events.find(e=>e.code==='AI4');
  const ai4Assignment=semester.copyBody(unit,ai4Event,true);
