@@ -308,7 +308,7 @@ function reviewDesk() {
     + '<ul class="fg-commands"><li><strong>HINT</strong> the next clue</li><li><strong>SUPPORT</strong> shorter steps and a word bank</li>'
     + '<li><strong>QUIZ IRAN</strong> three new questions on one unit</li><li><strong>SCORE</strong> what to review later</li>'
     + '<li><strong>HELP</strong> what do I do now?</li><li><strong>DONE</strong> your summary</li></ul></div></div>'
-    + '<p class="fg-note">Your teacher can read the chat, so keep private information out. If MagicSchool is not working, use the steps above on your own.</p>'
+    + '<p class="fg-note">Your teacher can read the chat, so keep private information out.</p>'
     + '</section>';
 }
 
