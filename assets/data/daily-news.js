@@ -2,45 +2,32 @@
 window.BECURRENT_DAILY_NEWS = {
   "reviewed": "2026-12-10",
   "lead": {
-    "category": "U.S. / Democracy",
-    "headline": "Senate turns to House funding bill ahead of shutdown deadline",
-    "dek": "The House passed a bill to fund most federal agencies through March 19. Senate leaders moved to take up that bill after a broader package stalled. The measure still needs Senate approval and the president’s signature.",
-    "source": "Associated Press",
-    "published": "December 9, 2026",
-    "url": "https://apnews.com/article/house-senate-government-shutdown-deadline-funding-5d2a74b96dc631f635f292c504b1c45b"
+    "category": "Technology",
+    "headline": "Suspected AI cyberattacks hit multiple state unemployment websites",
+    "dek": "Maryland officials say a cybersecurity incident that hit the state's unemployment insurance system is widespread, affecting \"multiple states across the country.\"",
+    "source": "CBS News",
+    "published": "December 10, 2026",
+    "url": "https://www.cbsnews.com/news/outages-hit-multiple-state-unemployment-websites/",
+    "image": "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/10/b0f7ef6b-8307-4338-a449-c805eab9967a/thumbnail/1200x630/5a9e719a6b5c9f0eed56c289b95f70dd/maryland-unemployment-cyberattack.png",
+    "imageCredit": "Image: CBS News",
+    "imageCreditUrl": "https://www.cbsnews.com/news/outages-hit-multiple-state-unemployment-websites/"
   },
   "wire": [
     {
-      "category": "Indiana / Education",
-      "headline": "Indiana issues its first new A–F school grades since 2018",
-      "dek": "The state released grades for individual schools under a new system that counts test results, attendance and student progress. About seven in ten schools earned an A or B. District grades will come later.",
-      "source": "WFYI",
+      "category": "Economy",
+      "headline": "Here's how the Federal Reserve's latest rate hike could affect you",
+      "dek": "Americans aren't getting a break from inflation, and they'll soon be paying higher interest rates on certain types of debt as well.",
+      "source": "PBS News",
       "published": "December 9, 2026",
-      "url": "https://www.wfyi.org/education/2026-12-09/indianas-a-f-school-grades-are-back-see-how-your-school-earned"
+      "url": "https://www.pbs.org/newshour/economy/heres-how-the-federal-reserves-latest-rate-hike-could-affect-you"
     },
     {
-      "category": "U.S. / Economy",
-      "headline": "Federal Reserve raises its key interest rate",
-      "dek": "The Fed raised its target range by a quarter of a percentage point, to 4%–4.25%. Officials said inflation remains too high. The Fed’s rate can influence what households and businesses pay to borrow.",
+      "category": "U.S. / National",
+      "headline": "School principals around U.S. dress as elves, spreading joy and a little mischief to students",
+      "dek": "The \"Elf on a Shelf\" empire has expanded from homes to schools and from pint-sized elves to principal-sized elves, literally.",
       "source": "CBS News",
       "published": "December 9, 2026",
-      "url": "https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/"
-    },
-    {
-      "category": "World / International",
-      "headline": "Canada lays out a plan to broaden its global partnerships",
-      "dek": "Foreign Minister Anita Anand released a strategy that calls for Canada to build ties with more trading partners. It also calls for continued cooperation with the United States on defense and border security.",
-      "source": "Global Affairs Canada",
-      "published": "December 9, 2026",
-      "url": "https://www.canada.ca/en/global-affairs/news/2026/12/minister-anand-launches-north-star-canadas-foreign-policy-to-strengthen-canadian-strategic-autonomy-and-national-resilience.html"
-    },
-    {
-      "category": "Science / Space",
-      "headline": "A spacecraft headed for Jupiter sends back views of Earth",
-      "dek": "NASA’s Europa Clipper used Earth’s gravity to pick up speed on its way to Jupiter. The flyby also gave the team a chance to test instruments and capture infrared and crescent views of Earth.",
-      "source": "NASA",
-      "published": "December 9, 2026",
-      "url": "https://www.nasa.gov/missions/europa-clipper/nasas-europa-clipper-snaps-earth-images-on-way-to-jupiters-icy-moon/"
+      "url": "https://www.cbsnews.com/video/school-principals-around-us-dress-elves-spreading-joy-little-mischief-students/"
     }
   ]
 };
