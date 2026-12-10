@@ -407,7 +407,7 @@ function canvasDeskSection() {
     + '<li>Each unit is five moves: Cold Read, Clue Ladder, Apply It, Spot the Fake, Quick Check.</li>'
     + '<li>When you are ready, type <strong>PRETEST</strong>: ' + n + ' new practice questions, no notes, just like Wednesday.</li></ol>'
     + '<p><strong>Stuck? Type a word in the chat:</strong> HINT (the next clue), SUPPORT (shorter steps and a word bank), QUIZ IRAN (three new questions on one unit), SCORE (what to review later), HELP (what do I do now?), DONE (your summary).</p>'
-    + '<p style="color:' + SOFT + ';margin-bottom:0;">Your teacher can read the chat, so keep private information out. If MagicSchool is not working, use the study steps above on your own.</p></div>';
+    + '<p style="color:' + SOFT + ';margin-bottom:0;">Your teacher can read the chat, so keep private information out.</p></div>';
 }
 
 function canvasUnit(u) {
