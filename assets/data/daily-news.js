@@ -1,46 +1,49 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  "reviewed": "2026-12-09",
-  "lead": {
-    "category": "World / Elections",
-    "headline": "Germany’s AfD wins its first state governorship",
-    "dek": "Lawmakers in Saxony-Anhalt elected Ulrich Siegmund to lead the eastern state. This is the first time a far-right party has headed a German state government since World War II.",
-    "source": "Associated Press",
-    "published": "December 9, 2026",
-    "url": "https://apnews.com/article/far-right-alternative-for-germany-afd-63c1dbc6dbec88a96ea8d3eb9b52163e"
+  reviewed: "2026-12-09",
+  lead: {
+    category: "U.S. / Democracy",
+    headline: "Trump administration faces Supreme Court questions on third-country deportations",
+    dek: "The Supreme Court heard arguments on the legality of the administration's policy to remove migrants to countries where they have no ties.",
+    source: "NPR",
+    published: "December 9, 2026",
+    url: "https://www.npr.org/2026/12/09/nx-s1-6070629/trump-administration-faces-supreme-court-questions-on-third-country-deportations",
+    image: "https://media.npr.org/include/images/facebook-default-wide-s1400-c85.jpg",
+    imageCredit: "Image: NPR",
+    imageCreditUrl: "https://www.npr.org/2026/12/09/nx-s1-6070629/trump-administration-faces-supreme-court-questions-on-third-country-deportations"
   },
-  "wire": [
+  wire: [
     {
-      "category": "Indiana / Education",
-      "headline": "Indianapolis school board votes to close six schools",
-      "dek": "The board voted 6–1 to close six schools and move three academic programs. The district expects the changes to save about $4 million against a projected shortfall of at least $20 million.",
-      "source": "WFYI",
-      "published": "December 8, 2026",
-      "url": "https://www.wfyi.org/education/2026-12-08/ips-school-board-votes-to-close-6-schools"
+      category: "World / International",
+      headline: "Houthis strike central Riyadh with direct hit on Saudi landmark",
+      dek: "Iran-backed Houthi rebels struck a prominent skyscraper in Riyadh, injuring more than a dozen people in the Saudi capital. The attack comes as the Houthis expand their control in neighboring Yemen and the kingdom struggles to fend off an escalating wave of strikes. Nick Schifrin reports.",
+      source: "PBS News",
+      published: "December 9, 2026",
+      url: "https://www.pbs.org/newshour/show/houthi-strikeshouthis-strike-central-riyadh-with-direct-hit-on-saudi-landmark"
     },
     {
-      "category": "Technology / Policy",
-      "headline": "U.K. puts minimum age for social media accounts before Parliament",
-      "dek": "If Parliament approves the rules, covered platforms would have to keep children under 16 from holding accounts starting May 26, 2027. Platforms would have to check users’ ages to enforce the rule.",
-      "source": "GOV.UK",
-      "published": "December 8, 2026",
-      "url": "https://www.gov.uk/guidance/social-media-and-under-16s-what-schools-and-colleges-should-know"
+      category: "Economy",
+      headline: "Fed raises rates despite Trump's push for cuts",
+      dek: "Fed officials hiked interest rates for a second time this year despite White House pressure to lower borrowing costs.",
+      source: "CBS News",
+      published: "December 9, 2026",
+      url: "https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/"
     },
     {
-      "category": "U.S. / Economy",
-      "headline": "Trump calls for lower rates ahead of the Fed’s decision",
-      "dek": "President Trump publicly urged the Federal Reserve to cut rates. Ahead of Wednesday’s announcement, analysts widely expected a rise instead as the central bank weighed persistent inflation.",
-      "source": "Associated Press",
-      "published": "December 9, 2026",
-      "url": "https://apnews.com/article/inflation-federal-reserve-rates-trump-0fc218e17a32a2ec3a4d9d17aee0137b"
+      category: "U.S. / National",
+      headline: "GOP Sen. Capito on shutdown talks and benefits of permitting reform",
+      dek: "The House moved forward with a bare-bones plan to keep the government funded past Friday, but the Senate remains stalled. West Virginia Sen. Shelley Moore Capito has found herself at the center of the lame-duck session. The Republican joined Lisa Desjardins to discuss where shutdown negotiations sta",
+      source: "PBS News",
+      published: "December 9, 2026",
+      url: "https://www.pbs.org/newshour/show/gop-sen-capito-on-shutdown-talks-and-benefits-of-permitting-reform"
     },
     {
-      "category": "Science / Space",
-      "headline": "NASA maps a changing boundary around the solar system",
-      "dek": "Early data from NASA’s IMAP mission show a thin structure that suggests the edge of the bubble created by the Sun isn’t smooth and changes over time.",
-      "source": "NASA Science",
-      "published": "December 8, 2026",
-      "url": "https://science.nasa.gov/science-research/heliophysics/nasas-imap-reveals-new-structures-at-solar-systems-edge/"
+      category: "World / International",
+      headline: "European countries consider sending rejected asylum seekers to Rwanda",
+      dek: "The United States is not the only country trying to deport migrants to third countries. European hostility towards illegal migration was key to the recent Spanish election victories for two right-wing parties. Five European Union nations plan to send rejected asylum seekers to Rwanda. Human rights g",
+      source: "PBS News",
+      published: "December 9, 2026",
+      url: "https://www.pbs.org/newshour/show/european-countries-consider-sending-rejected-asylum-seekers-to-rwanda"
     }
   ]
 };
