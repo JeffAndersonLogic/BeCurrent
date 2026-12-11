@@ -1,6 +1,6 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-12-10",
+  reviewed: "2026-12-11",
   lead: {
     category: "U.S. / National",
     headline: "Nurse killed by inmate at Tennessee prison, authorities say",
