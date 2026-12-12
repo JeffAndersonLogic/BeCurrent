@@ -1,16 +1,16 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-12-11",
+  reviewed: "2026-12-12",
   lead: {
-    category: "U.S. / Government",
-    headline: "Senate passes House bill to avoid government shutdown",
-    dek: "The Senate approved a House-passed measure late Friday to keep the government funded, eliminating the threat of a shutdown hours ahead of the midnight deadline.",
+    category: "U.S. / Democracy",
+    headline: "Supreme Court halts order reinstating deportation protections for some",
+    dek: "The Supreme Court on Friday temporarily halted an order that could restore deportation protections for hundreds of thousands of Venezuelan migrants.",
     source: "CBS News",
     published: "December 11, 2026",
-    url: "https://www.cbsnews.com/news/government-shutdown-senate-house/",
-    image: "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/11/1334f3f6-7573-4f09-8a87-65547bb9f266/thumbnail/1200x630g2/78b13c4f1575b8db7c0d23b0323a79f9/gettyimages-2309374283.jpg",
+    url: "https://www.cbsnews.com/news/supreme-court-halts-venezuelan-tps-deportation-protections/",
+    image: "https://assets3.cbsnewsstatic.com/hub/i/r/2026/11/30/76751bc4-bbe9-4934-9ec7-1835ea6f7bf6/thumbnail/1200x630/120ab05495931e132c1211024750ff43/poster-frame-1796057013169.jpg",
     imageCredit: "Image: CBS News",
-    imageCreditUrl: "https://www.cbsnews.com/news/government-shutdown-senate-house/"
+    imageCreditUrl: "https://www.cbsnews.com/news/supreme-court-halts-venezuelan-tps-deportation-protections/"
   },
   wire: [
     {
@@ -30,12 +30,12 @@ window.BECURRENT_DAILY_NEWS = {
       url: "https://www.pbs.org/newshour/podcasts/horizons-with-pbs-news/how-shorter-days-affect-the-mind-and-body-and-how-to-fight-it"
     },
     {
-      category: "U.S. / National",
-      headline: "Woman delivers annual card to trooper who arrested her for DUI",
-      dek: "For more than a decade, Kim Slavens has hand-delivered an annual thank you card to the trooper who arrested her for a DUI.",
+      category: "U.S. / Government",
+      headline: "Senate passes House bill to avoid government shutdown",
+      dek: "The Senate approved a House-passed measure late Friday to keep the government funded, eliminating the threat of a shutdown hours ahead of the midnight deadline.",
       source: "CBS News",
       published: "December 11, 2026",
-      url: "https://www.cbsnews.com/news/kim-slavens-thank-you-card-ohio-trooper-dui-arrest/"
+      url: "https://www.cbsnews.com/news/government-shutdown-senate-house/"
     },
     {
       category: "World / International",
