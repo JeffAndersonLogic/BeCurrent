@@ -2,45 +2,48 @@
 window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-12-11",
   lead: {
-    category: "World / International",
-    headline: "Israel’s parliament backs a new government led by Gadi Eisenkot",
-    dek: "Lawmakers voted 58–50 to approve Eisenkot’s coalition. He was sworn in as prime minister, and Benjamin Netanyahu moved into the opposition.",
+    category: "U.S. / Government",
+    headline: "Senate passes House bill to avoid government shutdown",
+    dek: "The Senate approved a House-passed measure late Friday to keep the government funded, eliminating the threat of a shutdown hours ahead of the midnight deadline.",
     source: "CBS News",
     published: "December 11, 2026",
-    url: "https://www.cbsnews.com/news/israel-benjamin-netanyahu-gadi-eisenkot-united-torah-judaism-government/"
+    url: "https://www.cbsnews.com/news/government-shutdown-senate-house/",
+    image: "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/11/1334f3f6-7573-4f09-8a87-65547bb9f266/thumbnail/1200x630g2/78b13c4f1575b8db7c0d23b0323a79f9/gettyimages-2309374283.jpg",
+    imageCredit: "Image: CBS News",
+    imageCreditUrl: "https://www.cbsnews.com/news/government-shutdown-senate-house/"
   },
   wire: [
     {
-      category: "Indiana / Education",
-      headline: "Mediation offered in Indianapolis charter school contract talks",
-      dek: "An Indianapolis education agency offered to help after talks stalled between Indianapolis Public Schools and its charter partners. They disagree over what the schools should pay to use district buildings and services.",
-      source: "WFYI",
-      published: "December 10, 2026",
-      url: "https://www.wfyi.org/education/2026-12-10/a-standstill-over-ips-contracts-with-charter-schools-prompts-a-mediation-offer"
+      category: "World / International",
+      headline: "Punch, the internet's favorite baby monkey, dies in Japan zoo",
+      dek: "Punch, a baby monkey that became a viral sensation, clutching a soft toy after he was abandoned by his mother, has died at a zoo in Japan, officials say.",
+      source: "CBS News",
+      published: "December 11, 2026",
+      url: "https://www.cbsnews.com/news/punch-the-monkey-dies-in-japan-zoo/"
     },
     {
-      category: "U.S. / Democracy",
-      headline: "Senate faces a Friday vote as federal funding runs out",
-      dek: "Senate leaders expect to vote Friday on a bill that passed the House with support from both parties. It would fund most federal agencies through March 19 if it becomes law.",
-      source: "Associated Press via WFTV",
-      published: "December 10, 2026",
-      url: "https://www.wftv.com/news/politics/senate-poised-pass/KO7VLVGVKI6UHOTHNSFFQOTRXU/"
+      category: "Science / Environment",
+      headline: "How shorter days affect the mind and body &ndash; and how to fight it",
+      dek: "With shorter and colder days, millions suffer from Seasonal Affective Disorder every winter. It can cause mood swings, can make it harder to think clearly and causes some people to withdraw. Exactly what happens to the body when it gets less sunlight? And what can be done to combat the effects? Hori",
+      source: "PBS News",
+      published: "December 11, 2026",
+      url: "https://www.pbs.org/newshour/podcasts/horizons-with-pbs-news/how-shorter-days-affect-the-mind-and-body-and-how-to-fight-it"
     },
     {
-      category: "Economy",
-      headline: "Secondhand clothes find new buyers in Nairobi",
-      dek: "At Kenya’s Gikomba market, traders sell imported secondhand clothing, including goods donated abroad. The market shows how clothing can travel from a donation bin to a business on another continent.",
-      source: "NPR via WFSU",
-      published: "December 10, 2026",
-      url: "https://news.wfsu.org/npr-news/2026-12-10/greetings-from-a-nairobi-market-where-the-wests-unwanted-clothes-begin-a-second-life"
+      category: "U.S. / National",
+      headline: "Woman delivers annual card to trooper who arrested her for DUI",
+      dek: "For more than a decade, Kim Slavens has hand-delivered an annual thank you card to the trooper who arrested her for a DUI.",
+      source: "CBS News",
+      published: "December 11, 2026",
+      url: "https://www.cbsnews.com/news/kim-slavens-thank-you-card-ohio-trooper-dui-arrest/"
     },
     {
-      category: "Science / Research",
-      headline: "More than 1,000 NASA volunteers have co-written research papers",
-      dek: "NASA says volunteers helped write peer-reviewed studies by doing work such as spotting comets in telescope data or tracking signs of planets from their backyards. Volunteers were the first authors on 30 papers.",
-      source: "NASA Science",
-      published: "December 10, 2026",
-      url: "https://science.nasa.gov/get-involved/citizen-science/1000-nasa-volunteers-have-co-authored-scientific-papers/"
+      category: "World / International",
+      headline: "Ukrainian general among 4 people killed in Kyiv car explosion",
+      dek: "Mayor Vitali Klitschko confirmed that a car exploded in Ukraine",
+      source: "CBS News",
+      published: "December 11, 2026",
+      url: "https://www.cbsnews.com/news/kyiv-car-explosion-ukraine-russia-war-deaths/"
     }
   ]
 };
