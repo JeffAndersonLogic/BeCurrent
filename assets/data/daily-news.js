@@ -2,48 +2,45 @@
 window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-12-12",
   lead: {
-    category: "U.S. / Democracy",
-    headline: "Supreme Court halts order reinstating deportation protections for some",
-    dek: "The Supreme Court on Friday temporarily halted an order that could restore deportation protections for hundreds of thousands of Venezuelan migrants.",
+    category: "U.S. / Government",
+    headline: "Congress sends short-term funding bill to Trump",
+    dek: "The Senate approved the House bill on Friday. It would fund most federal agencies through March 19, with full-year funding for veterans affairs, military construction and Congress.",
     source: "CBS News",
     published: "December 11, 2026",
-    url: "https://www.cbsnews.com/news/supreme-court-halts-venezuelan-tps-deportation-protections/",
-    image: "https://assets3.cbsnewsstatic.com/hub/i/r/2026/11/30/76751bc4-bbe9-4934-9ec7-1835ea6f7bf6/thumbnail/1200x630/120ab05495931e132c1211024750ff43/poster-frame-1796057013169.jpg",
-    imageCredit: "Image: CBS News",
-    imageCreditUrl: "https://www.cbsnews.com/news/supreme-court-halts-venezuelan-tps-deportation-protections/"
+    url: "https://www.cbsnews.com/news/government-shutdown-senate-house/"
   },
   wire: [
     {
-      category: "World / International",
-      headline: "Punch, the internet's favorite baby monkey, dies in Japan zoo",
-      dek: "Punch, a baby monkey that became a viral sensation, clutching a soft toy after he was abandoned by his mother, has died at a zoo in Japan, officials say.",
-      source: "CBS News",
+      category: "Local / Indiana",
+      headline: "Indianapolis charter network gets a plan to keep three schools open",
+      dek: "Victory College Prep signed on to manage Irvington Community Schools and aims to raise about $750,000 to keep the schools operating through June. The city has yet to decide whether to renew their charters.",
+      source: "WFYI",
       published: "December 11, 2026",
-      url: "https://www.cbsnews.com/news/punch-the-monkey-dies-in-japan-zoo/"
+      url: "https://www.wfyi.org/education/2026-12-11/heres-how-victory-college-prep-hopes-to-turn-irvington-community-schools-around"
+    },
+    {
+      category: "World / International",
+      headline: "Zelenskyy backs a proposed holiday truce",
+      dek: "Ukraine’s president told Sky News he would support a pause in fighting over Christmas. President Trump said Russia’s president backed separate pauses around New Year and Orthodox Christmas. Support for a proposal does not mean a truce is in effect.",
+      source: "Sky News",
+      published: "December 12, 2026",
+      url: "https://news.sky.com/story/ukraine-war-latest-russia-joining-direct-peace-talks-with-ukraine-and-us-for-first-time-today-but-bombing-continues-12541713?postid=3549776"
+    },
+    {
+      category: "Technology",
+      headline: "OpenAI sets up a supply-chain business in Shanghai",
+      dek: "Reuters reports that the company registered its first mainland China subsidiary in October. OpenAI says the unit helps it source specialized components as it develops consumer electronics.",
+      source: "Reuters via Investing.com",
+      published: "December 11, 2026",
+      url: "https://www.investing.com/news/stock-market-news/openai-sets-up-first-mainland-china-subsidiary-5081419"
     },
     {
       category: "Science / Environment",
-      headline: "How shorter days affect the mind and body &ndash; and how to fight it",
-      dek: "With shorter and colder days, millions suffer from Seasonal Affective Disorder every winter. It can cause mood swings, can make it harder to think clearly and causes some people to withdraw. Exactly what happens to the body when it gets less sunlight? And what can be done to combat the effects? Hori",
-      source: "PBS News",
-      published: "December 11, 2026",
-      url: "https://www.pbs.org/newshour/podcasts/horizons-with-pbs-news/how-shorter-days-affect-the-mind-and-body-and-how-to-fight-it"
-    },
-    {
-      category: "U.S. / Government",
-      headline: "Senate passes House bill to avoid government shutdown",
-      dek: "The Senate approved a House-passed measure late Friday to keep the government funded, eliminating the threat of a shutdown hours ahead of the midnight deadline.",
-      source: "CBS News",
-      published: "December 11, 2026",
-      url: "https://www.cbsnews.com/news/government-shutdown-senate-house/"
-    },
-    {
-      category: "World / International",
-      headline: "Ukrainian general among 4 people killed in Kyiv car explosion",
-      dek: "Mayor Vitali Klitschko confirmed that a car exploded in Ukraine",
-      source: "CBS News",
-      published: "December 11, 2026",
-      url: "https://www.cbsnews.com/news/kyiv-car-explosion-ukraine-russia-war-deaths/"
+      headline: "Geminid meteor shower peaks Sunday night",
+      dek: "NASA expects the best viewing overnight from December 13 to 14. The streaks come from debris left by asteroid 3200 Phaethon as Earth crosses its trail.",
+      source: "NASA",
+      published: "December 8, 2026",
+      url: "https://www.nasa.gov/blogs/watch-the-skies/2026/12/08/dark-skies-dazzling-streaks-your-guide-to-the-2026-geminids/"
     }
   ]
 };
