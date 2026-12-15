@@ -958,7 +958,8 @@ window.BECURRENT_SCHEDULE={
       "date": "2026-12-15",
       "topicTitle": "Final Exam Study Guide Work Day",
       "homeAnnouncement": "Today: Final Exam Study Guide Work Day. Prepare for the traditional final on December 16; no final project.",
-      "showLead": false,
+      "showLead": true,
+      "showWire": true,
       "note": "Traditional semester final exam on Wednesday, December 16. No final project. Optional: the Final Review Desk in MagicSchool.",
       "feature": {
         "kicker": "Optional MagicSchool practice",
@@ -975,7 +976,7 @@ window.BECURRENT_SCHEDULE={
         "Test yourself on each unit’s “Be ready to” list before you check the lesson pages.",
         "Optional: in Canvas, open today’s calendar event and click Open the Final Review Desk. Type START and pick your shakiest unit.",
         "Identify weak areas and ask questions before December 16.",
-        "After lunch: CNN 10."
+        "After lunch: CNN 10, then read through today’s top stories."
       ],
       "slides": [
         {
@@ -987,7 +988,7 @@ window.BECURRENT_SCHEDULE={
             "3. Type START. Pick your shakiest unit: NEWS, SOCIAL, IRAN, MIDTERMS or AI.",
             "4. Ready? Type PRETEST: 15 new practice questions, no notes.",
             "Stuck? HINT, SUPPORT, QUIZ IRAN, SCORE, HELP, DONE.",
-            "After lunch: CNN 10."
+            "After lunch: CNN 10, then read through today’s top stories."
           ],
           "url": "https://jeffandersonlogic.github.io/BeCurrent/finals/study-guide.html",
           "linkLabel": "Open the study guide"
