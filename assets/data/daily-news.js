@@ -1,46 +1,49 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-12-14",
+  reviewed: "2026-12-15",
   lead: {
-    category: "U.S. / Government",
-    headline: "World leaders gather in Florida for the G20 summit",
-    dek: "The United States is hosting two days of talks near Miami. Trade, rules for artificial intelligence and Russia’s war in Ukraine are expected to be on the agenda.",
-    source: "Associated Press",
+    category: "U.S. / Democracy",
+    headline: "Tamara Keith and Amy Walter on what the Republican-led Congress accomplished",
+    dek: "NPR’s Tamara Keith and Amy Walter of the Cook Political Report with Amy Walter join Geoff Bennett to discuss the latest political news, including Republicans winning two House runoffs in Louisiana, what the GOP-led Congress accomplished over two years, the White House \"committee of inquiry\" into Fed",
+    source: "PBS News",
     published: "December 14, 2026",
-    url: "https://apnews.com/article/g20-summit-trump-russia-ukraine-ai-trade-57633b4da949fe97cfe275ca7741b48d"
+    url: "https://www.pbs.org/newshour/show/tamara-keith-and-amy-walter-on-what-the-republican-led-congress-accomplished",
+    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/6pm-Broadcast-CR1-6_51_02-pm-2026-12-14-1024x576.jpg",
+    imageCredit: "Image: PBS News",
+    imageCreditUrl: "https://www.pbs.org/newshour/show/tamara-keith-and-amy-walter-on-what-the-republican-led-congress-accomplished"
   },
   wire: [
     {
-      category: "Local / Indiana",
-      headline: "Indianapolis council weighs more financing for Fieldhouse District",
-      dek: "Council members are set to consider a $5.4 million increase in bond financing for a development near Gainbridge Fieldhouse. The increase is a proposal, not an approval.",
-      source: "WRTV",
-      published: "December 12, 2026",
-      url: "https://www.wrtv.com/news/business/indianapolis-council-weighs-5-4m-bond-increase-for-fieldhouse-district-project/"
-    },
-    {
-      category: "World / International",
-      headline: "Pope Leo XIV names his first seven new cardinals",
-      dek: "The group includes the archbishops of New York, Paris and Addis Ababa. Cardinals advise the pope, and those eligible to vote can help choose his successor.",
-      source: "Associated Press",
-      published: "December 13, 2026",
-      url: "https://apnews.com/article/vatican-pope-leo-xiv-new-cardinals-ec51a3d2f8da7bee630fb37b912b1a39"
+      category: "World / Security",
+      headline: "Russia confirms Ukraine ceasefire over Christmas, New Year holidays",
+      dek: "Russia declared a holiday ceasefire Monday, which Ukraine looks set to accept as President Trump pushes to end the conflict.",
+      source: "CBS News",
+      published: "December 14, 2026",
+      url: "https://www.cbsnews.com/news/russia-ukraine-war-ceasefire-christmas-new-year-holidays/"
     },
     {
       category: "Technology",
-      headline: "AI company Anthropic is set to join the Nasdaq-100",
-      dek: "Nasdaq plans to add Anthropic to the stock index on December 21. It is one of five companies being added as Nasdaq updates the group of stocks the index tracks.",
-      source: "Reuters via Investing.com",
-      published: "December 11, 2026",
-      url: "https://www.investing.com/news/stock-market-news/anthropic-to-join-tech-heavyweights-in-nasdaq-100-on-december-21-5083213"
+      headline: "G20 summit opens at Trump's golf resort with AI, energy and trade on agenda",
+      dek: "President Trump welcomed world leaders to his Florida golf resort for the annual G20 summit. Trade disputes, rising energy costs and wars abroad loom over the two days of talks. Trump is also set to meet with Chinese President Xi Jinping for the fourth time this year. White House correspondent Liz L",
+      source: "PBS News",
+      published: "December 14, 2026",
+      url: "https://www.pbs.org/newshour/show/g20-summit-opens-at-trumps-golf-resort-with-ai-energy-and-trade-on-agenda"
     },
     {
-      category: "Science / Environment",
-      headline: "Kazakhstan joins the Artemis Accords",
-      dek: "Kazakhstan is the 79th country to sign the space exploration principles. NASA says 20 countries joined in 2026, more than in any other year since the accords began.",
-      source: "NASA",
-      published: "December 13, 2026",
-      url: "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/"
+      category: "U.S. / Democracy",
+      headline: "Congress juggles major legislation on key issues in final days",
+      dek: "Several key pieces of legislation remain in flux this week as Congress hurtles toward the end of the year, with only days left to approve long-sought bills.",
+      source: "CBS News",
+      published: "December 14, 2026",
+      url: "https://www.cbsnews.com/news/congress-legislation-ndaa-fisa-college-sports/"
+    },
+    {
+      category: "World / Security",
+      headline: "Europeans challenge Putin on Ukraine invasion at G20 summit",
+      dek: "President Trump didn",
+      source: "CBS News",
+      published: "December 14, 2026",
+      url: "https://www.cbsnews.com/news/trump-g20-european-leaders-russia-putin-ukraine-invasion-g20/"
     }
   ]
 };
