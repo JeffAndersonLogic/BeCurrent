@@ -38,12 +38,12 @@ window.BECURRENT_DAILY_NEWS = {
       url: "https://www.cbsnews.com/news/congress-legislation-ndaa-fisa-college-sports/"
     },
     {
-      category: "World / Security",
-      headline: "Europeans challenge Putin on Ukraine invasion at G20 summit",
-      dek: "President Trump didn",
-      source: "CBS News",
-      published: "December 14, 2026",
-      url: "https://www.cbsnews.com/news/trump-g20-european-leaders-russia-putin-ukraine-invasion-g20/"
+      category: "World / International",
+      headline: "Cyberattack leaves shelves empty and halts online shopping at Australia's Woolworths grocery stores",
+      dek: "Australian shoppers are dealing with empty shelves at some Woolworths stores after cyberattacks exposed customer data and disrupted logistics. The company's effort to contain the data breach has forced it to halt online shopping, disrupted the distribution of food to supermarkets and cost it tens of",
+      source: "NPR",
+      published: "December 15, 2026",
+      url: "https://www.npr.org/2026/12/15/nx-s1-6079614/cyberattack-leaves-shelves-empty-australian-store"
     }
   ]
 };
