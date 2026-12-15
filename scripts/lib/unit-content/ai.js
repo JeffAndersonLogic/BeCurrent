@@ -67,6 +67,10 @@ module.exports = {
         "Final Exam Study Guide Work Day"
       ],
       [
+        "2026-12-15",
+        "Final Exam Study Guide Work Day"
+      ],
+      [
         "2026-12-16",
         "Final Exam"
       ]

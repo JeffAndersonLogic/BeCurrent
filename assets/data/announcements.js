@@ -1674,6 +1674,35 @@ window.BECURRENT_ANNOUNCEMENTS = {
       ]
     },
     {
+      "date": "2026-12-15",
+      "topic": "Final Exam Study Guide Work Day",
+      "homework": "Finish your final exam study guide and study for December 16.",
+      "note": "Traditional semester final exam on Wednesday, December 16. No final project. Optional: the Final Review Desk in MagicSchool.",
+      "agenda": [
+        "Open the semester final exam study guide.",
+        "Test yourself on each unit’s “Be ready to” list before you check the lesson pages.",
+        "Optional: in Canvas, open today’s calendar event and click Open the Final Review Desk. Type START and pick your shakiest unit.",
+        "Identify weak areas and ask questions before December 16.",
+        "After lunch: CNN 10, then read through today’s top stories."
+      ],
+      "slides": [
+        {
+          "kicker": "Final review / optional practice",
+          "title": "Quiz yourself at the Final Review Desk",
+          "bullets": [
+            "1. Open the study guide. Test yourself on one unit before you check the lesson pages.",
+            "2. Optional: in Canvas, open today’s calendar event and click Open the Final Review Desk.",
+            "3. Type START. Pick your shakiest unit: NEWS, SOCIAL, IRAN, MIDTERMS or AI.",
+            "4. Ready? Type PRETEST: 15 new practice questions, no notes.",
+            "Stuck? HINT, SUPPORT, QUIZ IRAN, SCORE, HELP, DONE.",
+            "After lunch: CNN 10, then read through today’s top stories."
+          ],
+          "url": "https://jeffandersonlogic.github.io/BeCurrent/finals/study-guide.html",
+          "linkLabel": "Open the study guide"
+        }
+      ]
+    },
+    {
       "date": "2026-12-16",
       "topic": "Final Exam",
       "homework": "No final project.",

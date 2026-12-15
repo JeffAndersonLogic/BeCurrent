@@ -298,7 +298,7 @@ function reviewDesk() {
     + '<p>A MagicSchool chatbot that quizzes you on this guide, one unit at a time. It is optional and not graded. '
     + 'It does not have the real exam: it asks you to explain each idea, gives you clues when you are stuck, and checks your answers.</p>'
     + '<div class="fg-two"><ol class="fg-steps">'
-    + '<li>In Canvas, open the December 10 calendar event, <strong>Final Exam Study Guide Work Day</strong>, and click <strong>Open the Final Review Desk</strong>. The study guide page in Canvas has the same button.</li>'
+    + '<li>In Canvas, open the calendar event for your work day (December 10 or December 15), <strong>Final Exam Study Guide Work Day</strong>, and click <strong>Open the Final Review Desk</strong>. The study guide page in Canvas has the same button.</li>'
     + '<li>Type <strong>START</strong>, then pick your shakiest unit: '
     + desk.UNITS.map(u => '<strong>' + E(u.code) + '</strong>').join(', ') + '.</li>'
     + '<li>Each unit is five moves: Cold Read, Clue Ladder, Apply It, Spot the Fake, Quick Check.</li>'
@@ -356,7 +356,7 @@ function render(scheduleHtml) {
     + '<li><strong>Check it.</strong> Open the topic’s page (each title below is a link) and compare. Tick the items you got right.</li>'
     + '<li><strong>Mark what is shaky.</strong> Anything you could not explain goes on a short list. Start your next session there.</li>'
     + '<li><strong>Explain the key terms in your own words.</strong> If you can only repeat a definition word for word, you do not know it yet.</li>'
-    + '<li><strong>Ask your teacher.</strong> Bring specific questions to the December 10 work day.</li>'
+    + '<li><strong>Ask your teacher.</strong> Bring specific questions to your study guide work day.</li>'
     + '</ol>'
     + '<p class="fg-note">The parts are not the same size. Iran at War has the most questions and News Literacy the fewest, so plan your time to match.</p>'
     + '</section>'
@@ -451,7 +451,7 @@ function renderCanvas() {
       + '<li><strong>Check it.</strong> Open the topic&rsquo;s page (each title below is a link) and compare. Tick the items you got right.</li>'
       + '<li><strong>Mark what is shaky.</strong> Anything you could not explain goes on a short list. Start your next session there.</li>'
       + '<li><strong>Explain the key terms in your own words.</strong> If you can only repeat a definition word for word, you do not know it yet.</li>'
-      + '<li><strong>Ask your teacher.</strong> Bring specific questions to the December 10 work day.</li></ol>'
+      + '<li><strong>Ask your teacher.</strong> Bring specific questions to your study guide work day.</li></ol>'
       + '<p style="margin-bottom:0;">The parts are not the same size. Iran at War has the most questions and News Literacy the fewest, so plan your time to match.</p>')
     + canvasDeskSection()
     + units.map(canvasUnit).join('')

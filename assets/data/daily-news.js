@@ -1,46 +1,46 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-12-14",
+  reviewed: "2026-12-15",
   lead: {
-    category: "U.S. / Government",
-    headline: "World leaders gather in Florida for the G20 summit",
-    dek: "The United States is hosting two days of talks near Miami. Trade, rules for artificial intelligence and Russia’s war in Ukraine are expected to be on the agenda.",
+    category: "World / International",
+    headline: "U.S. and India sign an interim trade agreement",
+    dek: "The countries signed a preliminary deal at the G20 summit in Miami after nearly two years of talks. They did not announce the tariff rate at the signing.",
     source: "Associated Press",
-    published: "December 14, 2026",
-    url: "https://apnews.com/article/g20-summit-trump-russia-ukraine-ai-trade-57633b4da949fe97cfe275ca7741b48d"
+    published: "December 15, 2026",
+    url: "https://apnews.com/article/india-us-interim-trade-deal-tariffs-trump-modi-3a551a6e7372d857076c2a4fe44fa081"
   },
   wire: [
     {
-      category: "Local / Indiana",
-      headline: "Indianapolis council weighs more financing for Fieldhouse District",
-      dek: "Council members are set to consider a $5.4 million increase in bond financing for a development near Gainbridge Fieldhouse. The increase is a proposal, not an approval.",
-      source: "WRTV",
-      published: "December 12, 2026",
-      url: "https://www.wrtv.com/news/business/indianapolis-council-weighs-5-4m-bond-increase-for-fieldhouse-district-project/"
+      category: "World / Security",
+      headline: "Russia announces a holiday pause in fighting with Ukraine",
+      dek: "Russia announced several temporary pauses over the holidays. Ukrainian President Volodymyr Zelenskyy said Ukraine was ready to observe a ceasefire and called for talks on a lasting peace.",
+      source: "CBS News",
+      published: "December 14, 2026",
+      url: "https://www.cbsnews.com/news/russia-ukraine-war-ceasefire-christmas-new-year-holidays/"
     },
     {
-      category: "World / International",
-      headline: "Pope Leo XIV names his first seven new cardinals",
-      dek: "The group includes the archbishops of New York, Paris and Addis Ababa. Cardinals advise the pope, and those eligible to vote can help choose his successor.",
-      source: "Associated Press",
-      published: "December 13, 2026",
-      url: "https://apnews.com/article/vatican-pope-leo-xiv-new-cardinals-ec51a3d2f8da7bee630fb37b912b1a39"
+      category: "Local / Indianapolis",
+      headline: "IndyGo opens applications for two transit grants",
+      dek: "One federal program funds buses and related projects. The other supports transportation for older adults and people with disabilities. Both application windows run through January 29.",
+      source: "IndyGo",
+      published: "December 1, 2026",
+      url: "https://www.indygo.net/transit-news/indygo-announces-call-for-projects-for-federal-funding-to-support-public-transportation-projects-and-projects-providing-transportation-to-older-individuals-and-those-with-disabilities-2/"
     },
     {
-      category: "Technology",
-      headline: "AI company Anthropic is set to join the Nasdaq-100",
-      dek: "Nasdaq plans to add Anthropic to the stock index on December 21. It is one of five companies being added as Nasdaq updates the group of stocks the index tracks.",
-      source: "Reuters via Investing.com",
-      published: "December 11, 2026",
-      url: "https://www.investing.com/news/stock-market-news/anthropic-to-join-tech-heavyweights-in-nasdaq-100-on-december-21-5083213"
+      category: "Science / Climate",
+      headline: "NASA maps record heat off California’s coast",
+      dek: "A marine heat wave was already underway when El Niño strengthened it. NASA’s December 9 map shows surface waters more than 9 degrees Fahrenheit above average in many areas.",
+      source: "NASA Earth Observatory",
+      published: "December 14, 2026",
+      url: "https://science.nasa.gov/earth/earth-observatory/record-heat-in-californias-coastal-waters/"
     },
     {
-      category: "Science / Environment",
-      headline: "Kazakhstan joins the Artemis Accords",
-      dek: "Kazakhstan is the 79th country to sign the space exploration principles. NASA says 20 countries joined in 2026, more than in any other year since the accords began.",
-      source: "NASA",
-      published: "December 13, 2026",
-      url: "https://www.nasa.gov/news-release/kazakhstan-joins-artemis-accords-as-nasa-reaches-record-signing-year/"
+      category: "U.S. / Democracy",
+      headline: "Congress weighs defense and surveillance bills as the year ends",
+      dek: "Lawmakers are working through several bills in the final days of the session. One unresolved question is whether to renew an expired foreign surveillance authority and what safeguards to require.",
+      source: "CBS News",
+      published: "December 14, 2026",
+      url: "https://www.cbsnews.com/news/congress-legislation-ndaa-fisa-college-sports/"
     }
   ]
 };
