@@ -1,6 +1,6 @@
 # The Desk has two scheduled modes
 
-This rule supersedes the legacy fixed-cadence language, now in `docs/claude/the-desk.md`, that said every student files two stories every class period. For timing, the standing schedule of 2026-10-18 wins: unit instruction before lunch, CNN10 and the Desk after lunch (`docs/claude/class-schedule-and-midterms.md`).
+For timing, follow the standing schedule: unit instruction before lunch, CNN10 and the Desk after lunch (`docs/claude/class-schedule-and-midterms.md`).
 
 The current student architecture is **The Lead + Your Pick**, not the retired Local / National-or-International lane model. Internal ids may still be `local` and `world` for backwards compatibility; do not rename them casually.
 

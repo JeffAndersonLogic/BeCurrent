@@ -1,9 +1,8 @@
 # BeCurrent, Claude Code Rules
 
 This file is the short form that every session loads. The full text of each section, with
-the reasons and incidents behind it, moved word for word into `docs/claude/` on 2026-12-05,
-the same split BeHistorical made on 2026-10-16. Those files are as binding as before:
-**read the one that covers your work before changing it** (routing table at the bottom).
+the reasons and incidents behind it, is in `docs/claude/`. Those files are as binding as this
+one: **read the one that covers your work before changing it** (routing table at the bottom).
 When a code comment says "see <section> in CLAUDE.md", the section is in the file named there.
 
 ## What the course is, today
