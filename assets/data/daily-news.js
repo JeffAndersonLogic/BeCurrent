@@ -1,6 +1,6 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-12-15",
+  reviewed: "2026-12-16",
   lead: {
     category: "U.S. / Democracy",
     headline: "Supreme Court won't intervene in lawsuit over Washington state's trans athlete rules",
