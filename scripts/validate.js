@@ -154,6 +154,27 @@ if (rendSrc) {
   done('open/close, tab trap, idempotence guard, visible-dialog release, button lightbox');
 }
 
+// The revamp's topic page carries its own copy of the same two functions, so the
+// same two guards are asserted on it. See docs/claude/accessibility-and-modals.md.
+const TOPIC_JS = path.join(ROOT, 'assets', 'js', 'becurrent-topic.js');
+const topicJsSrc = read(TOPIC_JS);
+if (topicJsSrc) {
+  section('Topic page: modal focus and scroll lock');
+  assert(topicJsSrc.includes('function bcOpenModal') && topicJsSrc.includes('function bcCloseModal'), TOPIC_JS,
+    'the topic page must open and close its pop-outs through bcOpenModal / bcCloseModal');
+  assert(topicJsSrc.includes('bcTrapTab'), TOPIC_JS, 'missing the Tab trap');
+  assert(/if\s*\(!BCModalStack\.some\(item\s*=>\s*item\.el\s*===\s*el\)\)\s*\{/.test(topicJsSrc), TOPIC_JS,
+    'bcOpenModal must guard the stack push on "not already open"; the projector arrows call it again');
+  assert(/if\s*\(!BCModalStack\.some\(item\s*=>\s*item\.el\.classList\.contains\('show'\)\)\)/.test(topicJsSrc), TOPIC_JS,
+    'the scroll lock must lift on "no visible dialog", not on "empty stack"');
+  assert(/document\.body\.style\.overflow\s*=\s*''/.test(topicJsSrc), TOPIC_JS,
+    'bcCloseModal must restore document.body.style.overflow');
+  // One writer of the record grammar: the topic page calls it, never copies it.
+  assert(!/#BHV\|/.test(topicJsSrc) && /bcRecordManifest\(/.test(topicJsSrc), TOPIC_JS,
+    'the topic page must build its Canvas footer with bcRecordManifest from video-first-record.js, never write #BHV itself');
+  done('topic page: guarded open/close, tab trap, record grammar used not copied');
+}
+
 // ── The deck controls ─────────────────────────────────────────────────────────
 section('Background deck');
 if (rendSrc) {
@@ -534,6 +555,14 @@ studentPages.push(path.join(ROOT, 'index.html'));
 // makes it the single most important page in the repo to hold to this rule, and
 // the gap was invisible: every check in this section passed by never looking.
 studentPages.push(path.join(ROOT, 'daily', 'index.html'));
+// The revamp preview (scripts/build-topics.js). Unlinked, but public once on main,
+// and it carries real capture: the same rules apply to it as to the live pages.
+const PREVIEW = path.join(ROOT, 'preview');
+glob(PREVIEW, /\.html$/).forEach(f => studentPages.push(f));
+(fs.existsSync(PREVIEW) ? fs.readdirSync(PREVIEW) : [])
+  .filter(d => fs.statSync(path.join(PREVIEW, d)).isDirectory())
+  .forEach(d => glob(path.join(PREVIEW, d), /\.html$/).forEach(f => studentPages.push(f)));
+[TOPIC_JS].forEach(f => studentPages.push(f));
 [RENDERER].forEach(f => studentPages.push(f));
 
 studentPages.forEach(file => {
@@ -1151,7 +1180,7 @@ const brandSrc = read(BRAND) || '';
 // resolving to whatever the surrounding text colour happened to be.
 const defined = new Set((brandSrc.match(/(--[a-z0-9-]+)\s*:/g) || [])
   .map(m => m.replace(/\s*:$/, '')));
-['becurrent.css', 'becurrent-brief.css'].forEach(name => {
+['becurrent.css', 'becurrent-brief.css', 'becurrent-topic.css'].forEach(name => {
   const file = path.join(ROOT, 'assets', 'css', name);
   const src = (read(file) || '').replace(/\/\*[\s\S]*?\*\//g, '');
   const used = new Set((src.match(/var\(\s*(--[a-z0-9-]+)/g) || [])
@@ -1174,6 +1203,14 @@ const defined = new Set((brandSrc.match(/(--[a-z0-9-]+)\s*:/g) || [])
     + 'error, it falls back to a system font and the page is simply the wrong type.');
 });
 
+// The faces are a fixed set. Cormorant Garamond joined on 2026-12-16 as the label
+// face for the revamp; a fifth family is a design decision, not a drive-by.
+const FACES = ['Cinzel', 'Cormorant Garamond', 'Libre Baskerville', 'Montserrat'];
+const declared = [...new Set((brandSrc.match(/font-family:\s*"([^"]+)"\s*;/g) || [])
+  .map(m => m.replace(/font-family:\s*"|"\s*;/g, '')))].sort();
+assert(JSON.stringify(declared) === JSON.stringify(FACES), BRAND,
+  `@font-face declares ${declared.join(', ')}; the course ships exactly ${FACES.join(', ')}`);
+
 // Only pages that carry a component stylesheet. A capture wrapper is a bare
 // iframe host with no stylesheet of any kind, and requiring one there would be
 // asking it to download three fonts to render nothing.
@@ -1188,7 +1225,7 @@ studentPages.filter(f => f.endsWith('.html')).forEach(file => {
     + 'assets/css/becurrent-brand.css first, or every colour and face on it resolves to nothing.');
 });
 
-['becurrent.css', 'becurrent-brief.css'].forEach(name => {
+['becurrent.css', 'becurrent-brief.css', 'becurrent-topic.css'].forEach(name => {
   const file = path.join(ROOT, 'assets', 'css', name);
   const src = read(file) || '';
   assert(!/--[a-z0-9-]+\s*:/.test(src.replace(/\/\*[\s\S]*?\*\//g, '')), file,

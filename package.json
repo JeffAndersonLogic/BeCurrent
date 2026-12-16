@@ -48,7 +48,9 @@
     "build:control-room": "node scripts/build-control-room.js",
     "check:control-room": "node scripts/build-control-room.js --check",
     "build:ai": "node scripts/build-ai.js",
-    "check:ai": "node scripts/build-ai.js --check"
+    "check:ai": "node scripts/build-ai.js --check",
+    "build:topics": "node scripts/build-topics.js",
+    "check:topics": "node scripts/build-topics.js --check"
   },
   "devDependencies": {
     "playwright": "^1.49.0"

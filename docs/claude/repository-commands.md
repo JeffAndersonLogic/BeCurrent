@@ -31,6 +31,18 @@ section is here. -->
   into the week renderer between its sentinels. `--check` fails on drift, which is
   what `validate.js` runs. Never hand-edit between the sentinels. See "Three gather
   surfaces, one grammar" in `docs/CANVAS-CAPTURE.md`.
+- `node scripts/build-topics.js` (`npm run build:topics`), build the revamp's preview
+  pages into `preview/`: one topic page for every topic in a unit content file that
+  carries a `modules` map, plus preview hubs for AI and Iran. `--check` fails on drift or
+  on a stale preview page, and `scripts/test/topic-page.test.js` runs it in the offline
+  suite. Open them through `node scripts/serve-local.js` at `/preview/`. Nothing links
+  to `preview/` from a student page. See `docs/revamp/BUILD-PLAN.md`.
+- `node scripts/test/topic-page-browser.test.js`, drive the AI3 preview in Chromium:
+  answers typed on the live `ai/block-03.html` appear on the new page (the carry-over
+  test), every module opens and closes through `bcOpenModal`/`bcCloseModal` with focus
+  trapped and the scroll lock released, answers survive a reload, the concept-card
+  projector moves by button and arrow key, and the paste parses with no false `EDITED`.
+  In the browser suite.
 - `node scripts/build-weeks.js`, rebuild every week from its content module.
   `--check` fails on drift without writing, which is what the offline suite runs.
 - `node scripts/build-canvas-events.js`, write the paste-ready Canvas calendar

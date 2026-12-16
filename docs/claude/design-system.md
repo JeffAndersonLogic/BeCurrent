@@ -176,6 +176,17 @@ same three from Google; that is the one thing about them not carried over.
 | `--display` | Cinzel | headings and names of things |
 | `--body` | Libre Baskerville | everything students read at length |
 | `--ui` | Montserrat | labels, eyebrows, buttons, counters, chips |
+| `--label` | Cormorant Garamond 700 | the revamp's small section labels ("Topic 3 · Monday, November 23", "Module 03"): capitals, `letter-spacing:.18em`, `font-feature-settings:"lnum" 1`. BeHistorical's label face. Added 2026-12-16 for the revamp (`assets/css/becurrent-topic.css`); static 700 only |
+
+The set of faces is fixed: `validate.js` fails if `@font-face` declares anything other
+than Cinzel, Cormorant Garamond, Libre Baskerville and Montserrat.
+
+**The revamp's topic page and unit hub** (`assets/css/becurrent-topic.css`, preview only
+until each unit's phase in `docs/revamp/BUILD-PLAN.md`) use these four faces through the
+brand file: Cinzel for names and titles, `--label` for small labels, Libre Baskerville
+for reading, Montserrat for buttons and controls. Light for reading; the black bands are
+the topic header and the concept cards, which are scanned and projected. Like the other
+component stylesheets it defines no token, and `validate.js` checks that.
 
 **Cinzel is effectively caps-only** (its lowercase codepoints are small capitals),
 **so `--display` is for names, not sentences.** A short title

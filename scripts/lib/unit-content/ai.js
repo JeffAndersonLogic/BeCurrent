@@ -377,6 +377,154 @@ module.exports = {
     {
       "n": 3,
       "key": "ai-t03",
+      // The new topic page (scripts/lib/topic-page.js, the revamp, Phase 1). Nothing
+      // live reads these two keys yet: ai/block-03.html is still drawn by ai-renderer.js.
+      // Questions are named by number; their text, help and saved-answer IDs stay in
+      // "questions" below, so this map can never disagree with the live page.
+      "capture": {
+        "prefix": "bcv2-video-first-ai-t03-",
+        "textKey": "text-{slot}",
+        "sortKey": "sort-{n}",
+        "slot": "ai-q{n}",
+        "label": "Question {n}",
+        "sortSlot": "ai-practice-sort",
+        "sortLabel": "AI Topic 3 / practice classification",
+        "heading": "BeCurrent | The Machine in the Room | Topic 3"
+      },
+      "modules": {
+        "read": {
+          "title": "Sounding Sure Is Not Being Right",
+          "summary": "A short reading on why a fluent answer can still be false, then your first decision.",
+          "chapters": [
+            0
+          ],
+          "scenario": true,
+          "terms": [
+            [
+              "AI hallucination",
+              "An invented or unsupported detail presented as fact."
+            ],
+            [
+              "Deepfake",
+              "Synthetic audio, video or images made to imitate a real person, used to deceive."
+            ],
+            [
+              "Corroborate",
+              "Confirm a claim with evidence from an independent source."
+            ]
+          ],
+          "questions": [
+            1,
+            2
+          ]
+        },
+        "watch": {
+          "title": "Six Short Reports",
+          "summary": "Start with CIVIX, then the five reports in order. Each opens in a new tab.",
+          "videos": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "questions": [
+            6
+          ]
+        },
+        "delivery": {
+          "title": "When AI Gets It Wrong",
+          "summary": "Five concept cards your teacher projects. Open any card large.",
+          "cards": [
+            {
+              "title": "Sounding sure is not being right",
+              "bullets": [
+                "An AI hallucination is an invented or unsupported detail presented as fact.",
+                "A claim is not reliable just because it is fluent or detailed.",
+                "A hallucination is a mistake. Using AI to deceive on purpose is a different problem."
+              ]
+            },
+            {
+              "title": "The lawyers who did not check",
+              "bullets": [
+                "In a 2023 federal case, attorneys cited court decisions that did not exist.",
+                "A judge sanctioned the lawyers and their law firm.",
+                "A generated citation is not evidence. The actual court record can be checked."
+              ]
+            },
+            {
+              "title": "Bias comes from examples and choices",
+              "bullets": [
+                "Reuters reported in 2018 that Amazon tested an experimental hiring system that disadvantaged some references to women.",
+                "Bias can enter through the examples chosen, the design goals, the labels and how output is used.",
+                "An inaccurate answer and an unfair pattern are not the same problem."
+              ]
+            },
+            {
+              "title": "The fake voice that reached voters",
+              "bullets": [
+                "Before New Hampshire's 2024 primary, calls used an AI imitation of President Biden's voice to discourage voting.",
+                "The FCC imposed a $6 million fine. A jury later acquitted the consultant in a separate criminal case.",
+                "Different laws, different standards: a not-guilty verdict does not show the recording was authentic."
+              ]
+            },
+            {
+              "title": "Your three-step verification habit",
+              "bullets": [
+                "Name the exact claim.",
+                "Check an official channel you reach on your own, not a link someone sent you.",
+                "Decide what you will do if you cannot confirm it. An AI answer, a familiar voice or many sites repeating a claim are not independent confirmation."
+              ]
+            }
+          ]
+        },
+        "source": {
+          "title": "The Court Record and the Robocall",
+          "summary": "Choose claim A or B from a real court order, then weigh what a later verdict does and does not prove.",
+          "chapters": [
+            1,
+            3
+          ],
+          "sourceCards": true,
+          "sources": true,
+          "questions": [
+            3,
+            4,
+            7
+          ]
+        },
+        "trace": null,
+        "call": {
+          "title": "Hallucination, Bias or Deepfake?",
+          "summary": "Sort three cases by the kind of risk, then work through the cases in MagicSchool.",
+          "chapters": [
+            2
+          ],
+          "sort": true,
+          "magicSchool": {
+            "steps": [
+              "Open today's assignment in Canvas and follow its MagicSchool link.",
+              "Choose {name} and type {starter}.",
+              "Come back to this page to write your answers in your own words. The chat is not your submission."
+            ]
+          },
+          "questions": [
+            5
+          ]
+        },
+        "checkpoint": {
+          "title": "Your Verification Rule",
+          "summary": "Apply your rule to the school-closure recording, then rate how well you understand today.",
+          "chapters": [
+            4
+          ],
+          "confidence": true,
+          "questions": [
+            8
+          ]
+        }
+      },
       "page": "block-03.html",
       "date": "2026-11-23",
       "title": "When AI Gets it Wrong",

@@ -79,6 +79,11 @@
                                    set in it are set in caps by the face itself.
      --body     Libre Baskerville  everything students read at length.
      --ui       Montserrat         labels, eyebrows, buttons, counters, chips.
+     --label    Cormorant Garamond the small uppercase section labels on the
+                                   topic pages ("Today in class", "Module 03"),
+                                   BeHistorical's label face. Bold 700 only,
+                                   static, with lining numerals switched on where
+                                   it is used. Added 2026-12-16 for the revamp.
 
    ONLY THE SHIPPED WEIGHTS EXIST, and that means something different per face.
    Cinzel and Montserrat are here as VARIABLE fonts covering 400-900 and 100-900,
@@ -153,6 +158,13 @@
   font-display:swap;
   src:url("../fonts/libre-baskerville-latin-700-italic.woff2") format("woff2");
 }
+@font-face{
+  font-family:"Cormorant Garamond";
+  font-style:normal;
+  font-weight:700;
+  font-display:swap;
+  src:url("../fonts/cormorant-garamond-latin-700-normal.woff2") format("woff2");
+}
 
 :root{
   /* Ink and paper. Every surface a student reads. Neutral black rather than a
@@ -194,5 +206,7 @@
   --display:"Cinzel","Trajan Pro","Times New Roman",Georgia,serif;
   --body:"Libre Baskerville",Georgia,serif;
   --ui:"Montserrat","Inter",Arial,sans-serif;
+  /* BeHistorical's label face. Static 700 only: set labels in it at 700. */
+  --label:"Cormorant Garamond",Garamond,Georgia,serif;
   --mono:ui-monospace,SFMono-Regular,"SF Mono",Menlo,Consolas,monospace;
 }

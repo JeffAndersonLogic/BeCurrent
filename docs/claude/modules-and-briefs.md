@@ -12,6 +12,10 @@ Sometimes all of them, often two or three. Nothing enforces a count or an order,
 because how a lesson is shaped is a teaching decision and the build gate has no
 business having an opinion about it.
 
+The eight below are the **week pages'** set (Week 01, `becurrent-week-renderer-v1.js`),
+which is still live. The revamp's topic pages use a different, fixed set of seven; see
+"The topic page's seven modules" further down.
+
 The eight that exist:
 
 | # | ID | Title | Delivery |
@@ -33,6 +37,55 @@ The eight that exist:
 
 **What it does not enforce:** how many modules a lesson shows, in what order, or
 which ones. Add a ninth if a unit needs one.
+
+## The topic page's seven modules (the revamp, added 2026-12-16)
+
+`docs/revamp/BUILD-PLAN.md` moves every unit into one layout: Course, Unit, Topic (one
+class day), seven modules. Phase 1 built the shared parts; only preview pages use them
+so far (`preview/`, built by `scripts/build-topics.js`). The live unit pages are
+unchanged until each unit's own phase.
+
+| # | ID | Module | Delivery | Holds |
+|---|----|--------|----------|-------|
+| 01 | `read` | The Read | pop-out | chapters (by index), key terms, the constructed scenario, its questions |
+| 02 | `watch` | Watch | pop-out | clips (by index into `openingVideos`), each opening in a new tab, its questions |
+| 03 | `delivery` | Content Delivery | jump to `#concepts` | concept cards: `{ title, bullets, image? }`; each opens large, arrow keys between them |
+| 04 | `source` | Source Lab | pop-out | chapters, source cards, the source list, its questions |
+| 05 | `trace` | Trace It Back | pop-out | Reverse History units: `link: { effect, cause }`, chapters, its questions |
+| 06 | `call` | Make the Call | pop-out | chapters, the practice sort, a MagicSchool block, its questions |
+| 07 | `checkpoint` | Checkpoint | pop-out | chapters, the closing question, the confidence scale |
+
+**The set is fixed and always drawn in this order**, the way BeHistorical draws its ten.
+A module set to `null` is drawn dimmed as "Not used today" and does nothing when
+clicked. The renderer (`scripts/lib/topic-page.js`) owns that default; the gate does not
+count modules.
+
+**The content shape.** A topic in `scripts/lib/unit-content/<unit>.js` gains two keys
+(AI3 in `ai.js` is the worked example):
+
+- `capture`: where answers are saved and how the paste names them, **copied from the
+  page the topic replaces**: `prefix` (e.g. `bcv2-video-first-ai-t03-`), `textKey`
+  (`text-{slot}`), `sortKey` (`sort-{n}`), `slot` (`ai-q{n}`), `label` (`Question {n}`),
+  `sortSlot`, `sortLabel`, `heading`.
+- `modules`: an object keyed by the seven ids. Questions are named **by number**
+  (`questions: [1, 2]`) so their text, help and response IDs stay in the topic's own
+  `questions` list. `resolveTopic()` throws if a question is on no module, on two, or
+  does not exist, or if a MagicSchool block carries a link or join code.
+
+**MagicSchool** sits inside the module that uses it as `magicSchool: { steps }`, with
+`{name}` and `{starter}` filled from the topic's `magicSchool`. The room link stays in
+the Canvas assignment only.
+
+**Gather** reads every `[data-capture]` on the page in module order (each question and
+the practice sort) and builds the footer with `bcRecordManifest` from
+`assets/js/video-first-record.js`. It never writes the grammar itself. The checkpoint's
+confidence prints above `My response:` and goes in the footer's `cf=`.
+
+**What the gate enforces** (`validate.js`, `scripts/test/topic-page.test.js`,
+`scripts/test/topic-page-browser.test.js`): every question placed once and gathered, no
+duplicate response IDs, the prefix the content names, one delivery mode per module, no
+MagicSchool link, the preview reproducing, the modal guards in `becurrent-topic.js`, and a
+carry-over test that types on the live AI3 page and finds the answers on the new one.
 
 ## Classroom Flow
 

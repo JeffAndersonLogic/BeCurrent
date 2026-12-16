@@ -43,7 +43,8 @@ const SUITES = {
     ['scripts/test/video-block.test.js', 'video path through a brief, both states'],
     ['scripts/test/canvas-paragraphs.test.js', 'Canvas blank-line round trip, both course sentinels'],
     ['scripts/test/canvas-zip.test.js', 'zip reader + CLI/browser CSV parity'],
-    ['scripts/test/canvas-events.test.js', 'calendar events: both flavours agree, nothing leaks']
+    ['scripts/test/canvas-events.test.js', 'calendar events: both flavours agree, nothing leaks'],
+    ['scripts/test/topic-page.test.js', 'revamp topic page: reproduces, every question gathered, live keys, no links']
   ],
   browser: [
     ['scripts/test/week-page.test.js', 'modal focus, scroll lock, deck, capture, footer round trip'],
@@ -54,7 +55,8 @@ const SUITES = {
     ['scripts/test/ai-unit-browser.test.js', 'AI: interview opening, investigation, Canvas copy and parser round trip'],
     ['scripts/test/ballot-browser.test.js', 'midterms Election Day: Reading a Real Ballot saves, gathers and parses'],
     ['scripts/test/control-room-browser.test.js', 'teacher Control Room: synchronized projector, timer and saved notes'],
-    ['scripts/test/board-reload.test.js', 'TODAY board: reloads itself at a cycle end after ten minutes, never mid-cycle or paused']
+    ['scripts/test/board-reload.test.js', 'TODAY board: reloads itself at a cycle end after ten minutes, never mid-cycle or paused'],
+    ['scripts/test/topic-page-browser.test.js', 'revamp topic page: carry-over, modals, autosave, projector, gather and parse']
   ]
 };
 

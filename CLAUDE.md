@@ -74,6 +74,7 @@ a generated file fails the push.
 | `scripts/lib/unit-content/<unit>.js` | `node scripts/build-units.js` | unit pages and Briefs |
 | `scripts/lib/unit-content/midterms.js` | `npm run build:midterms` | Midterms pages, teacher OS, projector data |
 | `scripts/lib/publication-home.html` | `npm run build:index` | `index.html` (the front door) |
+| `topic-page.js`, `unit-hub-page.js`, a topic's `modules` | `npm run build:topics` | the revamp preview in `preview/` (not live; `docs/revamp/BUILD-PLAN.md`) |
 | `assets/data/announcements-schedule.js` | `node scripts/build-announcements.js` | the TODAY board data |
 | unit content (targets, overviews) | `node scripts/build-canvas-events.js` | Canvas paste documents in `docs/canvas/` |
 | unit and Desk content | `node scripts/build-lesson-plans.js` | `docs/lesson-plans/` |

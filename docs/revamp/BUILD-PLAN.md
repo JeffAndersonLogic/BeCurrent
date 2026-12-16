@@ -1,8 +1,11 @@
 # BeCurrent Revamp: Build Plan
 
 Written 2026-12-16, after three rounds of review on the planning mockup
-(`docs/revamp/mockup.html`, also kept as a private claude.ai artifact). Nothing in this
-plan has been built yet. The live site is unchanged.
+(`docs/revamp/mockup.html`, also kept as a private claude.ai artifact).
+
+**Status (2026-12-16): Phase 1 is built** on branch `claude/gracious-brown-yifvft`, as
+preview pages only (`preview/`). The live site is unchanged. See "Phase 1: what was built"
+below.
 
 ## In one paragraph
 
@@ -30,6 +33,8 @@ and no student loses work that is already typed.
 | A fixed set of seven modules, always in the same order | Unused modules show dimmed as "Not used today", as BeHistorical does with its ten |
 | Watch stays its own module | Clips carry more of the lesson in BeCurrent than in BeHistorical |
 | Iran and Ukraine are rebuilt in the new layout | Plus a Reverse History timeline on the unit page and the Trace It Back module |
+| The word is **Topic** | "Topic 3", never "Day 3", on every page |
+| **Spring starts January 6, 2027** | Phases 1 to 3 are done over winter break; Phase 5's unit is the first students meet in the new layout |
 
 ### The seven modules
 
@@ -45,15 +50,19 @@ and no student loses work that is already typed.
 
 ## Still open (small, and none of them blocks Phase 1)
 
-1. **"Topic 3" or "Day 3"?** The docs say "topic" is the word (`docs/claude/units-and-topics.md`).
-   The plan assumes "Topic" unless Jeff says otherwise.
-2. **Finished units on the front door:** keep them all, or move them to an "Earlier units"
-   shelf as the list grows?
-3. **When does the spring semester start, and what is its first unit?** This sets the
-   deadline for Phases 1 to 3 and decides which unit is built natively in Phase 5.
-4. **Week 01 (News Literacy orientation):** convert it, or leave it as it is? Its pages
+Settled 2026-12-16: the word is **Topic**, and spring starts **January 6, 2027**.
+
+1. **Finished units on the front door:** keep them all, or move them to an "Earlier units"
+   shelf as the list grows? (Needed for Phase 2.)
+2. **What is the spring's first unit?** It is the one built natively in Phase 5.
+3. **Week 01 (News Literacy orientation):** convert it, or leave it as it is? Its pages
    are pinned byte-for-byte by a reproducibility test, so converting it is deliberate
    extra work. The plan assumes it stays as it is, linked from the front door like any unit.
+4. **The "Build my MagicSchool message" button.** Not built in Phase 1. CLAUDE.md says
+   student writing leaves the device only by the student's own paste into Canvas; a
+   button that copies a student's answers for pasting into MagicSchool is a second
+   route, so it needs Jeff's explicit yes (and a matching line in CLAUDE.md) first.
+   Without it, students type into the chat themselves, as they do today.
 
 ## The rules every phase keeps
 
@@ -134,6 +143,26 @@ These come from `CLAUDE.md` and `docs/claude/`. The revamp changes none of them.
 
 **Done when:** `npm run test:all -- --strict` passes on the branch with a sample topic
 built from AI3's content, viewable only through `node scripts/serve-local.js`.
+
+### Phase 1: what was built (2026-12-16)
+
+- `assets/fonts/cormorant-garamond-latin-700-normal.woff2` and its OFL licence; the
+  `--label` token in `becurrent-brand.css`. `validate.js` now fails on any fifth face.
+- AI3 in `ai.js` carries `capture` and `modules` (the worked example, with five concept
+  cards drawn only from AI3's own reviewed chapters). The live AI3 page ignores them.
+- `scripts/lib/topic-page.js`, `scripts/lib/unit-hub-page.js`,
+  `assets/css/becurrent-topic.css`, `assets/js/becurrent-topic.js`.
+- `scripts/build-topics.js` (`npm run build:topics`, `--check`) writes `preview/`: the
+  AI3 topic page, an AI hub, and an Iran hub with the Reverse History timeline. The
+  timeline uses only years already in Iran's content (topic subtitles); topics without
+  one show "No single date".
+- Gate: the preview pages are student pages to `validate.js` (no capture but Canvas, no
+  AP framing, links resolve, wordmark sizes); the topic script's modal guards and its use
+  of the shared record grammar are asserted; `becurrent-topic.css` is held to the token rules.
+- Tests: `scripts/test/topic-page.test.js` (offline) and
+  `scripts/test/topic-page-browser.test.js` (browser, with the carry-over test).
+
+To look at it: `node scripts/serve-local.js`, then open `http://127.0.0.1:8765/preview/`.
 
 ## Phase 2: The front door and the hubs
 
@@ -231,7 +260,7 @@ advance.
 
 ## What Jeff does
 
-- Answer the four small open questions above, the spring start date most of all.
+- Answer the open questions above, the spring's first unit most of all.
 - Look at each branch preview before it goes live. A short click-through is enough;
   the tests cover the plumbing.
 - Nothing changes in Canvas: same addresses, same paste format, MagicSchool links still
@@ -249,5 +278,5 @@ advance.
 | 6 Iran and Ukraine | Large (Ukraine content file is most of it) | Medium: hand-built pages, so the carry-over test matters most here |
 | 7 Social Media and tidy-up | Medium | Medium: iframe Briefs to topic page |
 
-If the spring term starts in early January, Phases 1 to 3 fit over winter break, and
-Phase 5 can be the first unit students meet in the new layout.
+Spring starts January 6, 2027, so Phases 1 to 3 fit over winter break, and Phase 5 can
+be the first unit students meet in the new layout.
