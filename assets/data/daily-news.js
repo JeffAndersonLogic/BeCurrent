@@ -2,24 +2,24 @@
 window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-12-16",
   lead: {
-    category: "U.S. / National",
-    headline: "Woman fired over Charlie Kirk posts reaches $400,000 settlement",
-    dek: "Pam Owens, 79, was among many people who lost their jobs or faced other backlash due to comments or posts they made in the wake of Kirk",
-    source: "CBS News",
+    category: "World / International",
+    headline: "'Morning Edition' hosts revisit their favorite interviews of 2026",
+    dek: "Curious what we talked about this year beyond the headlines? Here are eight Morning Edition interviews worth a second listen.",
+    source: "NPR",
     published: "December 16, 2026",
-    url: "https://www.cbsnews.com/news/tennessee-woman-fired-charlie-kirk-posts-settlement/",
-    image: "https://assets1.cbsnewsstatic.com/hub/i/r/2026/12/16/2b69020c-2844-42cd-ab74-37b06a49b837/thumbnail/1200x630g8/ce72d3c7c6ca876de6e8bf0a32153fb7/ap26349811349383.jpg",
-    imageCredit: "Image: CBS News",
-    imageCreditUrl: "https://www.cbsnews.com/news/tennessee-woman-fired-charlie-kirk-posts-settlement/"
+    url: "https://www.npr.org/2026/12/16/g-s1-159699/morning-edition-favorite-interviews-2026",
+    image: "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/3000x1688+0+156/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F63%2Fb3%2F0e37deff4fc59a0dd1093bba7a26%2Fnaza-raye-diptych.jpg",
+    imageCredit: "Image: NPR",
+    imageCreditUrl: "https://www.npr.org/2026/12/16/g-s1-159699/morning-edition-favorite-interviews-2026"
   },
   wire: [
     {
-      category: "World / International",
-      headline: "Police find over 200 pounds of cocaine hidden in fake onions",
-      dek: "The cocaine was transported ​alongside real onions from Barcelona",
-      source: "CBS News",
+      category: "U.S. / Government",
+      headline: "WATCH LIVE: Lutnick faces Senate questioning on oversight of Nvidia chip exports to China",
+      dek: "Commerce Secretary Howard Lutnick will testify Thursday before the Senate Banking Committee on the Nvidia scandal, after the Republican chairman threatened to subpoena him.",
+      source: "PBS News",
       published: "December 16, 2026",
-      url: "https://www.cbsnews.com/news/fake-onions-cocaine-spain-barcelona-valencia/"
+      url: "https://www.pbs.org/newshour/politics/watch-live-lutnick-faces-senate-questioning-on-oversight-of-nvidia-chip-exports-to-china"
     },
     {
       category: "Technology",
@@ -31,19 +31,19 @@ window.BECURRENT_DAILY_NEWS = {
     },
     {
       category: "U.S. / National",
-      headline: "A blue 5-gallon bucket went viral over the weekend. Yep, a bucket",
-      dek: "When 26-year-old Carter Nelson's dad saw a problem with the classic 5-gallon bucket, Nelson, an entrepreneur in Minneapolis, got to work. He designed a new one — and now, social media can't get enough.",
-      source: "NPR",
-      published: "December 16, 2026",
-      url: "https://www.npr.org/2026/12/16/nx-s1-6079958/bucket-viral-bluesky-multipail"
-    },
-    {
-      category: "U.S. / Government",
-      headline: "Trump is in the midst of a lengthy holiday stay in Florida. The White House says it's no vacation",
-      dek: "It is Trump's longest stretch outside Washington of either term and will leave lots of time for golfing, as he did on Sunday.",
+      headline: "AP report: New York attorney general is investigating Nvidia",
+      dek: "The investigation was first reported by The Wall Street Journal.",
       source: "PBS News",
       published: "December 16, 2026",
-      url: "https://www.pbs.org/newshour/politics/trump-is-in-the-midst-of-a-lengthy-holiday-stay-in-florida-the-white-house-says-its-no-vacation"
+      url: "https://www.pbs.org/newshour/politics/ap-report-new-york-attorney-general-is-investigating-nvidia"
+    },
+    {
+      category: "U.S. / National",
+      headline: "Trump will sit for deposition starting Jan. 19 in $10B defamation lawsuit against BBC",
+      dek: "A federal judge on Tuesday scheduled President Donald Trump to sit for a deposition starting Jan. 19 in his $10 billion defamation lawsuit against the BBC.",
+      source: "PBS News",
+      published: "December 16, 2026",
+      url: "https://www.pbs.org/newshour/politics/trump-will-sit-for-deposition-starting-jan-19-in-10b-defamation-lawsuit-against-bbc"
     }
   ]
 };
