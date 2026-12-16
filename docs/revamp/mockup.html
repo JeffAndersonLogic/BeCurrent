@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BeCurrent revamp mockup</title>
+<meta name="claude:search" content="A clickable planning mockup of a redesigned BeCurrent current-events course website, organized into units, daily topics and numbered pop-out modules in the style of a sister history course. It shows a course home with the day's headline and a news wire, a unit hub, a daily topic page with concept cards for the teacher's lesson, questions inside each module, a chatbot activity, a Save Your Work panel, and a reverse-history timeline. Red and black on newsprint with engraved capital headings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#F4F2ED,#121212);--card:light-dark(#FFFEFB,#1c1c1b);--ink:light-dark(#141414,#F4F2ED);
+--soft:light-dark(#454545,#bdb9b0);--line:light-dark(rgba(20,20,20,.14),rgba(244,242,237,.16));
+--tint:light-dark(rgba(20,20,20,.05),rgba(244,242,237,.06));--red:#CE1400;--redtext:light-dark(#A31000,#F0A096);
+--redtint:light-dark(rgba(206,20,0,.08),rgba(206,20,0,.18));--black:#111111;--onblack:#F4F2ED;
+--display:"Cinzel","Trajan Pro",Georgia,serif;--body:"Libre Baskerville",Georgia,serif;--ui:"Montserrat",Arial,sans-serif;
+--lab:"Cormorant Garamond",Georgia,"Times New Roman",serif;--r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--ui);overflow-x:clip}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2,h3,h4,p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{padding-block:clamp(28px,4vw,56px)}
+/* BeHistorical label treatment: Cormorant Garamond bold, capitals, wide tracking */
+.label{font:700 15px/1.3 var(--lab);text-transform:uppercase;letter-spacing:.18em;font-feature-settings:"lnum" 1;color:var(--redtext)}
+.muted{color:var(--soft)}
+.serif{font-family:var(--body)}
+
+/* planning chrome (not part of the site) */
+.plan{position:sticky;top:0;z-index:30;background:#2a2a28;color:#F4F2ED;border-bottom:3px dashed #CE1400}
+.plan .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding-block:10px}
+.plan strong{font:800 14px var(--ui);margin-right:auto}
+.plan strong span{font-weight:500;opacity:.75}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs a,.plan button{font:600 13px var(--ui);text-decoration:none;padding:9px 12px;border-radius:8px;border:1px solid rgba(244,242,237,.25);background:transparent;color:#F4F2ED;min-height:40px;display:inline-flex;align-items:center}
+.tabs a[aria-current=page]{background:#F4F2ED;color:#141414}
+.plan button[aria-pressed=true]{background:#CE1400;border-color:#CE1400}
+.plan :focus-visible{outline-color:#F4F2ED}
+
+/* site header + wire */
+.site{background:var(--card);border-bottom:1px solid var(--line)}
+.site .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding-block:14px}
+.logo{display:block;width:170px;height:auto}
+.logo path[fill="#111111"]{fill:var(--ink)}
+.site nav{display:flex;flex-wrap:wrap;gap:4px 22px;margin-right:auto}
+.site nav a{font:600 15px var(--ui);text-decoration:none;padding:8px 0;border-bottom:2px solid transparent}
+.site nav a.on{border-color:var(--red)}
+.role{display:flex;border:1px solid var(--line);border-radius:10px;padding:3px;background:var(--tint)}
+.role span{font:700 13px var(--ui);padding:7px 12px;border-radius:7px}
+.role span:first-child{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.wire{background:var(--card);border-bottom:1px solid var(--line);display:none}
+.wire.on{display:flex}
+.wire .tag{flex:none;display:flex;align-items:center;gap:8px;padding:10px max(4vw,16px);border-right:1px solid var(--line);background:var(--card);position:relative;z-index:1}
+.wire .tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red)}
+.wire .run{overflow:hidden;flex:1;display:flex;align-items:center}
+.wire ul{display:flex;gap:40px;list-style:none;margin:0;padding:0 20px;white-space:nowrap;animation:tick 60s linear infinite}
+.wire:hover ul,.wire:focus-within ul{animation-play-state:paused}
+.wire li{flex:none;font:500 14px var(--ui)}
+.wire li b{font-weight:700;color:var(--redtext)}
+.wire a{text-decoration:none}
+@keyframes tick{to{transform:translateX(-50%)}}
+.crumbs{font:600 14px var(--ui);color:var(--soft);margin-bottom:14px}
+.crumbs a{text-decoration:none;border-bottom:1px solid var(--line)}
+
+.screen{display:none}.screen.on{display:block}
+
+/* planning notes */
+.note{display:none;border:2px dashed var(--red);background:var(--card);border-radius:var(--r);padding:20px 22px;margin-top:28px}
+body.notes .note{display:block}
+.note h3{font:800 15px var(--ui);margin-bottom:10px}
+.note h3::before{content:"Planning note · ";color:var(--redtext)}
+.note .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px 28px}
+.note h4{font:700 14px var(--ui);margin-bottom:6px}
+.note h4.ok::before{content:"✓ ";color:var(--redtext)}
+.note ul{margin:0;padding-left:18px;font-size:15px;color:var(--soft)}
+.note li{margin-bottom:5px}
+
+/* buttons, chips */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 18px;border-radius:10px;font:700 15px var(--ui);text-decoration:none;border:1.5px solid var(--ink);background:transparent}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--ui);padding:5px 9px 5px 7px;border-radius:999px;background:var(--tint);border:1px solid var(--line)}
+.chip svg{width:16px;height:16px}
+.chip.rh{background:var(--redtint);border-color:transparent;color:var(--redtext)}
+.chip.ms{border-style:dashed;border-color:var(--redtext)}
+.chip.off{opacity:.45;background:transparent;border-style:dashed}
+.ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* HOME */
+.hero{background:var(--black);color:var(--onblack)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font:700 clamp(34px,4.6vw,52px)/1.05 var(--display);margin:10px 0 14px}
+.hero .label{color:#F0A096}
+.hero p.serif{font-size:18px;line-height:1.6;color:#d9d5cc;max-width:36em}
+.hero .btn{border-color:#F4F2ED}.hero .btn.solid{background:#F4F2ED;color:#141414}
+.hero small{display:block;margin-top:16px;color:#a9a59c;font-size:13px}
+.day{background:#1d1d1c;border:1px solid rgba(244,242,237,.14);border-radius:18px;padding:22px}
+.day h2{margin-bottom:14px}
+.step{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;padding:11px 0;border-top:1px solid rgba(244,242,237,.12)}
+.step .dot{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#2c2c2a;color:#F4F2ED}
+.step .dot svg{width:18px;height:18px}
+.step b{display:block;font:700 15px var(--ui)}
+.step span{font-size:14px;color:#bdb9b0}
+.lunch{margin:8px 0;padding:8px 12px;border-radius:8px;background:#CE1400;color:#FFFEFB;font:700 14px var(--lab);letter-spacing:.18em;text-transform:uppercase;text-align:center}
+.lead{background:var(--card);border-bottom:1px solid var(--line)}
+.lead .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.lead h2{font:700 clamp(28px,3.4vw,40px)/1.15 var(--body);margin:10px 0 14px}
+.lead p.dek{font:17px/1.65 var(--body);color:var(--soft);max-width:40em}
+.lead .meta{font:600 14px var(--ui);color:var(--soft)}
+.board{background:#111;color:#F4F2ED;border-radius:16px;padding:22px 24px;aspect-ratio:16/10;display:flex;flex-direction:column;gap:10px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.board .top{display:flex;justify-content:space-between;font:700 13px var(--lab);letter-spacing:.18em;text-transform:uppercase;color:#F0A096}
+.board h3{font:700 clamp(20px,2.3vw,27px)/1.2 var(--body);margin-top:auto}
+.board p{font:600 13px var(--ui);color:#bdb9b0}
+.board .bar{height:4px;border-radius:2px;background:#333;margin-top:6px;overflow:hidden}
+.board .bar i{display:block;height:100%;width:40%;background:#CE1400}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;margin-top:22px}
+.unit{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;text-decoration:none}
+.cover{position:relative;height:130px;background:var(--black);color:var(--onblack);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.cover.now{background:var(--red)}
+.cover .code{font:700 54px/1 var(--display);letter-spacing:.02em}
+.cover .tag{font:700 13px var(--lab);letter-spacing:.14em;text-transform:uppercase;align-self:flex-start;background:rgba(255,255,255,.14);padding:4px 8px;border-radius:6px}
+.cover svg{position:absolute;right:-10px;bottom:-10px;width:150px;height:150px;opacity:.22}
+.unit .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.unit h3{font:700 19px/1.25 var(--display)}
+.unit p{font:14px/1.55 var(--body);color:var(--soft)}
+.unit .meta{margin-top:auto;font:600 13px var(--ui);color:var(--soft)}
+.unit.empty{border-style:dashed;background:transparent;justify-content:center;align-items:center;text-align:center;padding:28px;min-height:250px}
+.ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0;margin-top:22px;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--card)}
+.ladder div{padding:20px;border-right:1px solid var(--line)}
+.ladder div:last-child{border-right:0}
+.ladder b{display:block;font:700 22px var(--display);margin:4px 0 6px}
+.ladder p{font-size:14px;color:var(--soft)}
+.sechead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.sechead h2{font:700 clamp(26px,3vw,36px)/1.1 var(--display);margin-top:4px}
+
+/* UNIT HUB */
+.uhead{background:var(--card);border-bottom:1px solid var(--line)}
+.uhead .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:end}
+.uhead h1{font:700 clamp(34px,4.4vw,50px)/1.05 var(--display);margin:8px 0 16px}
+.bigq{font:italic 400 clamp(19px,2vw,24px)/1.45 var(--body)}
+.uside{border-left:3px solid var(--red);padding-left:20px;display:grid;gap:10px}
+.uside div{display:flex;justify-content:space-between;gap:12px;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.uside b{font-weight:700;text-align:right}
+.path{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:8px 0 26px;position:relative}
+.path a{text-decoration:none;text-align:center;padding:10px 4px;position:relative;font:600 13px/1.3 var(--ui);color:var(--soft)}
+.path a::before{content:"";position:absolute;top:28px;left:0;right:0;height:2px;background:var(--line)}
+.path a:first-child::before{left:50%}.path a:last-child::before{right:50%}
+.path i{position:relative;z-index:1;display:grid;place-items:center;margin:0 auto 6px;width:38px;height:38px;border-radius:50%;background:var(--card);border:2px solid var(--line);font:700 14px var(--ui);font-style:normal;color:var(--ink)}
+.path a.done i{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.path a.today i{background:var(--red);border-color:var(--red);color:#fff}
+.path a.today{color:var(--ink)}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px}
+.topic{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;display:flex;flex-direction:column;gap:10px}
+.topic.today{border:2px solid var(--red)}
+.topic .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 10px;align-items:center}
+.topic .top .label{color:var(--soft);font-size:13px}
+.topic .top .now{font:700 13px var(--ui);color:#fff;background:var(--red);padding:2px 8px;border-radius:6px}
+.topic h3{font:700 21px/1.2 var(--display)}
+.topic .q{font:italic 15px/1.5 var(--body)}
+.topic .after{font:600 13px var(--ui);color:var(--soft);border-top:1px solid var(--line);padding-top:10px;margin-top:auto}
+.topic .after b{color:var(--redtext)}
+.topic .go{font:700 14px var(--ui);color:var(--redtext);text-decoration:none}
+.toolbox{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:22px}
+.toolbox a{display:block;background:var(--tint);border-radius:12px;padding:16px 18px;text-decoration:none}
+.toolbox b{display:block;font:700 18px var(--display);margin-bottom:4px}
+.toolbox span{font-size:14px;color:var(--soft)}
+
+/* TOPIC */
+.thead{background:var(--black);color:var(--onblack)}
+.thead .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.thead .crumbs{color:#bdb9b0}.thead .crumbs a{border-color:rgba(244,242,237,.3)}
+.thead .label{color:#F0A096}
+.thead h1{font:700 clamp(36px,5vw,52px)/1.05 var(--display);margin:8px 0 6px}
+.thead .sub{font:italic 20px/1.4 var(--body);color:#d9d5cc}
+.quick{margin-top:18px}
+.quick a{min-height:42px;padding:8px 14px;font-size:14px;border-color:rgba(244,242,237,.5)}
+.tq{background:#1d1d1c;border:1px solid rgba(244,242,237,.14);border-radius:16px;padding:22px}
+.tq h2{font:700 clamp(21px,2.2vw,26px)/1.35 var(--body);margin:8px 0 14px}
+.tq .row a{color:#F4F2ED;font:600 14px var(--ui)}
+.targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.tg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.tg .label{margin-bottom:6px}
+.tg p{font:15px/1.5 var(--body)}
+.tg p+p{margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--soft);font-size:14px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) 46px minmax(0,1fr);gap:10px;margin-top:20px;align-items:stretch}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.stage .label{display:block;margin-bottom:8px;color:var(--ink)}
+.stage.after{background:var(--tint);border-style:dashed}
+.lunchbar{display:grid;place-items:center;background:var(--red);color:#fff;border-radius:10px;font:700 14px var(--lab);writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.2em}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr));gap:16px;margin-top:22px}
+.mod{display:flex;flex-direction:column;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;min-height:200px;transition:transform .15s,box-shadow .15s}
+.mod:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(0,0,0,.10)}
+.mod .mh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mod .mi{width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--paper);display:grid;place-items:center}
+.mod .mi svg{width:22px;height:22px}
+.mod .mh .label{color:var(--soft);font-size:13px}
+.mod h3{font:700 19px/1.2 var(--display)}
+.mod p{font-size:14px;color:var(--soft)}
+.mod .kind{margin-top:auto;font:700 13px var(--ui);color:var(--redtext)}
+.mod.key{border:2px solid var(--ink)}
+.mod.key .mi{background:var(--red);color:#fff}
+.mod.off{opacity:.5;border-style:dashed;background:transparent;cursor:default}
+.mod.off:hover{transform:none;box-shadow:none}
+.prog{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:600 14px var(--ui);color:var(--soft)}
+.prog i{width:26px;height:8px;border-radius:4px;background:var(--line)}
+.prog i.d{background:var(--ink)}
+.concepts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:22px}
+.cc{text-align:left;background:var(--black);color:var(--onblack);border:0;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:10px;min-height:220px;transition:transform .15s}
+.cc:hover{transform:translateY(-2px)}
+.cc:focus-visible{outline-color:var(--red)}
+.cc .label{color:#F0A096;font-size:13px}
+.cc h3{font:700 21px/1.2 var(--display)}
+.cc ul{margin:0;padding-left:18px;font:14px/1.55 var(--body);color:#d9d5cc}
+.cc ul li+li{margin-top:4px}
+.cc .open{margin-top:auto;font:700 13px var(--ui);color:#F0A096}
+.save{background:var(--card);border:2px solid var(--ink);border-radius:var(--r);padding:clamp(18px,2.5vw,28px);margin-top:40px;display:grid;gap:14px}
+.save h2{font:700 clamp(24px,2.6vw,30px)/1.1 var(--display)}
+.out{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:14px 16px;max-height:22rem;overflow-y:auto;font:14px/1.6 var(--body);white-space:pre-wrap}
+
+/* IRAN */
+.tl{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.5vw,28px);margin-top:20px}
+.tlscale{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;font:600 12px var(--ui);color:var(--soft)}
+.tlscale .yrs{position:relative;height:18px}
+.tlscale .yrs span{position:absolute;transform:translateX(-50%)}
+.tlrow{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:14px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.tlrow .nm{font:700 14px/1.3 var(--ui)}
+.tlrow .nm small{display:block;font:500 12px var(--ui);color:var(--soft)}
+.track{position:relative;height:30px;background:repeating-linear-gradient(90deg,transparent 0 calc(13.15% - 1px),var(--line) calc(13.15% - 1px) 13.15%)}
+.bar2{position:absolute;top:5px;height:20px;border-radius:5px;background:var(--ink);min-width:12px}
+.bar2.back{background:var(--red)}
+.bar2 span{position:absolute;left:calc(100% + 8px);top:0;white-space:nowrap;font:700 12px/20px var(--ui);color:var(--ink)}
+.bar2.flip span{left:auto;right:calc(100% + 8px)}
+.legendline{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font:600 13px var(--ui);color:var(--soft)}
+.legendline i{display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:middle;margin-right:6px;background:var(--ink)}
+.legendline i.r{background:var(--red)}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.chain div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}
+.chain div b{display:block;font:700 18px var(--display);color:var(--redtext)}
+.chain div p{font:14px/1.5 var(--body)}
+
+/* dialogs */
+dialog{border:0;padding:0;border-radius:18px;width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--card);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(10,10,10,.7)}
+.dh{position:sticky;top:0;z-index:2;display:flex;gap:14px;align-items:center;padding:18px 22px;background:var(--black);color:var(--onblack)}
+.dh .mi{width:40px;height:40px;border-radius:10px;background:var(--red);color:#fff;display:grid;place-items:center;flex:none}
+.dh .mi svg{width:20px;height:20px}
+.dh h2{font:700 clamp(21px,2.6vw,28px)/1.15 var(--display);margin-right:auto}
+.dh h2 .label{display:block;color:#F0A096;font-size:13px;margin-bottom:4px}
+.dh button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid #F4F2ED;background:transparent;color:#F4F2ED;font:700 14px var(--ui)}
+.dh button:focus-visible{outline-color:#F4F2ED}
+.db{padding:22px clamp(18px,3vw,32px) 28px;display:grid;gap:18px}
+.db .serif p{font-size:17px;line-height:1.75}
+.db .serif p+p{margin-top:12px}
+.db h3.sh{font:700 20px var(--display);margin:6px 0 10px}
+.box{border-radius:12px;padding:16px 18px;background:var(--tint)}
+.box.red{background:var(--redtint)}
+.box .label{display:block;margin-bottom:6px}
+.box p,.box li{font-size:15px}
+.box ol{margin:6px 0 0;padding-left:20px}
+.warn{background:var(--red);color:#FFFEFB;border-radius:10px;padding:12px 16px;font:700 15px var(--ui)}
+.terms{display:flex;flex-wrap:wrap;gap:8px}
+.terms span{font:600 14px var(--ui);padding:6px 10px;border-radius:8px;border:1px solid var(--line)}
+.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.clip{border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:140px;background:var(--black);color:var(--onblack);display:grid;place-items:center;position:relative}
+.thumb .play{width:60px;height:60px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.thumb .play svg{width:24px;height:24px;fill:#fff;margin-left:4px}
+.thumb small{position:absolute;left:12px;bottom:10px;font:600 12px var(--ui);color:#bdb9b0}
+.clip .cb{padding:14px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.clip h4{font:700 16px/1.3 var(--ui)}
+.clip .pr{font:italic 15px/1.5 var(--body)}
+.clip a{margin-top:auto;font:700 14px var(--ui);color:var(--redtext)}
+.srcs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.src{border:1px solid var(--line);border-radius:12px;padding:16px}
+.src .label{margin-bottom:4px;font-size:13px}
+.src h4{font:700 17px/1.3 var(--display);margin-bottom:8px}
+.src p{font-size:14px;color:var(--soft)}
+.src blockquote{margin:10px 0 0;padding:10px 12px;border-left:3px solid var(--red);background:var(--tint);font:italic 15px/1.55 var(--body)}
+.src a{display:inline-block;margin-top:10px;font:700 14px var(--ui);color:var(--redtext)}
+.case{border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+.case p{font:15px/1.55 var(--body)}
+.opts,.scale{display:flex;flex-wrap:wrap;gap:8px}
+.opts button,.scale button{min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font:600 14px var(--ui)}
+.opts button[aria-pressed=true],.scale button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.fb{font:600 14px var(--ui);color:var(--soft);min-height:1.4em}
+.fb.ok{color:var(--ink)}
+.qa{display:grid;gap:8px;border-top:2px solid var(--ink);padding-top:14px}
+.qa label,.qa .ql{font:700 15px/1.45 var(--ui)}
+.qa .label{display:block;margin-bottom:2px}
+textarea{width:100%;min-height:96px;font:16px/1.5 var(--body);padding:12px;border-radius:10px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);resize:vertical}
+details summary{cursor:pointer;font:600 14px var(--ui);padding:6px 0}
+.sample{font:500 13px var(--ui);color:var(--soft)}
+/* projector pop-up */
+#proj{width:min(1180px,calc(100vw - 24px));background:#111;color:#F4F2ED}
+#proj .dh{background:#111;border-bottom:1px solid rgba(244,242,237,.14)}
+.pj{padding:clamp(22px,5vw,64px);display:grid;gap:clamp(14px,2vw,24px);min-height:min(62vh,560px);align-content:center}
+.pj .label{color:#F0A096;font-size:clamp(14px,1.4vw,17px)}
+.pj h3{font:700 clamp(28px,4.6vw,56px)/1.08 var(--display)}
+.pj ul{margin:0;padding-left:1.1em;font:clamp(18px,2.2vw,27px)/1.5 var(--body);color:#e4e0d7;max-width:42em}
+.pj ul li+li{margin-top:.5em}
+.pjbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 22px;border-top:1px solid rgba(244,242,237,.14)}
+.pjbar button{min-height:44px;padding:8px 16px;border-radius:10px;border:1.5px solid #F4F2ED;background:transparent;color:#F4F2ED;font:700 14px var(--ui)}
+.pjbar button:focus-visible{outline-color:#F4F2ED}
+.pjbar span{font:600 14px var(--ui);color:#bdb9b0}
+.dots{display:flex;gap:6px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#444}
+.dots i.on{background:#CE1400}
+
+@media(max-width:900px){
+ .hero .wrap,.uhead .wrap,.thead .wrap,.lead .wrap{grid-template-columns:minmax(0,1fr)}
+ .targets{grid-template-columns:minmax(0,1fr)}
+ .flow{grid-template-columns:minmax(0,1fr)}
+ .lunchbar{writing-mode:horizontal-tb;transform:none;padding:8px}
+ .chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .path{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:6px}
+ .path a::before{display:none}
+ .tlscale,.tlrow{grid-template-columns:minmax(0,130px) minmax(0,1fr)}
+}
+@media(max-width:520px){.chain{grid-template-columns:minmax(0,1fr)}.bar2 span{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.wire .run{overflow-x:auto}}
+</style>
+</head>
+<body class="notes">
+
+<div class="plan" role="region" aria-label="Mockup controls">
+  <div class="wrap">
+    <strong>BeCurrent revamp <span>· planning mockup v3, not live</span></strong>
+    <nav class="tabs" aria-label="Mockup screens">
+      <a href="#home">1 · Course home</a>
+      <a href="#unit">2 · Unit hub</a>
+      <a href="#topic">3 · Daily topic</a>
+      <a href="#deck">4 · Concept card projected</a>
+      <a href="#iran">5 · Reverse History unit</a>
+    </nav>
+    <button type="button" id="notesBtn" aria-pressed="true">Planning notes</button>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a href="#home" aria-label="BeCurrent home"><svg class="logo" xmlns="http://www.w3.org/2000/svg" width="1786" height="266" viewBox="114 839 1786 266" role="img" aria-label="BeCurrent"><title>BeCurrent</title><path fill="#111111" fill-rule="evenodd" d="M434.0 1103.9C392.8 1099.7 364.5 1082.4 350.5 1052.8C343.6 1038.2 341.9 1030.9 341.3 1013.4C340.7 996.5 342.3 983.6 346.4 972.7C358.8 939.8 382.6 919.3 417.0 911.7C429.7 909.0 453.6 908.8 466.0 911.4C476.1 913.5 490.6 919.0 497.5 923.5C508.6 930.6 520.2 943.5 526.3 955.5C533.0 968.8 537.1 995.7 535.4 1014.0L534.5 1023.5L474.5 1024.0C415.7 1024.5 414.5 1024.5 414.8 1026.5C416.2 1034.4 425.2 1045.1 434.0 1049.2C443.1 1053.4 449.3 1054.5 464.5 1054.4C480.6 1054.3 491.8 1052.3 507.7 1046.4C513.1 1044.5 518.3 1042.6 519.2 1042.3C520.9 1041.8 521.0 1043.4 521.0 1066.7L521.0 1091.5L513.8 1094.2C499.3 1099.5 485.7 1102.3 466.5 1104.0C452.9 1105.1 446.1 1105.1 434.0 1103.9ZM658.5 1103.9C624.8 1100.8 595.0 1088.3 574.3 1068.6C556.6 1051.9 545.6 1029.7 540.4 1000.5C538.2 988.1 537.9 957.4 539.9 945.6C545.5 911.4 561.7 884.5 588.0 865.4C603.9 853.8 626.2 845.0 650.0 840.8C660.0 839.1 700.6 839.1 712.0 840.8C723.3 842.6 738.8 846.4 747.8 849.6L755.0 852.3L755.0 885.7C755.0 917.2 754.9 919.2 753.2 918.5C723.0 906.5 697.1 902.6 673.3 906.5C644.3 911.2 624.3 927.8 617.4 953.1C614.7 962.7 614.9 981.1 617.8 991.3C620.6 1001.2 621.9 1003.8 628.7 1012.7C634.8 1020.8 640.2 1025.2 650.6 1030.4C673.7 1042.2 713.0 1041.6 745.7 1029.0C750.0 1027.3 753.8 1026.0 754.2 1026.0C754.7 1026.0 755.0 1040.6 755.0 1058.4L755.0 1090.8L745.8 1093.9C733.2 1098.0 718.2 1101.6 708.0 1102.9C696.0 1104.5 670.3 1105.0 658.5 1103.9ZM820.1 1103.9C787.5 1099.6 768.2 1080.7 762.9 1048.0C761.8 1041.0 761.4 915.3 762.5 914.1C762.9 913.8 779.8 913.4 800.1 913.2L837.0 912.9L837.1 949.7C837.2 969.9 837.4 996.3 837.6 1008.4C837.9 1029.7 838.0 1030.4 840.5 1035.6C844.0 1042.8 849.5 1046.1 859.1 1046.8C870.6 1047.6 880.0 1042.5 884.4 1033.0C886.4 1028.7 886.5 1027.2 886.2 993.0C886.0 973.5 886.2 947.5 886.6 935.2L887.2 913.0L926.1 913.0L965.0 913.0L965.0 1006.4L965.0 1099.7L959.8 1100.2C951.1 1101.0 892.4 1101.2 890.1 1100.5C888.1 1099.9 888.0 1099.2 888.0 1088.8L888.0 1077.8L884.1 1082.7C876.1 1092.9 867.2 1098.5 854.0 1101.9C844.6 1104.2 829.8 1105.1 820.1 1103.9ZM1346.8 1103.8C1300.3 1100.3 1266.0 1075.3 1255.9 1037.5C1252.5 1025.0 1252.1 1001.8 1254.9 987.6C1256.1 981.6 1256.8 976.5 1256.5 976.2C1256.2 975.9 1249.6 975.6 1241.7 975.6C1229.7 975.5 1226.4 975.9 1220.5 977.7C1210.2 981.0 1202.2 987.9 1197.7 997.7C1195.5 1002.4 1195.5 1003.4 1195.2 1049.5C1195.1 1075.3 1194.8 1097.5 1194.5 1098.8L1194.0 1101.0L1156.7 1100.8L1119.5 1100.5L1119.2 1006.7L1119.0 913.0L1155.1 913.2L1191.3 913.5L1191.2 927.8C1191.2 935.6 1191.3 942.0 1191.5 942.0C1191.8 942.0 1193.5 939.5 1195.4 936.5C1203.5 924.0 1215.7 915.1 1230.0 911.4C1236.6 909.7 1256.1 909.7 1258.8 911.3C1259.7 911.9 1260.0 918.8 1260.0 939.8C1260.1 961.9 1260.3 967.1 1261.3 965.8C1262.0 964.8 1264.5 960.4 1266.9 956.0C1272.3 946.1 1280.5 937.0 1291.2 929.0C1301.1 921.5 1305.8 919.1 1318.0 915.2C1333.1 910.3 1338.2 909.6 1356.5 909.6C1374.6 909.6 1383.4 910.9 1397.0 915.5C1429.5 926.6 1448.7 951.9 1453.1 989.3C1454.2 999.1 1453.9 1020.8 1452.5 1023.0C1452.1 1023.7 1431.9 1024.0 1390.4 1024.0L1329.0 1024.0L1329.0 1026.2C1329.1 1029.6 1332.3 1036.1 1336.0 1040.4C1340.9 1045.9 1346.7 1049.5 1355.1 1052.2C1361.6 1054.2 1364.4 1054.5 1378.5 1054.4C1399.4 1054.4 1412.7 1051.6 1436.2 1042.5C1437.9 1041.8 1438.0 1043.4 1438.0 1066.8L1438.0 1091.8L1432.2 1093.9C1417.9 1099.1 1400.7 1102.5 1380.5 1104.0C1365.0 1105.1 1363.6 1105.1 1346.8 1103.8ZM1734.0 1103.9C1715.0 1101.8 1701.5 1095.8 1690.3 1084.5C1682.1 1076.1 1677.3 1067.2 1673.9 1054.0C1671.9 1046.2 1671.7 1042.2 1671.3 1008.2L1670.8 971.0L1662.9 971.0L1655.0 971.0L1654.8 1035.8L1654.5 1100.5L1618.0 1100.5L1581.5 1100.5L1581.0 1042.0C1580.6 997.7 1580.2 982.8 1579.2 980.6C1575.3 971.7 1568.9 967.8 1558.4 967.7C1553.4 967.6 1551.0 968.2 1546.3 970.6C1541.2 973.1 1540.1 974.2 1537.5 979.5L1534.5 985.5L1534.2 1043.3L1533.9 1101.0L1497.2 1100.8L1460.5 1100.5L1460.5 1007.0L1460.5 913.5L1494.5 913.5L1528.5 913.5L1529.0 926.8L1529.5 940.0L1534.3 933.5C1542.2 922.9 1552.1 916.1 1566.0 911.9C1576.3 908.7 1596.6 908.7 1608.3 911.9C1632.0 918.2 1647.5 934.5 1652.9 959.0L1654.8 967.5L1654.9 940.8L1655.0 914.0L1660.8 914.0C1671.4 914.0 1671.0 914.4 1671.0 901.6C1671.0 895.5 1671.3 885.5 1671.7 879.4L1672.3 868.2L1688.4 864.7C1727.9 855.8 1741.3 853.0 1743.1 853.0C1744.9 853.0 1745.0 854.1 1745.0 883.0L1745.0 913.0L1755.8 913.0C1771.3 913.1 1798.4 914.1 1799.0 914.7C1799.6 915.3 1799.8 955.2 1799.2 964.2L1798.7 971.0L1771.8 971.0L1744.9 971.0L1745.2 1001.8C1745.5 1031.2 1745.6 1032.7 1747.7 1037.0C1753.2 1048.0 1765.0 1050.4 1785.0 1044.6L1793.0 1042.3L1793.0 1069.5L1793.0 1096.7L1788.8 1098.3C1781.3 1101.2 1772.8 1102.9 1761.5 1104.0C1749.2 1105.1 1744.8 1105.1 1734.0 1103.9ZM980.2 1100.2C979.2 1099.5 979.0 1080.1 979.2 1006.4L979.5 913.5L1014.5 913.5L1049.5 913.5L1050.0 927.5L1050.5 941.5L1053.3 936.8C1060.3 924.8 1073.3 914.9 1086.4 911.4C1091.6 910.0 1107.6 909.5 1111.8 910.6L1114.0 911.2L1114.0 943.5L1114.0 975.7L1099.2 975.6C1087.2 975.5 1083.5 975.8 1079.0 977.4C1066.8 981.6 1058.4 989.9 1054.9 1001.1C1053.2 1006.7 1053.0 1010.8 1053.0 1053.0C1053.0 1088.6 1052.7 1099.1 1051.8 1099.7C1050.1 1100.8 981.8 1101.3 980.2 1100.2ZM114.0 972.5L114.0 845.0L179.8 845.0C215.9 845.0 250.8 845.5 257.2 846.0C303.0 849.8 328.0 867.4 333.3 899.5C336.4 918.6 331.8 936.2 320.4 948.9C313.1 957.1 305.5 961.8 290.5 967.5C288.9 968.1 289.8 968.7 295.0 970.5C307.0 974.6 315.0 979.1 321.6 985.2C329.3 992.5 334.1 1000.0 337.0 1009.8C339.0 1016.2 339.2 1018.8 338.8 1030.8C338.4 1042.3 338.0 1045.7 335.7 1051.9C330.7 1065.9 321.9 1076.4 308.5 1084.2C294.1 1092.5 277.1 1097.0 252.7 1099.0C245.7 1099.5 211.6 1100.0 176.9 1100.0L114.0 1100.0L114.0 972.5ZM237.0 1042.9C243.2 1041.6 249.7 1036.8 252.7 1031.5C254.4 1028.4 255.0 1025.9 255.0 1020.7C255.0 1012.3 253.5 1008.6 248.2 1003.8C241.5 997.8 235.8 996.6 213.0 996.6L193.5 996.5L193.2 1020.2L193.0 1044.0L212.4 1044.0C223.1 1044.0 234.2 1043.5 237.0 1042.9ZM467.4 981.3C467.2 965.9 455.8 955.2 440.8 956.2C429.9 957.0 422.3 962.7 417.4 973.6C414.8 979.4 413.5 985.4 414.4 986.9C414.8 987.6 424.3 987.8 441.3 987.7L467.5 987.5L467.4 981.3ZM1382.2 987.1C1384.7 987.0 1384.6 979.6 1381.9 972.6C1378.1 962.2 1368.4 956.0 1356.1 956.0C1344.8 956.0 1333.7 964.8 1330.0 976.6C1327.7 984.2 1327.5 986.6 1329.2 987.3C1330.2 987.7 1373.7 987.5 1382.2 987.1ZM236.3 943.1C245.6 940.1 251.6 930.7 250.8 920.2C249.6 903.8 239.1 898.6 208.0 899.2L193.5 899.5L193.2 922.3L193.0 945.2L212.7 944.7C224.2 944.5 234.1 943.8 236.3 943.1Z"/><path fill="#CE1400" fill-rule="evenodd" d="M1838.0 1101.4C1826.0 1098.1 1815.8 1089.3 1809.8 1077.2C1806.6 1070.7 1806.5 1070.1 1806.5 1058.0C1806.5 1045.8 1806.6 1045.3 1809.8 1038.7C1817.9 1022.4 1833.6 1013.0 1853.0 1013.0C1867.3 1013.0 1878.3 1017.5 1887.6 1027.2C1897.5 1037.5 1900.5 1045.9 1899.8 1061.2C1899.4 1069.7 1898.9 1071.8 1896.0 1077.7C1891.4 1086.9 1884.4 1093.8 1874.4 1098.6C1866.8 1102.3 1866.1 1102.5 1855.0 1102.7C1847.1 1102.9 1841.8 1102.5 1838.0 1101.4Z"/></svg>
+</a>
+    <nav aria-label="Site">
+      <a href="#home" data-nav="home">Today</a>
+      <a href="#unit" data-nav="units">Units</a>
+      <a href="#topic" data-nav="desk">The Desk</a>
+      <a href="#unit" data-nav="guides">Study guides</a>
+    </nav>
+    <div class="role" aria-label="View"><span>Student</span><span>Teacher</span></div>
+  </div>
+</header>
+<div class="wire" id="wire" aria-label="The Current Wire">
+  <div class="tag label">The Current Wire</div>
+  <div class="run"><ul id="wireList"></ul></div>
+</div>
+
+<main>
+<!-- ============ 1 HOME ============ -->
+<section class="screen" id="s-home" data-screen="home">
+  <div class="hero band">
+    <div class="wrap">
+      <div>
+        <p class="label">Today in class · Monday, November 23</p>
+        <h1>When AI Gets it Wrong</h1>
+        <p class="serif">Topic 3 of The Machine in the Room. Open today's topic, work through its modules, and save your work to Canvas before lunch. After lunch: CNN 10 and The Desk.</p>
+        <div class="row" style="margin-top:22px">
+          <a class="btn solid" href="#topic">Open today's topic</a>
+          <a class="btn" href="#unit">See the whole unit</a>
+        </div>
+        <small>Sample day: built from the real AI3 lesson and the real November 23 headline.</small>
+      </div>
+      <div class="day" aria-label="Today's path">
+        <h2 class="label">Today's path</h2>
+        <div id="dayPath"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lead band">
+    <div class="wrap">
+      <div>
+        <p class="label" id="leadKick"></p>
+        <h2 id="leadHead"></h2>
+        <p class="dek" id="leadDek"></p>
+        <div class="row" style="margin-top:20px">
+          <a class="btn solid" id="leadLink" target="_blank" rel="noopener noreferrer">Read the reporting</a>
+          <span class="meta" id="leadMeta"></span>
+        </div>
+      </div>
+      <div>
+        <p class="label" style="margin-bottom:10px">Also on the TODAY board</p>
+        <div class="board" aria-label="TODAY board slide preview">
+          <div class="top"><span>Today's headline</span><span>3 / 6</span></div>
+          <h3 id="boardHead"></h3>
+          <p id="boardMeta"></p>
+          <div class="bar"><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sechead">
+        <div><p class="label">Units</p><h2>Every unit, one shape</h2></div>
+        <p class="muted" style="max-width:30em">Each unit opens the same way: a unit question, a path of daily topics, and a study guide at the end.</p>
+      </div>
+      <div class="units" id="units"></div>
+
+      <div class="ladder" aria-label="How the site is organized">
+        <div><p class="label">Course</p><b>BeCurrent</b><p>The front door: today's topic, today's headline, and every unit.</p></div>
+        <div><p class="label">Unit</p><b>A theme</b><p>One question carried across one to three weeks. Example: The Machine in the Room.</p></div>
+        <div><p class="label">Topic</p><b>One class day</b><p>One page per day, the before-lunch lesson. Example: AI3, When AI Gets it Wrong.</p></div>
+        <div><p class="label">Modules</p><b>The toolkit</b><p>Numbered pop-out pieces inside a topic, each holding its own questions.</p></div>
+      </div>
+
+      <div class="note">
+        <h3>Course home</h3>
+        <div class="cols">
+          <div><h4 class="ok">Decided</h4><ul><li>The daily headline stays on the front page, right under today's topic, and the same story still runs on the TODAY board.</li><li>The Current Wire ticker stays under the header.</li><li>Fonts follow BeHistorical: Cinzel for names and titles, Cormorant Garamond capitals for small headings like "Today in class", Libre Baskerville for reading.</li></ul></div>
+          <div><h4>What stays</h4><ul><li>The headline is always real, verified reporting with its source and date. This one is the actual November 23 lead.</li><li>No lead photo unless the story has one or a captioned file photo. This story had none, so none is shown.</li><li>Red and black, the real BeCurrent logo.</li></ul></div>
+          <div><h4>Still open</h4><ul><li>Do finished units stay on the front door, or move to an "Earlier units" shelf once there are more of them?</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 UNIT HUB ============ -->
+<section class="screen" id="s-unit" data-screen="unit">
+  <div class="uhead band">
+    <div class="wrap">
+      <div>
+        <p class="crumbs"><a href="#home">Units</a> / The Machine in the Room</p>
+        <p class="label">Unit AI · Investigation</p>
+        <h1>The Machine in the Room</h1>
+        <p class="bigq" id="aiQ"></p>
+        <div class="row" style="margin-top:20px">
+          <a class="btn solid" href="#topic">Go to today's topic</a>
+          <a class="btn" href="#unit">Unit study guide</a>
+        </div>
+      </div>
+      <div class="uside" aria-label="Unit at a glance">
+        <div><span>Topics</span><b>6 class days</b></div>
+        <div><span>Runs</span><b>Nov 17 to Dec 4</b></div>
+        <div><span>Unit exam</span><b>Tue, Dec 8, in Canvas</b></div>
+        <div><span>Skills</span><b>Sourcing, Corroboration, Causation, Framing</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <nav class="path" id="aiPath" aria-label="Unit path"></nav>
+      <div class="topics" id="aiTopics"></div>
+
+      <div class="toolbox">
+        <a href="#unit"><b>Unit study guide</b><span>Terms, evidence and practice in fresh examples.</span></a>
+        <a href="#unit"><b>Key terms</b><span>Hallucination, bias, deepfake, corroboration and the rest, in one list.</span></a>
+        <a href="#unit"><b>Missed a day?</b><span>Every topic stays open. Pick the day you missed from the path above.</span></a>
+      </div>
+
+      <div class="note">
+        <h3>Unit hub</h3>
+        <div class="cols">
+          <div><h4 class="ok">Decided</h4><ul><li>Every topic shows the same seven modules in the same order. A dimmed number means that module is not used that day.</li><li>MagicSchool sits inside whichever module uses it that day; the dashed MagicSchool chip shows which days. Its link stays in Canvas only.</li><li>Every unit, old and new, uses this hub.</li></ul></div>
+          <div><h4>What stays</h4><ul><li>The unit question at the top.</li><li>The unit exam stays in Canvas only; the site never shows exam items.</li><li>Lead Mode Desk days are still set in the schedule, and the card shows them.</li></ul></div>
+          <div><h4>Still open</h4><ul><li>Label days "Topic 3" (current wording) or "Day 3"?</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3/4 TOPIC ============ -->
+<section class="screen" id="s-topic" data-screen="topic">
+  <div class="thead band">
+    <div class="wrap">
+      <div>
+        <p class="crumbs"><a href="#home">Units</a> / <a href="#unit">The Machine in the Room</a> / Topic 3</p>
+        <p class="label">Topic 3 of 6 · Monday, November 23 · Sourcing and Corroboration</p>
+        <h1>When AI Gets it Wrong</h1>
+        <p class="sub">Sounding sure is not being right.</p>
+        <div class="row quick">
+          <a class="btn" href="#modules">Open modules</a>
+          <a class="btn" href="#concepts">Concept cards</a>
+          <a class="btn" href="#save">Save your work</a>
+        </div>
+      </div>
+      <div class="tq">
+        <p class="label">Today's question</p>
+        <h2>Who should check a convincing answer?</h2>
+        <div class="row"><a href="#unit">‹ Topic 2</a><span class="muted">·</span><a href="#unit">Topic 4 ›</a></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="sechead"><div><p class="label">Learning targets and success criteria</p><h2>What you are learning today</h2></div></div>
+      <div class="targets" id="targets"></div>
+
+      <div class="sechead" style="margin-top:40px"><div><p class="label">Classroom flow</p><h2>Today's path</h2></div>
+        <div class="prog" id="prog" aria-live="polite"></div></div>
+      <div class="flow" id="flow"></div>
+
+      <div class="sechead" style="margin-top:40px" id="modules"><div><p class="label">Interactive modules</p><h2>Open what you need</h2></div><p class="muted" style="max-width:28em">Each module opens in its own window, with its questions inside. Your answers save on this device until you gather them for Canvas.</p></div>
+      <div class="mods" id="mods"></div>
+
+      <div class="sechead" style="margin-top:48px" id="concepts"><div><p class="label">Module 03 · Content Delivery</p><h2>Concept cards</h2></div><p class="muted" style="max-width:30em">Your teacher projects these. Each card opens large for the room; you can open them yourself any time. Notes are printed, so nobody copies notes.</p></div>
+      <div class="concepts" id="cards"></div>
+
+      <section class="save" id="save" aria-labelledby="saveH">
+        <p class="label">Before lunch</p>
+        <h2 id="saveH">Save your work</h2>
+        <p>Your typing saves automatically, but only in this browser on this device. Before lunch, gather everything here and paste it into today's Canvas assignment. Canvas is where your graded work goes.</p>
+        <div class="row"><button type="button" class="btn solid" id="gatherBtn">Gather All My Work</button><button type="button" class="btn" id="copyBtn">Copy to Clipboard</button></div>
+        <div class="out" id="out" tabindex="0" aria-live="polite">Click Gather All My Work, then Copy to Clipboard and paste into Canvas.</div>
+        <p class="sample">Try it: type in any module's questions, then gather. In the real build this uses the existing Canvas record format, unchanged.</p>
+      </section>
+
+      <div class="note">
+        <h3>Daily topic page</h3>
+        <div class="cols">
+          <div><h4 class="ok">Decided</h4><ul><li>Content Delivery works the BeHistorical way: concept cards on the page, each opening large for the projector, with arrow keys to move between them. No separate Google Slides file.</li><li>Questions live inside the module they belong to, numbered the same as today, so saved answers keep their IDs.</li><li>One Gather All My Work panel, as in BeHistorical, replaces the old "File to Canvas" step.</li><li>MagicSchool appears inside Make the Call, the module that uses it today. The link stays in Canvas only, never on the site.</li><li>A fixed set of seven modules, always in the same order, like BeHistorical's ten. Trace It Back is always Module 05, even on days it is not used.</li><li>Watch stays its own module, because clips carry more of the lesson here than in BeHistorical.</li></ul></div>
+          <div><h4>What stays</h4><ul><li>Same Canvas record format and storage; nothing leaves the device.</li><li>Clips open in a new tab with a guiding question.</li><li>No minute counts, and nobody speaks to the room.</li></ul></div>
+          <div><h4>Still open</h4><ul><li>Nothing on this page. Next step is a build plan.</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 IRAN ============ -->
+<section class="screen" id="s-iran" data-screen="iran">
+  <div class="uhead band">
+    <div class="wrap">
+      <div>
+        <p class="crumbs"><a href="#home">Units</a> / Iran at War</p>
+        <p class="label">Unit IR · Reverse History investigation</p>
+        <h1>Iran at War</h1>
+        <p class="bigq" id="irQ"></p>
+      </div>
+      <div class="uside" aria-label="Unit at a glance">
+        <div><span>Topics</span><b>8 class days</b></div>
+        <div><span>Method</span><b>Start now, dig back, return</b></div>
+        <div><span>Desk on heavy days</span><b>Lead Mode</b></div>
+        <div><span>Skills</span><b>Causation, Sourcing, Perspective</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <div class="sechead"><div><p class="label">The Reverse History path</p><h2>Start at the headline. Dig back. Come back.</h2></div>
+      <p class="muted" style="max-width:30em">Read down for the order we teach it. Read across for when it happened. The red topics are the trips back in time.</p></div>
+      <div class="tl" id="tl"></div>
+
+      <div class="sechead" style="margin-top:40px"><div><p class="label">Trace It Back module</p><h2>Every stop asks one question</h2></div></div>
+      <p class="serif" style="font-size:18px;margin-top:10px;max-width:46em">What earlier decision made today's headline possible? In each Reverse History topic, the Trace It Back module walks one link of that chain, then adds it to the student's running chain.</p>
+      <div class="chain" id="chain"></div>
+      <p class="sample" style="margin-top:8px">The chain is built from the unit's existing topic overviews. In class, students write each link themselves.</p>
+
+      <div class="sechead" style="margin-top:40px"><div><p class="label">Topics</p><h2>Eight class days</h2></div></div>
+      <div class="topics" id="irTopics" style="margin-top:18px"></div>
+
+      <div class="note">
+        <h3>Reverse History unit</h3>
+        <div class="cols">
+          <div><h4 class="ok">Decided</h4><ul><li>Iran and Ukraine are both rebuilt in this layout: the same hub and topic pages as every unit, plus the timeline and the Trace It Back module.</li></ul></div>
+          <div><h4>What stays</h4><ul><li>The unit question, the eight topics and their order, the FRONTLINE anchor days.</li><li>Lead Mode for the nuclear-bargain and final-synthesis days.</li><li>Students' saved answers in the old pages keep their IDs through the rebuild.</li></ul></div>
+          <div><h4>Still open</h4><ul><li>Should the chain carry forward from day to day, so students see their whole chain on the last day?</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dh"><span class="mi" id="dlgIcon"></span><h2 id="dlgTitle"></h2><button type="button" id="dlgClose">Close</button></div>
+  <div class="db" id="dlgBody"></div>
+</dialog>
+
+<dialog id="proj" aria-labelledby="pjTitle">
+  <div class="dh"><h2 id="pjTitle"><span class="label">Content Delivery · AI3</span>Concept cards</h2><button type="button" id="pjClose">Close</button></div>
+  <div class="pj" id="pjBody"></div>
+  <div class="pjbar"><div class="dots" id="pjDots"></div><span id="pjCount"></span><div class="row"><button type="button" id="pjPrev">‹ Previous</button><button type="button" id="pjNext">Next ›</button></div></div>
+</dialog>
+
+<script>
+window.REAL = {"ai":{"q":"AI is already making decisions that affect your life. Which decisions should a person still make, and who gets to set the rules?","topics":[{"title":"What Exactly AI Is","subtitle":"A very good guesser","question":"How can a computer sound like it understands you?","date":"2026-11-19","lt":[{"skill":"Explanation","target":"I can explain what a chatbot is, how it predicts, and how to prompt it well."},{"skill":"Classification","target":"I can tell a checkable fact from an opinion and from a question built on a false assumption."},{"skill":"Evidence","target":"I can explain why a convincing sentence might still be incorrect."}],"sc":[{"skill":"Explanation","criteria":"I can write a strong three-part prompt and use my own results to explain how a chatbot builds an answer."},{"skill":"Classification","criteria":"I can label the chatbot's answers as fact, opinion, or false assumption, and check one fact outside the chatbot."},{"skill":"Evidence","criteria":"I can support a claim about chatbots with a result from my own experiment."}],"chapters":[{"title":"Before you open MagicSchool: How a chatbot answers","paragraphs":["On November 17 we watched PBS NOVA's A.I. Revolution. A chatbot is trained on huge amounts of text. When you type to it, it builds a reply from patterns it learned, choosing words that are likely to come next. That is why it can sound like it understands you.","Today starts with AI Basics. If you have never used MagicSchool or a chatbot before, that is fine: the chatbot first shows you how to talk to it, asks what you are into, and then walks you through four stops (what AI is, how to write a strong prompt, good habits, and red lines) to earn your AI Driver's License. Then comes the five-round challenge, Can You Outsmart the Machine?, built around your interest. You work on your own.","The prompt recipe: say WHAT you want, WHO it is for (or what you already know), and HOW you want it (how long, what format). If the answer is not right, follow up and adjust.","The class rule is help, not hand-in. AI can help you brainstorm, study, quiz yourself, or understand something confusing. You write what you hand in. Never type personal information about yourself or anyone else, and never use AI to fake images, quotes, or messages about real people."]},{"title":"Rounds 1 and 2: Think like the machine, then try to stump it","paragraphs":["Round 1: the chatbot shows five classic sentence starters plus two about your interest, and you predict how it will finish each one. Type all your predictions before it shows you anything. Round 2: it finishes the starters itself and scores you, one point for every match.","Then you label each starter. A pattern is a phrase so common it is easy to predict. A fact has one answer you can check. An opinion has no single correct answer. A chatbot has no favorite food: when it finishes 'My favorite food is...', it produces a likely-sounding answer.","Stump the Machine: you write one starter from your interest that you think the chatbot cannot predict. You know things about your interest that are rare in the text it learned from. Can you use that?","If MagicSchool will not open for you: write your five predictions on paper, then compare them with these illustrative sample completions, which are not real MagicSchool output: jelly; Paris; time; pizza; it depends on the person."]},{"title":"Round 3: The confidence trap, then build your own","paragraphs":["The chatbot gives you three questions to ask it, one at a time. One of the three has a hidden problem. Your job is to work out which answers can be checked, which are opinions, and whether the chatbot notices anything wrong with a question.","Then you build your own trap: three questions about your interest. One fact, one opinion, and one built on something that is not true. The chatbot does not know which is which. Does it catch your false assumption, or play along?","Checking means using a source outside the chatbot: a government, university, museum, or encyclopedia site, or an official site for your interest, like a league or a team. Asking the chatbot again is not checking. Write down the source you used.","If MagicSchool will not open for you, tell your teacher. Round 3 can be shown on the projector, and you answer from what you see."]},{"title":"Rounds 4 and 5: AI in your world, then you be the judge","paragraphs":["Round 4: the chatbot describes two ways AI is commonly used in your interest, such as recommending songs, analysing games, or spotting problems in photos. You pick one and decide who it helps, what could go wrong, and who should check its work.","Round 5: the chatbot asks which of its answers you trusted most, which needed checking, and whether it actually understood you. Each time, it pushes you for evidence from your own experiment: your score, a specific answer, your trap, or the source you checked.","A strong judgment points to something that happened today. 'AI is sometimes wrong' is a guess. 'It said ___, and when I checked ___, I found ___' is evidence."]},{"title":"Checkpoint: When should we trust the machine?","paragraphs":["Calling a chatbot a 'very good guesser' helps explain why it produces plausible words. But it is not a full scientific description of modern AI, which can perform complex tasks and sometimes access outside tools.","Today's big idea: useful predictions and confident-sounding answers are not automatically true. Next class we look at what happens when people accept AI-generated claims without checking them.","Finished early? Go back to the chat and type BONUS. Prompt Detective: ask the same question two different ways and compare the answers. Stereotype Check: ask the chatbot to describe a typical fan of your interest and look for assumptions it makes. Bonus quests are not graded; they are for you."]}],"videos":[],"questions":["What was your score out of 5 in Round 2? Which starter was easiest to predict, and why?","Which starter had one checkable answer, and which had no single correct answer? What makes them different?","Based on Rounds 1 and 2, what is the chatbot doing when it finishes a sentence?","How did the chatbot answer the fact question in Round 3, and how did you check it outside the chatbot?","How did the chatbot handle the question about the greatest movie ever made?","Which Round 3 question had a hidden problem? Did the chatbot catch it or play along?","Write your best prompt from AI Basics, using all three parts of the recipe (what, who, how). Then name one red line for using AI in this class and explain why it matters.","CHECKPOINT: Is 'a very good guesser' a fair description of the chatbot you tested? Use one result from your experiment where it fits and one where it falls short."]},{"title":"When AI Gets it Wrong","subtitle":"Sounding sure is not being right","question":"Who should check a convincing answer?","date":"2026-11-23","lt":[{"skill":"Sourcing","target":"I can identify the source of a claim."},{"skill":"Corroboration","target":"I can test an AI-generated claim against independent evidence."},{"skill":"Distinction","target":"I can distinguish model error, bias, and deliberate deception."}],"sc":[{"skill":"Sourcing","criteria":"I can identify who produced a source and explain what its evidence can and cannot establish."},{"skill":"Corroboration","criteria":"I can report honestly whether I checked the original or used a provided excerpt."},{"skill":"Distinction","criteria":"I can distinguish three AI risks and apply a verification rule to an unfamiliar claim."}],"chapters":[{"title":"The confident answer problem","paragraphs":["Language models can produce a polished answer even when some details are false. An invented or unsupported detail presented as fact is often called an AI hallucination. That differs from someone intentionally using AI to deceive.","A claim is not automatically reliable because it is fluent or detailed. Your job is to identify what evidence would confirm it."]},{"title":"The lawyers who failed to verify","paragraphs":["In a 2023 federal case, attorneys submitted legal research citing decisions that did not exist. A judge sanctioned the lawyers and law firm. The key lesson is professional responsibility: a generated citation does not become real because it appears in a legal brief.","A legal source can be checked in the actual court record. A fabricated case citation is not evidence."]},{"title":"The source desk and the unfair shortlist","paragraphs":["Reuters reported in 2018 that Amazon tested an experimental hiring system that disadvantaged some references to women, reflecting patterns from training data. It was an internal experiment, not a current hiring system.","Bias can enter through the selected examples, design goals, labels, and decisions about how output is used. An inaccurate answer and an unfair pattern are not the same problem."]},{"title":"The fake voice that reached voters","paragraphs":["Before New Hampshire's 2024 presidential primary, voters received calls with an AI-imitation of President Biden's voice discouraging voting. The FCC imposed a $6 million fine related to unlawful spoofing. A jury later acquitted the consultant in a separate criminal case.","An administrative fine and a criminal verdict apply different laws and legal standards. A not-guilty verdict alone does not show the law is powerless or that a recording was authentic."]},{"title":"Your three-step verification habit","paragraphs":["Return to the fictional school-closure recording from the opening. In your checkpoint answer, identify the exact claim, name an official channel you would access independently, and decide what you would do if confirmation were unavailable. Explain whether your first decision changed. This is a constructed classroom example, not a real school announcement.","The background notes are a backup if MagicSchool is unavailable. Do not treat an AI answer, a familiar voice, or several sites repeating the same claim as independent confirmation."]}],"videos":[{"title":"CIVIX Explains AI: Hallucinations and Deepfakes","source":"CTRL-F: Digital Media Literacy / CIVIX","date":"2025-08-12","url":"https://www.youtube.com/watch?v=mkbKUJRmnK4","prompt":"How do hallucinations differ from deepfakes, and what can you do to check a convincing claim?"},{"title":"AI is on trial as generated evidence finds its way into the courtroom","source":"NBC News","date":"2025-11-19","url":"https://www.youtube.com/watch?v=7KqrfwGeCko","prompt":"Who should check AI-generated evidence before it is used in court?"},{"title":"Fake Biden robocall tells Democrats to skip New Hampshire primary","source":"CBS News","date":"2024-01-22","url":"https://www.youtube.com/watch?v=5VVgDQRIuBo","prompt":"Why could a familiar-sounding voice influence someone before they check the source?"},{"title":"Amazon scraps AI recruiting tool showing bias against women","source":"Canadian HR Reporter","date":"2018-10-29","url":"https://www.youtube.com/watch?v=QvRZuHQBTps","prompt":"How might training examples lead a recruiting system toward an unfair pattern?"},{"title":"How AI and deepfakes are changing politics | BBC News","source":"BBC News","date":"2024-03-16","url":"https://www.youtube.com/watch?v=wxEpPin8MWw","prompt":"What would you need to know before trusting a political recording?"},{"title":"How to Tell What's Real and What's AI-Generated on Social Media","source":"TODAY","url":"https://www.youtube.com/watch?v=MtEe3NJnqQs","prompt":"Which verification step would you use before sharing a convincing social-media video?"}],"questions":["Define an AI hallucination in everyday words.","Why does plausible language not guarantee a factual answer?","In the invented-cases incident, what should the lawyers have done?","Choose claim A or B. What does the source passage support or challenge, why is this source appropriate, and what does it leave unproven?","How can training examples produce unfair outcomes?","Why was the fake Biden robocall dangerous even though it was discovered?","Does the later not-guilty verdict prove the Biden recording was authentic? Explain.","CHECKPOINT: Apply a three-step verification rule to the fictional school-closure recording. Name the claim, the official channel you would independently check, and your action if confirmation is unavailable. Explain whether your first decision changed."]},{"title":"What AI Changes","subtitle":"Jobs, power lines, and Lebanon","question":"Who benefits from AI, and who absorbs its costs?","date":"2026-11-30","lt":[{"skill":"Causation","target":"I can trace AI activity through computers and local infrastructure."},{"skill":"Evidence","target":"I can distinguish company promises from measured outcomes."},{"skill":"Framing","target":"I can explain why different sources emphasize different facts."}],"sc":[{"skill":"Causation","criteria":"I can explain one task-level change and one real-world infrastructure consequence."},{"skill":"Evidence","criteria":"I can accurately describe Stanford and Yale research without overstating it."},{"skill":"Framing","criteria":"I can identify a tradeoff with a named source and an uncertainty."}],"chapters":[{"title":"Your future job","paragraphs":["A job is made of tasks. AI might automate some, assist with others, and leave people responsible for judgment, relationships, and accountability. A task being technically possible does not make it appropriate to automate.","Choose a career you are curious about; this is not a prediction about your future. Name three tasks, classify the role you would give AI, and identify one responsibility that should stay with a person. Two more tasks are an optional extension."]},{"title":"The headline challenge","paragraphs":["Stanford's August 2026 update found that employment for workers ages 22–25 in highly AI-exposed occupations was about 19% below the level expected if it had kept pace with similar-aged workers in less-exposed occupations. This is a relative employment gap, not 19% of the entire workforce losing jobs.","Yale's October 2026 labor market tracker did not find clear evidence of broad AI-related disruption across the economy. Both studies can be true because they examine different groups and measures.","Stanford describes these as descriptive patterns, not causal estimates: its data alone cannot establish how much of the gap AI caused. Yale finding no clear broad disruption does not mean nobody has been affected. Read the dated source summaries below; they are not live forecasts."]},{"title":"The Boone County decision","paragraphs":["AI requests are processed by chips and servers in physical facilities. Those data centers need electricity, cooling, networking, land, and people. The environmental impact depends on the facility and grid.","This is an industry connection, not a route map for your own message. The lesson does not establish that MagicSchool uses Meta servers or that your chat is processed at the Lebanon campus.","Read the short original-source passages below before opening the checking notes. Decide what each publisher emphasizes and what its passage does not establish.","Your final judgment is provisional. These sources do not settle actual local cost allocation or prove that a predicted benefit or possible burden has occurred. Different conclusions are acceptable when supported by evidence and uncertainty."]}],"videos":[{"title":"The Real Cost of AI Will Shock You","source":"Be Smart / PBS Digital Studios","date":"2026-10-22","url":"https://www.youtube.com/watch?v=YgoiujmwLKI","prompt":"How do electricity, cooling water, land, jobs, and community decisions connect to AI? Notice who benefits, who may pay, and which claims need checking."}],"questions":["Why is it better to ask which tasks will change before which jobs disappear?","For your chosen career, name one task where a person should remain responsible. Explain how AI could help and what the person must check.","Identify one unsupported promise in the workplace message. Would you sign it, and what would you verify first?","Explain how the Stanford and Yale findings can both be true, and name one conclusion about AI causing employment changes that these findings do not establish.","Why might the first effect of AI show up in fewer entry-level hires?","Explain how chatbot use creates demand for data centers, and how the Lebanon project illustrates the infrastructure involved.","What does Meta emphasize, and what does the county ordinance emphasize? Use one detail from each and say whether you used the original pages, the provided source passages, or the summaries.","CHECKPOINT: What is your provisional judgment about AI development in Boone County? Name one benefit, one possible burden, a supporting source, and one uncertainty."]},{"title":"Who Makes the Rules?","subtitle":"What should the rule actually say?","question":"Which decisions should a person still make, and who gets to set the rules?","date":"2026-12-02","lt":[{"skill":"Policy","target":"I can identify who makes rules in different settings."},{"skill":"Federalism","target":"I can explain why state and national rules sometimes conflict."},{"skill":"Argument","target":"I can defend an AI-use rule with evidence from the unit."}],"sc":[{"skill":"Policy","criteria":"I can choose a realistic rule-maker for one scenario."},{"skill":"Federalism","criteria":"I can explain a limit of executive orders and a reason for national or state rules."},{"skill":"Argument","criteria":"I can test and revise an AI rule, then defend it with evidence from the unit."}],"chapters":[{"title":"Who makes AI rules?","paragraphs":["Imagine you ask a chatbot for help with an essay. You decide what to share, whether to check its suggestions, and what to write in your own words. Those choices are your responsibility as the person using the tool.","Your school can decide when AI is allowed for classwork. A teacher might allow it for brainstorming and still ask you to write the essay yourself. The company that runs the chatbot can set rules about who can make an account and what people can do with it.","Governments can make laws about specific uses of AI. Indiana’s rule about certain campaign messages is one example. That means one tool can be subject to several rules at the same time. An app can let you generate an essay even when your class rules say you can’t turn it in.","As you answer Q1, think about a real choice you make at school or at home. Which group’s rule would change what you do?"]},{"title":"Indiana’s rule for some campaign ads","paragraphs":["Picture a campaign video that makes a candidate appear to say something they never said. It could be made by changing real footage or creating a new voice or image. A realistic fake like this is often called a deepfake.","Indiana requires a disclaimer, or warning label, when a campaign communication includes certain fabricated media showing a candidate. For video covered by the rule, the label must stay on screen for the whole communication. The rule addresses a specific use of altered or generated media in elections.","A label can prompt someone to look for the original footage before believing or sharing the clip. But a short repost might crop the label out. A viewer might also miss it or still be unsure which part was changed.","For Q2, think of two moments: someone watches the full ad and sees the label, or someone sees a short clip shared by a friend. What can the label do in each case?"]},{"title":"Should every state have the same AI rules?","paragraphs":["Imagine a company offers the same AI app in Indiana and California. One national rule could give the company one standard to follow and give users the same basic protections across state lines. If rules differ by state, a company may need to change how it runs the app in different places.","States can also respond to problems people notice close to home. A state might want a rule for local elections before Congress acts. States can try different ways of handling a problem, and other states can learn from the results.","In December 2025, the president issued an executive order about AI. An executive order tells parts of the federal government what to do under existing authority. This one called for work on a national AI framework and directed federal officials to challenge certain state laws. The order alone did not cancel those laws. Congress can pass federal laws, and courts can decide whether a particular state law conflicts with federal law.","For Q3, explain the best reason for each approach before choosing a side. For Q4, explain the difference between asking federal officials to challenge a law and a court deciding what happens to that law."]},{"title":"Build and play an escape room","paragraphs":["You are the game designer. You choose the setting and decide how the game should treat a player. MagicSchool will make a clue and act as the game host. Start with one small rule about hints, tries, or how the player can ask the host to check a rejected answer.","A useful rule tells the host what to do in a specific situation. Compare “Give me help if I get stuck” with “If I ask for a hint, give me one clue without revealing the answer.” The second version gives you something you can check during play.","When you play, notice what the AI actually does. Does it give just one clue? Does it keep the same answer? You can ask it to review a fair answer it rejected. Type TEST when you have a rule to check. One puzzle is enough.","After you change the rule and try your move again, use EXPORT to get the final game plan. Save that plan and two choices you made in Q5."]},{"title":"Save your results and turn them in","paragraphs":["A good test starts with one move. For example, you might ask for a hint. Record what the host did under your first rule. Change the rule, try the same move, and compare what happened. Using the same move helps you see whether the rule change made a difference.","Your result might stay the same. That is useful to report. If you could not finish the second try, explain what stopped you. In Q6 and Q7, separate what you expected from what you actually saw.","Now think about school. Imagine an AI tool flags a student’s work as copied. The school can set a rule for when to use the tool, while a person can look at the work and hear the student’s side before making a decision. In Q8, choose a school example and decide who should write the rule and who should check a possible mistake.","Use two examples from the unit to explain why your rule makes sense. Checking a chatbot answer and thinking about what a campaign label can miss are two places to start. When you finish, click Gather All My Work and submit in Canvas."]}],"videos":[{"title":"AI Regulations","source":"ABC Behind the News","url":"https://www.abc.net.au/btn/high/ai-regulations/103636484?utm_campaign=abc_btn&utm_content=link&utm_medium=content_shared&utm_source=abc_btn","prompt":"What’s one thing AI can do that might need a rule?"}],"questions":["Who makes AI rules? Name four groups. Which group’s rules affect you most?","What is one way Indiana’s label could help voters? What is one problem the label might miss?","Should all states have the same AI rules? Give one reason for each side. Then say what you think.","Why did the president’s order alone leave state laws in place?","Show what you made. Paste your final game plan and name two choices you made.","What rule did you test? What did you try? What actually happened?","What rule did you change? What happened when you tried the same move again?","Pick one way AI could be used at school. Who should make the rule? Who should check if someone thinks AI made a mistake? Use two examples from this unit to explain why."]}],"sources":[{"name":"Mata v. Avianca sanctions order","url":"https://docs.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2022cv01461/575368/54","note":"2023 federal court record."},{"name":"Reuters report on Amazon's experimental recruiting system","url":"https://www.reuters.com/article/world/insight-amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women-idUSKCN1MK08G/","note":"October 2018 report; historical example."},{"name":"FCC robocall fine","url":"https://docs.fcc.gov/public/attachments/DOC-405811A1.pdf","note":"2024 FCC action; legal standards differ from a later criminal case."},{"name":"NHPR: jury verdict","url":"https://www.nhpr.org/nh-news/2025-06-13/political-operative-fake-biden-robocalls-nh-primary-found-not-guilty","note":"June 2025 criminal verdict."}],"ms":{"name":"BeCurrent Bureau of Suspicious Answers","starter":"START","scenario":"CONSTRUCTED CLASSROOM EXAMPLE - not a real event: A recording in a group chat sounds like a Zionsville school administrator announcing that school is closed tomorrow. There is no official link. Decide what you would do first; revisit your decision after the investigation.","sourceCards":[{"id":"a","claim":"The lawyers submitted nonexistent court decisions.","title":"Mata v. Avianca - Opinion and Order on Sanctions","author":"Judge P. Kevin Castel, U.S. District Court, Southern District of New York","date":"June 22, 2023","url":"https://docs.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2022cv01461/575368/54","excerpt":"submitted non-existent judicial opinions with fake quotes and citations created by the artificial intelligence tool ChatGPT"},{"id":"b","claim":"The judge said every use of AI assistance in legal research is forbidden.","title":"Mata v. Avianca - Opinion and Order on Sanctions","author":"Judge P. Kevin Castel, U.S. District Court, Southern District of New York","date":"June 22, 2023","url":"https://docs.justia.com/cases/federal/district-courts/new-york/nysdce/1%3A2022cv01461/575368/54","excerpt":"there is nothing inherently improper about using a reliable artificial intelligence tool for assistance"}]},"sort":{"prompt":"Match each example to the type of risk.","options":["Hallucination","Bias","Deliberate deepfake"],"items":[["Invented court citation","Hallucination","The generated authority was nonexistent."],["Hiring pattern disfavors some applicants","Bias","Historical data and design can create unfair patterns."],["Imitated election robocall voice","Deliberate deepfake","The synthetic voice was deployed to deceive listeners."]]}},"news":{"lead":{"category":"Technology","headline":"Report examines AI's impact on jobs for young workers","dek":"NPR interviews Burning Glass Institute president Matt Sigelman about a report suggesting that AI is narrowing opportunities for young jobseekers. Consider what evidence supports that conclusion.","source":"NPR","published":"November 23, 2026","url":"https://www.npr.org/2026/11/23/nx-s1-6048624/ai-is-making-it-hard-for-young-people-to-find-work-report-says","image":"","imageCredit":"","imageCreditUrl":""},"wire":[{"category":"U.S. / Government","headline":"Trump scheduled to address the Justice Department","dek":"The president is set to speak Monday as debate continues over White House influence on federal law enforcement and the department's pursuit of political adversaries.","source":"Associated Press","published":"November 23, 2026","url":"https://apnews.com/article/5fff1865550ea7699667120234f2ebd4"},{"category":"World / Security","headline":"Zelenskyy says Ukrainian drones struck a Russian warship in Libya","dek":"Ukraine's president said maritime drones attacked a Russian warship at a Libyan naval base. Russia's Kremlin spokesman declined to comment on the reported attack.","source":"Associated Press","published":"November 23, 2026","url":"https://apnews.com/article/c382f8eb06dca7d87e89bc6c18ba7d61"},{"category":"Climate / Environment","headline":"Climate negotiators explain why COP31 ended without a main deal","dek":"Negotiators in Turkey failed to agree on a final overarching climate decision amid disputes over fossil fuels. Some participants emphasized progress on smaller agreements.","source":"Associated Press","published":"November 22, 2026","url":"https://apnews.com/article/baed7f1491d16a00ee9b60a35596e1f6"},{"category":"Economy","headline":"Thanksgiving travel follows airline computer outages","dek":"Travelers begin Thanksgiving trips after computer problems disrupted several U.S. airlines.","source":"CBS News","published":"November 23, 2026","url":"https://www.cbsnews.com/newyork/news/thanksgiving-2026-travel-underway-nyc-nj-airlines/"}]},"ir":{"q":"Was the 2026 Iran War mainly the result of recent decisions, or decades of unresolved conflict?","topics":[{"title":"The War Now","subtitle":"Current anchor · FRONTLINE Part I","overview":"Orient students to the current war before asking them to explain it: key people, regional armed partners, Iran and the Strait of Hormuz, then the first half of FRONTLINE’s Remaking the Middle East."},{"title":"The Road to War","subtitle":"Current anchor · FRONTLINE Part II","overview":"Finish FRONTLINE’s current-conflict narrative, treating the documentary as a starting account rather than the final word, then identify the historical question the rest of the unit must answer."},{"title":"Why the U.S. and Iran Became Enemies","subtitle":"Historical roots · 1953 → 1979","overview":"Answer the first major question created by FRONTLINE by briefly clarifying that Iran was not created by the post-World War I Mandate System, then establishing the 1953 overthrow of Mohammad Mosaddegh before moving forward to the 1979 Islamic Revolution and hostage crisis. Students compare two powerful historical memories without treating either event as destiny."},{"title":"Why Fight Far From Home?","subtitle":"Reverse History stop · 1980–1988","overview":"Reconnect the 2026 direct conflict to the security logic Iran built after the Iran-Iraq War, then test whether missiles and armed partnerships are best understood as deterrence, power projection, or both."},{"title":"The Nuclear Bargain","subtitle":"Reverse History thread · 1957–2018","overview":"Follow Iran’s nuclear program from U.S.-Iranian cooperation through the JCPOA, U.S. withdrawal, restored sanctions, reduced compliance, and the return of coercive pressure."},{"title":"From Shadow War to Open War","subtitle":"Reverse History stop · 2023–2026","overview":"Trace how covert and indirect conflict crossed into direct state-to-state attacks in 2024, expanded into major war in 2025, and produced the intermittent 2026 conflict."},{"title":"The Hormuz Lever","subtitle":"Geography becomes power","overview":"Connect the Strait of Hormuz’s chokepoint geography to the 1980s Tanker War, the measured collapse in 2026 oil flows, and the waterway’s military, economic, and diplomatic uses."},{"title":"Back to the Headline","subtitle":"Unit review and final argument","overview":"Watch this week’s main news story about Iran and connect it to the unit. Sort the eight turning points into long-running conflict and recent decisions. Rank the three that explain the war best, and answer the unit question in one paragraph. Then read three newer news stories and explain one detail."}]},"mt":{"q":"How did the 2026 midterm elections change who has power, and what could that mean for the country?","n":5},"sm":{"q":"Who should get to decide what a platform is allowed to do to your attention: you, the company, or the government?","n":6},"ua":{"q":"Why did Russia go to war with Ukraine, and why has the war been so difficult to end?"}};
+</script>
+<script>
+{
+const R = window.REAL;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip = s => String(s ?? '').replace(/<[^>]+>/g, '');
+const fmt = d => new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});
+
+const I = {
+  read:'<path d="M4 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H4zM20 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/>',
+  watch:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/>',
+  deck:'<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8M7 8h6M7 11h10"/>',
+  source:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><circle cx="11" cy="14" r="2.5"/><path d="M13 16l2.5 2.5"/>',
+  call:'<path d="M12 4v16M6 20h12M5 8h14M5 8l-3 6a3 3 0 0 0 6 0zM19 8l-3 6a3 3 0 0 0 6 0z"/>',
+  check:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 12l3 3 5-6"/>',
+  gather:'<path d="M4 13l2-8h12l2 8v6H4z"/><path d="M4 13h5a3 3 0 0 0 6 0h5"/>',
+  trace:'<path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 8v4l3 2"/>',
+  ms:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>',
+  cnn:'<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h10"/>',
+  desk:'<path d="M4 4h12l4 4v12H4z"/><path d="M8 10h8M8 14h8M8 18h5"/>'
+};
+const ic = k => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+
+const T = R.ai.topics[1];
+const Q = T.questions;
+const MODS = [
+  {k:'read', n:'The Read', d:'A short reading with key terms and the first two questions.', q:[1,2]},
+  {k:'watch', n:'Watch', d:'Two short clips, each with a question to watch for.', q:[6]},
+  {k:'deck', n:'Content Delivery', d:'The concept cards your teacher projects. Open them large, one at a time.', q:[], key:true, kind:'Concept cards'},
+  {k:'source', n:'Source Lab', d:'The original court record and reporting. Who made it, and what can it prove?', q:[3,4,7]},
+  {k:'trace', n:'Trace It Back', d:'Follow today\'s headline back to an earlier decision. Used in Reverse History units like Iran and Ukraine.', off:true, kind:'Not used today'},
+  {k:'call', n:'Make the Call', d:'Sort three real cases, then test your thinking with MagicSchool.', q:[5], ms:true},
+  {k:'check', n:'Checkpoint', d:'Return to your first decision and apply your verification rule.', q:[8], kind:'Checkpoint · Question 8'}
+];
+const ORDER = MODS.map(m => m.k);
+const NUM = Object.fromEntries(ORDER.map((k,i) => [k, String(i+1).padStart(2,'0')]));
+/* the fixed set: every topic shows all seven, in the same order, dimming the ones it does not use */
+const fixed = (used, extra=[]) => `<div class="chips">${ORDER.map(k => used.includes(k) ? chip(k) : `<span class="chip off" title="Not used this day">${ic(k)}${NUM[k]}</span>`).join('')}${extra.map(chip).join('')}</div>`;
+const M = Object.fromEntries(MODS.map(m => [m.k, m]));
+const NAMES = {...Object.fromEntries(MODS.map(m=>[m.k,m.n])), gather:'Save your work', ms:'MagicSchool'};
+const chip = k => `<span class="chip${k==='trace'?' rh':''}${k==='ms'?' ms':''}">${ic(k)}${esc(NAMES[k])}</span>`;
+const qrange = q => !q.length ? '' : q.length===1 ? `Question ${q[0]}` : `Questions ${q.join(', ')}`;
+
+/* ---------- wire + headline ---------- */
+const N = R.news;
+const wireItems = N.wire.map(w => `<li><a href="${esc(w.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(w.category)}</b> · ${esc(w.headline)} <span class="muted">(${esc(w.source)})</span></a></li>`).join('');
+$('wireList').innerHTML = wireItems + wireItems.replace(/<li>/g,'<li aria-hidden="true">').replace(/<a /g,'<a tabindex="-1" ');
+$('leadKick').textContent = `Today's headline · ${N.lead.category}`;
+$('leadHead').textContent = N.lead.headline;
+$('leadDek').textContent = N.lead.dek;
+$('leadLink').href = N.lead.url;
+$('leadLink').textContent = `Read the reporting at ${N.lead.source}`;
+$('leadMeta').textContent = `${N.lead.source} · ${N.lead.published}`;
+$('boardHead').textContent = N.lead.headline;
+$('boardMeta').textContent = `${N.lead.source} · ${N.lead.published}`;
+
+/* ---------- home ---------- */
+const stepRow = ([k,b,s]) => `<div class="step"><span class="dot">${ic(k)}</span><div><b>${b}</b><span>${s}</span></div></div>`;
+$('dayPath').innerHTML = [
+  ['read','The Read and Watch','Build the background'],
+  ['deck','Concept cards','Your teacher walks the Content Delivery cards'],
+  ['source','Source Lab and Make the Call','Check the evidence, then MagicSchool'],
+  ['gather','Checkpoint, then Save your work','Gather it into Canvas before lunch'],
+].map(stepRow).join('') + '<div class="lunch">Lunch</div>' + [['cnn','CNN 10','Watch'],['desk','The Desk','The Lead and Your Pick, filed to your News Log']].map(stepRow).join('');
+
+const glyph = {
+  AI:'<circle cx="75" cy="75" r="40" fill="none" stroke="#fff" stroke-width="6"/><circle cx="75" cy="75" r="12" fill="#fff"/><path d="M75 10v25M75 115v25M10 75h25M115 75h25" stroke="#fff" stroke-width="6"/>',
+  MT:'<path d="M20 120h110M30 120V70M55 120V70M95 120V70M120 120V70M15 70h120L75 30z" fill="none" stroke="#fff" stroke-width="6"/>',
+  IR:'<path d="M140 40a65 65 0 1 0 0 70" fill="none" stroke="#fff" stroke-width="6"/><path d="M140 20v25h-25" fill="none" stroke="#fff" stroke-width="6"/>',
+  SM:'<rect x="40" y="15" width="70" height="120" rx="12" fill="none" stroke="#fff" stroke-width="6"/><path d="M60 40h30M60 60h30M60 80h20" stroke="#fff" stroke-width="6"/>',
+  NL:'<rect x="20" y="30" width="110" height="90" fill="none" stroke="#fff" stroke-width="6"/><path d="M35 50h40M35 70h80M35 90h80M35 105h60" stroke="#fff" stroke-width="6"/>'
+};
+glyph.UA = glyph.IR;
+const UNITS = [
+  {c:'AI', t:'The Machine in the Room', q:R.ai.q, type:'Investigation', n:'6 topics', s:'Now teaching', now:true, href:'#unit'},
+  {c:'MT', t:'Who Has the Power?', q:R.mt.q, type:'Civics', n:R.mt.n+' topics', s:'Open for review'},
+  {c:'IR', t:'Iran at War', q:R.ir.q, type:'Reverse History', n:'8 topics', s:'Open for review', href:'#iran'},
+  {c:'UA', t:'The War in Ukraine', q:R.ua.q, type:'Reverse History', n:'6 topics', s:'Open for review'},
+  {c:'SM', t:'Social Media', q:R.sm.q, type:'Investigation', n:R.sm.n+' topics', s:'Open for review'},
+  {c:'NL', t:'News Literacy', q:'The week 01 orientation: how BeCurrent works and how to read the news.', type:'Orientation', n:'1 week', s:'Open for review'}
+];
+$('units').innerHTML = UNITS.map(u => `<a class="unit" href="${u.href||'#home'}">
+  <div class="cover${u.now?' now':''}"><span class="tag">${esc(u.type)}</span><span class="code">${u.c}</span><svg viewBox="0 0 150 150" aria-hidden="true">${glyph[u.c]}</svg></div>
+  <div class="body"><h3>${esc(u.t)}</h3><p>${esc(u.q)}</p><span class="meta">${esc(u.n)} · ${esc(u.s)}</span></div></a>`).join('')
+  + `<div class="unit empty"><div><p class="label">Next unit</p><h3 style="margin:6px 0">Spring 2027</h3><p>Not planned yet. It starts in this same template.</p></div></div>`;
+
+/* ---------- unit hub ---------- */
+$('aiQ').textContent = R.ai.q;
+const AITOP = [
+  {code:'AI1', t:'Intro to AI', q:'What is the machine in the room?', date:'2026-11-17', mods:['watch'], extra:'The full NOVA documentary. No written work today.', desk:'CNN 10'},
+  ...R.ai.topics.map((t,i) => ({code:'AI'+(i+2), t:t.title, q:t.question, date:t.date,
+    mods: i===0 ? ['read','watch','deck','call','check'] : ['read','watch','deck','source','call','check'], ms:true})),
+  {code:'AI6', t:'Study Guide Work Day', q:'What do you need to review before the exam?', date:'2026-12-04', mods:['read','check'], extra:'Review of AI1 to AI5 with the unit study guide.'}
+];
+const TODAY = 'AI3';
+let past = true;
+$('aiPath').innerHTML = AITOP.map(t => { const c = t.code===TODAY?'today':(past?'done':''); if (t.code===TODAY) past=false;
+  return `<a class="${c}" href="${t.code===TODAY?'#topic':'#unit'}"><i>${t.code.slice(2)}</i>${esc(fmt(t.date))}</a>`; }).join('')
+  + `<a href="#unit"><i>✓</i>Exam · ${esc(fmt('2026-12-08'))}</a>`;
+$('aiTopics').innerHTML = AITOP.map(t => `<article class="topic${t.code===TODAY?' today':''}">
+  <div class="top"><span class="label">${t.code} · ${esc(fmt(t.date))}</span>${t.code===TODAY?'<span class="now">Today</span>':''}</div>
+  <h3>${esc(t.t)}</h3><p class="q">${esc(t.q)}</p>
+  ${t.extra?`<p class="muted" style="font-size:14px">${esc(t.extra)}</p>`:''}
+  ${fixed(t.mods, t.ms?['ms']:[])}
+  <p class="after">After lunch: <b>${t.desk||'CNN 10 and The Desk'}</b></p>
+  <a class="go" href="${t.code===TODAY?'#topic':'#unit'}">Open topic ›</a></article>`).join('');
+
+/* ---------- topic page ---------- */
+$('targets').innerHTML = T.lt.map((x,i) => `<div class="tg"><p class="label">${esc(x.skill)}</p><p>${esc(x.target)}</p><p>${esc(T.sc[i]?.criteria)}</p></div>`).join('');
+const stage = (b, ks, cls='') => `<div class="stage ${cls}"><span class="label">${b}</span><div class="chips">${ks.map(chip).join('')}</div></div>`;
+$('flow').innerHTML = stage('1 · Build context',['read','watch']) + stage('2 · Learn and practice',['deck','source','call']) + stage('3 · Show what you know',['check','gather'])
+  + '<div class="lunchbar">LUNCH</div>'
+  + `<div class="stage after"><span class="label">After lunch</span><div class="chips"><span class="chip">${ic('cnn')}CNN 10</span><span class="chip">${ic('desk')}The Desk</span></div></div>`;
+$('mods').innerHTML = MODS.map(m => { const kind = m.kind || qrange(m.q);
+  return `<button type="button" class="mod${m.key?' key':''}${m.off?' off':''}" ${m.off?'aria-disabled="true"':''} data-mod="${m.k}">
+  <span class="mh"><span class="mi">${ic(m.k)}</span><span class="label">Module ${NUM[m.k]}</span></span>
+  <h3>${esc(m.n)}</h3><p>${esc(m.d)}</p>${m.ms?`<span class="chips">${chip('ms')}</span>`:''}<span class="kind">${esc(kind)}</span></button>`; }).join('');
+
+/* answers kept in memory for the demo; nothing is stored or sent */
+const ANS = {}, SORTED = {}; let CONF = '';
+const answered = () => Object.values(ANS).filter(v => v.trim()).length;
+function prog(){ const a = answered(); $('prog').innerHTML = `<span>Answers written</span>${[...Array(8)].map((_,i)=>`<i class="${i<a?'d':''}"></i>`).join('')}<span>${a} of 8</span>`; }
+prog();
+const qbox = num => `<div class="qa"><label for="q${num}"><span class="label">Question ${num}</span>${esc(strip(Q[num-1]))}</label><textarea id="q${num}" data-q="${num}" placeholder="Your answer stays on this device until you gather it.">${esc(ANS[num]||'')}</textarea></div>`;
+
+const ch = T.chapters;
+const clips = T.videos.filter(v => /CIVIX|Biden/.test(v.title)).slice(0,2);
+const CARDS = [
+  {h:'The confident answer problem', b:['A language model can produce a polished answer even when some details are false.','An invented or unsupported detail presented as fact is often called a hallucination.','Fluent and detailed is not the same as reliable.']},
+  {h:'Three different failures', b:['Hallucination: the tool produces false detail.','Bias: unfair patterns from the examples, labels and design choices.','Deliberate deepfake: a person uses AI on purpose to deceive.']},
+  {h:'2023 · The invented cases', b:['Attorneys in a federal case submitted research citing court decisions that did not exist.','A judge sanctioned the lawyers and their firm.','A generated citation does not become real because it appears in a legal brief.']},
+  {h:'2018 · The unfair shortlist', b:['Reuters reported that Amazon tested an experimental hiring system that disadvantaged some references to women.','It reflected patterns in its training data.','It was an internal experiment, not a current hiring system.']},
+  {h:'2024 · The fake voice', b:['Before New Hampshire\'s primary, voters got calls with an AI imitation of President Biden\'s voice.','The FCC imposed a $6 million fine; a jury later acquitted the consultant in a separate criminal case.','Different laws, different standards. Neither result proves the recording was real.']},
+  {h:'The verification habit', b:['Claim: what exactly is being said?','Independent source: check it somewhere you reach on your own.','Evidence, then revise what you believe.']}
+];
+$('cards').innerHTML = CARDS.map((c,i) => `<button type="button" class="cc" data-card="${i}"><span class="label">Card ${i+1} of ${CARDS.length}</span><h3>${esc(c.h)}</h3><ul>${c.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><span class="open">Open large ›</span></button>`).join('');
+
+const sortOpts = R.ai.sort.options;
+const BODY = {
+  read: () => `<div class="serif">${ch.slice(0,2).map(c => `<h3 class="sh">${esc(c.title)}</h3>${c.paragraphs.map(p=>`<p>${esc(strip(p))}</p>`).join('')}`).join('')}</div>
+    <div class="box"><span class="label">Key terms</span><div class="terms"><span>hallucination</span><span>corroboration</span><span>bias</span><span>deepfake</span><span>independent source</span></div></div>
+    ${qbox(1)}${qbox(2)}
+    <p class="sample">Reading text is the real AI3 chapter text, shortened to two sections for the mockup.</p>`,
+  watch: () => `<div class="clips">${clips.map(v => `<div class="clip"><div class="thumb"><span class="play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><small>Opens in a new tab</small></div>
+    <div class="cb"><p class="label">${esc(v.source)}${v.date?' · '+esc(fmt(v.date)):''}</p><h4>${esc(v.title)}</h4><p class="pr">${esc(v.prompt)}</p>
+    <a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">Open the clip ›</a></div></div>`).join('')}</div>
+    ${qbox(6)}<p class="sample">Both clips and their guiding questions are the ones already in AI3.</p>`,
+  source: () => `<div class="srcs">${R.ai.ms.sourceCards.slice(0,2).map(c => `<div class="src"><p class="label">Claim ${esc(c.id.toUpperCase())}</p><h4>${esc(c.claim)}</h4>
+      <p>${esc(c.title)} · ${esc(c.author)} · ${esc(c.date)}</p><blockquote>“${esc(c.excerpt)}”</blockquote>
+      <a href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">Open the original ›</a></div>`).join('')}
+      ${R.ai.sources.slice(2,4).map(s => `<div class="src"><p class="label">${esc(s.note)}</p><h4>${esc(s.name)}</h4><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Open the original ›</a></div>`).join('')}</div>
+    ${qbox(3)}${qbox(4)}${qbox(7)}
+    <p class="sample">Claim cards, excerpts and sources are AI3's real Source Lab material.</p>`,
+  call: () => `<p class="serif" style="font-size:17px">${esc(R.ai.sort.prompt)}</p>
+    ${R.ai.sort.items.map(([p],i) => `<div class="case"><p>${esc(p)}</p><div class="opts" data-i="${i}">${sortOpts.map(o=>`<button type="button" aria-pressed="${SORTED[i]===o}">${esc(o)}</button>`).join('')}</div><p class="fb" id="fb${i}" aria-live="polite"></p></div>`).join('')}
+    ${qbox(5)}
+    <div class="box red"><span class="label">MagicSchool · today's chatbot</span>
+      <p style="font:700 18px var(--display);margin:4px 0 8px">${esc(R.ai.ms.name)}</p>
+      <ol><li>Open today's AI3 assignment in Canvas and follow its MagicSchool link.</li><li>Choose ${esc(R.ai.ms.name)} and type <b>${esc(R.ai.ms.starter)}</b>.</li><li>When it sends you back, answer here. The chat is not your submission; your answers on this page are.</li></ol>
+      <div class="row" style="margin-top:12px"><button type="button" class="btn solid" id="msBuild">Build my MagicSchool message</button></div>
+      <p class="fb" id="msStatus" role="status"></p>
+      <details id="msDet"><summary>View or copy the prepared message</summary><textarea id="msPrev" readonly aria-label="Prepared message for MagicSchool"></textarea></details>
+    </div>
+    <p class="warn">Never type your full name, address, or anything private. Your teacher can read this chat.</p>
+    <p class="sample">The chatbot, its START word and the sort come from AI3. "Build my message" copies your sort and Question 5 into one message, as BeHistorical's AI Coach button does.</p>`,
+  check: () => `<div class="box"><span class="label">Constructed classroom example, not a real event</span><p class="serif" style="font-size:16px;margin-top:4px">${esc(R.ai.ms.scenario.replace(/^CONSTRUCTED CLASSROOM EXAMPLE - not a real event:\s*/,''))}</p></div>
+    ${qbox(8)}
+    <div class="qa"><span class="ql">How well do you understand today's topic?</span><div class="scale">${['1 Lost','2 Shaky','3 Getting it','4 Solid','5 Could teach it'].map(w=>`<button type="button" aria-pressed="${CONF===w}">${w}</button>`).join('')}</div></div>
+    <a class="btn" href="#save" data-close>Go to Save your work ›</a>`
+};
+
+const dlg = $('dlg');
+function openMod(k){
+  const m = M[k]; if (!m || m.off) return;
+  if (k === 'deck') { openCard(0); return; }
+  $('dlgIcon').innerHTML = ic(k);
+  $('dlgTitle').innerHTML = `<span class="label">Module ${NUM[k]} · AI3</span>${esc(m.n)}`;
+  $('dlgBody').innerHTML = BODY[k]();
+  if (!dlg.open) dlg.showModal();
+  dlg.scrollTop = 0;
+}
+$('mods').addEventListener('click', e => { const b = e.target.closest('[data-mod]'); if (b) openMod(b.dataset.mod); });
+$('dlgClose').onclick = () => dlg.close();
+dlg.addEventListener('input', e => { const q = e.target.dataset.q; if (q) { ANS[q] = e.target.value; prog(); } });
+dlg.addEventListener('click', async e => {
+  if (e.target === dlg) { dlg.close(); return; }
+  if (e.target.closest('[data-close]')) { dlg.close(); return; }
+  const ob = e.target.closest('.opts button');
+  if (ob) { const box = ob.parentElement, i = +box.dataset.i; [...box.children].forEach(x=>x.setAttribute('aria-pressed', x===ob)); SORTED[i] = ob.textContent;
+    const [, ans, why] = R.ai.sort.items[i]; const ok = ob.textContent === ans; const fb = $('fb'+i);
+    fb.textContent = ok ? 'Right. ' + why : 'Not quite. Ask: did someone mean to deceive, or did the pattern come from the data?'; fb.className = 'fb' + (ok?' ok':''); }
+  const sb = e.target.closest('.scale button');
+  if (sb) { [...sb.parentElement.children].forEach(x=>x.setAttribute('aria-pressed', x===sb)); CONF = sb.textContent; }
+  if (e.target.id === 'msBuild') {
+    const msg = `I am working on AI3, When AI Gets it Wrong.\nMy sort:\n${R.ai.sort.items.map(([p],i)=>`- ${p}: ${SORTED[i]||'not sorted yet'}`).join('\n')}\nMy draft for Question 5: ${ANS[5]||'(not written yet)'}\nAsk me one question that tests whether I can tell these three risks apart.`;
+    $('msPrev').value = msg; $('msDet').open = true;
+    try { await navigator.clipboard.writeText(msg); $('msStatus').textContent = 'Copied. Paste it into MagicSchool after you type START.'; }
+    catch { $('msStatus').textContent = 'Copy it from the box below, then paste it into MagicSchool.'; }
+  }
+});
+
+/* projector concept cards */
+const proj = $('proj'); let ci = 0;
+$('pjDots').innerHTML = CARDS.map(()=>'<i></i>').join('');
+function showCard(i){ ci = Math.max(0, Math.min(CARDS.length-1, i)); const c = CARDS[ci];
+  $('pjBody').innerHTML = `<p class="label">Card ${ci+1} of ${CARDS.length}</p><h3>${esc(c.h)}</h3><ul>${c.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+  $('pjCount').textContent = 'Arrow keys move between cards'; [...$('pjDots').children].forEach((d,j)=>d.classList.toggle('on', j===ci)); }
+function openCard(i){ showCard(i); if (!proj.open) proj.showModal(); }
+$('cards').addEventListener('click', e => { const b = e.target.closest('[data-card]'); if (b) openCard(+b.dataset.card); });
+$('pjPrev').onclick = () => showCard(ci-1); $('pjNext').onclick = () => showCard(ci+1);
+$('pjClose').onclick = () => proj.close();
+proj.addEventListener('click', e => { if (e.target === proj) proj.close(); });
+proj.addEventListener('keydown', e => { if (e.key==='ArrowRight'){e.preventDefault();showCard(ci+1)} if (e.key==='ArrowLeft'){e.preventDefault();showCard(ci-1)} });
+proj.addEventListener('close', () => { if (location.hash==='#deck') history.replaceState(null,'','#topic'); });
+
+/* save your work */
+let gathered = '';
+$('gatherBtn').onclick = () => {
+  const lines = ['AI3 · When AI Gets it Wrong', ''];
+  for (let i = 1; i <= 8; i++) lines.push(`Question ${i}: ${strip(Q[i-1])}`, `My answer: ${(ANS[i]||'').trim() || '(blank)'}`, '');
+  lines.push(`Sort: ${R.ai.sort.items.map(([p],i)=>`${p} = ${SORTED[i]||'not sorted'}`).join('; ')}`, `Confidence: ${CONF || 'not chosen'}`);
+  gathered = lines.join('\n'); $('out').textContent = gathered;
+};
+$('copyBtn').onclick = async () => { if (!gathered) $('gatherBtn').click();
+  try { await navigator.clipboard.writeText(gathered); $('out').textContent = 'Copied. Paste into Canvas Text Entry.\n\n' + gathered; }
+  catch { $('out').focus(); } };
+
+/* ---------- iran ---------- */
+$('irQ').textContent = R.ir.q;
+const ERA = [[2026,2026],[2024,2026],[1953,1979],[1980,1988],[1957,2018],[2023,2026],[2026,2026],[2026,2026]];
+const BACK = [false,false,true,true,true,false,false,false];
+const LO = 1950, HI = 2026, pct = y => ((y-LO)/(HI-LO))*100;
+$('tl').innerHTML = `<div class="tlscale"><span>Teaching order</span><div class="yrs">${[1950,1960,1970,1980,1990,2000,2010,2020].map(y=>`<span style="left:${pct(y)}%">${y}</span>`).join('')}</div></div>`
+ + R.ir.topics.map((t,i) => { const [a,b] = ERA[i]; const l = pct(a), w = Math.max(pct(b)-l, 1.6); const flip = l > 70;
+   return `<div class="tlrow"><div class="nm">${i+1}. ${esc(strip(t.title))}<small>${esc(strip(t.subtitle))}</small></div>
+   <div class="track"><span class="bar2${BACK[i]?' back':''}${flip?' flip':''}" style="left:${flip?Math.min(l,98.4):l}%;width:${w}%"><span>${a===b?a:a+'–'+b}</span></span></div></div>`; }).join('')
+ + `<div class="legendline"><span><i></i>At the headline: now</span><span><i class="r"></i>Trace It Back: a trip into the past</span></div>`;
+$('chain').innerHTML = [
+  ['1953','A coup the U.S. helped organize','Topic 3'],
+  ['1979','A revolution and a hostage crisis','Topic 3'],
+  ['2015–2018','A nuclear deal, then U.S. withdrawal','Topic 5'],
+  ['2026','The war on today\'s front page','Topics 1 and 8']
+].map(([y,s,t]) => `<div><b>${y}</b><p>${esc(s)}</p><p class="sample" style="margin-top:6px">${t}</p></div>`).join('');
+const IRM = [['watch','read','deck','check'],['watch','read','deck','check'],['trace','read','watch','source','check'],['trace','read','watch','source','check'],['trace','read','watch','source','call','check'],['trace','read','watch','source','check'],['read','watch','call','check'],['trace','call','check']];
+$('irTopics').innerHTML = R.ir.topics.map((t,i) => `<article class="topic"><div class="top"><span class="label">Topic ${i+1}</span><span class="muted" style="font:600 13px var(--ui)">${esc(strip(t.subtitle))}</span></div>
+  <h3>${esc(strip(t.title))}</h3><p class="q">${esc(strip(t.overview))}</p>${fixed(IRM[i])}
+  <p class="after">After lunch: <b>${i===4||i===7?'The Desk, Lead Mode':'CNN 10 and The Desk'}</b></p></article>`).join('');
+
+/* ---------- router ---------- */
+const SCREENS = {home:'home', unit:'unit', topic:'topic', deck:'topic', iran:'iran'};
+const ANCHORS = ['modules','concepts','save'];
+function route(){
+  const h = location.hash.slice(1);
+  if (ANCHORS.includes(h)) { if (dlg.open) dlg.close(); if (!$('s-topic').classList.contains('on')) { $('s-topic').classList.add('on'); } $(h).scrollIntoView(); return; }
+  const key = SCREENS[h] ? h : 'home'; const sc = SCREENS[key];
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.dataset.screen === sc));
+  document.querySelectorAll('.tabs a').forEach(a => { if (a.getAttribute('href') === '#'+key) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+  document.querySelectorAll('.site nav a').forEach(a => a.classList.toggle('on', (sc==='home'&&a.dataset.nav==='home') || (sc!=='home'&&a.dataset.nav==='units')));
+  $('wire').classList.toggle('on', sc === 'home');
+  if (dlg.open) dlg.close();
+  if (key === 'deck') openCard(0); else if (proj.open) proj.close();
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange', route); route();
+
+const nb = $('notesBtn');
+nb.onclick = () => { const on = document.body.classList.toggle('notes'); nb.setAttribute('aria-pressed', on); };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+# BeCurrent Revamp: Build Plan
+
+Written 2026-12-16, after three rounds of review on the planning mockup
+(`docs/revamp/mockup.html`, also kept as a private claude.ai artifact). Nothing in this
+plan has been built yet. The live site is unchanged.
+
+## In one paragraph
+
+Every unit moves into one shared layout, the BeHistorical framework in BeCurrent's red
+and black: **Course → Unit → Topic (one class day) → seven numbered modules.** The work
+is done in seven phases. The first two build the shared parts on a working branch and
+put nothing in front of students. The AI unit is then converted first as the pilot,
+because it has finished and no class depends on it this week. After that come
+Midterms, the spring's first new unit, Iran and Ukraine, and finally Social Media.
+Each unit switches over on its own, between units and never mid-topic, at the **same
+web addresses** and with the **same saved-answer keys**, so Canvas links keep working
+and no student loses work that is already typed.
+
+## Decisions already made (Jeff, 2026-12-16)
+
+| Decision | What it means for the build |
+|---|---|
+| One layout for every unit | One topic-page renderer and one unit-hub renderer replace the five separate systems |
+| Fonts follow BeHistorical | Cinzel for names and titles; **Cormorant Garamond bold capitals, widely spaced** for small headings ("Today in class · Monday, November 23", "Module 03"); Libre Baskerville for reading; Montserrat for buttons and controls. Colours stay red and black |
+| Daily headline stays on the front page and the TODAY board | The front door keeps the lead story and the Current Wire ticker, fed by the existing `assets/data/daily-news.js` refresh |
+| Content Delivery works the BeHistorical way | **Concept cards** on the topic page, each opening large for the projector, with arrow keys between them. No separate Google Slides or Canva file |
+| Questions live inside their modules | Each question keeps its existing number and saved-answer ID |
+| One Gather All My Work panel | It replaces the old "File to Canvas" step and uses the existing Canvas record format, unchanged |
+| MagicSchool sits inside the module that uses it | The link stays **in Canvas only**, never on the site. A "Build my MagicSchool message" button copies the student's own work to paste into the chat |
+| A fixed set of seven modules, always in the same order | Unused modules show dimmed as "Not used today", as BeHistorical does with its ten |
+| Watch stays its own module | Clips carry more of the lesson in BeCurrent than in BeHistorical |
+| Iran and Ukraine are rebuilt in the new layout | Plus a Reverse History timeline on the unit page and the Trace It Back module |
+
+### The seven modules
+
+| # | Module | Holds | Delivered as |
+|---|---|---|---|
+| 01 | The Read | A short reading, key terms, its questions | Pop-out window |
+| 02 | Watch | Usually two clips, each with a guiding question, opening in a new tab | Pop-out window |
+| 03 | Content Delivery | The concept cards the teacher projects | Jump to the concept-card section; each card opens large |
+| 04 | Source Lab | Original documents and reporting, with Sourcing questions | Pop-out window |
+| 05 | Trace It Back | One link of the Reverse History chain | Pop-out window (Reverse History units) |
+| 06 | Make the Call | A sort, a judgment or a scenario; MagicSchool when used | Pop-out window |
+| 07 | Checkpoint | The closing question and the confidence scale (`1 Lost` to `5 Could teach it`) | Pop-out window |
+
+## Still open (small, and none of them blocks Phase 1)
+
+1. **"Topic 3" or "Day 3"?** The docs say "topic" is the word (`docs/claude/units-and-topics.md`).
+   The plan assumes "Topic" unless Jeff says otherwise.
+2. **Finished units on the front door:** keep them all, or move them to an "Earlier units"
+   shelf as the list grows?
+3. **When does the spring semester start, and what is its first unit?** This sets the
+   deadline for Phases 1 to 3 and decides which unit is built natively in Phase 5.
+4. **Week 01 (News Literacy orientation):** convert it, or leave it as it is? Its pages
+   are pinned byte-for-byte by a reproducibility test, so converting it is deliberate
+   extra work. The plan assumes it stays as it is, linked from the front door like any unit.
+
+## The rules every phase keeps
+
+These come from `CLAUDE.md` and `docs/claude/`. The revamp changes none of them.
+
+- **Nothing leaves the device.** No `fetch()`, form action or `XMLHttpRequest` on a
+  student page. Work reaches the teacher only by the student's paste into Canvas.
+- **One writer of the record grammar:** `scripts/lib/canvas-record-block.js`. The new
+  Gather panel requires it; it never copies it.
+- **Same keys, same IDs.** Saved answers live under the existing prefixes
+  (`bcv2-video-first-<lesson>-` for AI and Midterms, `bcv2-iran-<topic>-`,
+  `bcv2-ukraine-<topic>-`, `becurrent-brief-<key>` for Social Media briefs). The new
+  renderer reads the prefix and response IDs from the content file and never invents new ones.
+- **Same addresses.** Canvas assignments already link to `ai/block-02.html`,
+  `iran/topic-05-nuclear.html` and so on. New pages are written to the same file paths.
+- **Generated files are never hand-edited.** Every new page comes from a content file
+  through a builder with a `--check` mode, and the check runs in `npm test`.
+- **Nobody speaks to the room, no minute counts, no fabricated reporting, no AP framing,
+  the Social Media film is never named, and Midterms never uses Crash Course Government.**
+- **Modals open and close only through `bcOpenModal` / `bcCloseModal`.**
+- **No pull requests.** Work on a branch, wait for Validate to pass, fast-forward `main`.
+  What is on `main` is what students have.
+- **The gate stays "hard on plumbing, silent on pedagogy."** The seven-module layout is
+  built into the renderer as its default, the way BeHistorical builds its ten.
+  `validate.js` does **not** start enforcing a module count. It does enforce the plumbing
+  that comes with the new layout (see Phase 1).
+
+---
+
+## Phase 1: The shared foundation
+
+**Students see:** nothing. All of it stays on a working branch.
+
+1. **Self-host Cormorant Garamond 700.** Add the `woff2` file and its OFL licence to
+   `assets/fonts/`, beside Cinzel. Add a `--label` token to
+   `assets/css/becurrent-brand.css` (the only file that defines tokens). Colours do not
+   change, so the contrast table needs no rerun.
+2. **One content shape for a topic.** Each topic in `scripts/lib/unit-content/<unit>.js`
+   gains a `modules` object keyed by the seven fixed ids: `read`, `watch`, `delivery`,
+   `source`, `trace`, `call`, `checkpoint`. Each module carries its own questions, with
+   their existing response IDs, and an optional `magicSchool` block (name, starter word,
+   steps; never a link or join code). `delivery` holds the concept cards: a title, short
+   bullet points and an optional credited image. Write the shape down in
+   `docs/claude/modules-and-briefs.md`, replacing the old eight-module table.
+3. **One topic-page renderer**, `scripts/lib/topic-page.js`, with one stylesheet,
+   `assets/css/becurrent-topic.css`, and one browser script,
+   `assets/js/becurrent-topic.js`. The page has the same parts as the mockup:
+   - the header with today's question
+   - learning targets and success criteria
+   - the classroom flow
+   - the seven module cards
+   - the concept cards and their projector view
+   - the Save Your Work panel
+4. **One unit-hub renderer**, `scripts/lib/unit-hub-page.js`. It draws the unit question,
+   the path of class days, the topic cards with their seven-module strip, and the
+   toolbox (study guide, key terms, missed a day?). Units with
+   `meta.renderer: 'reverse-history'` also get the timeline and the running chain.
+5. **The Gather panel** collects every question on the page, in module order, through
+   the shared record block. The concept cards and the MagicSchool message builder are
+   not capture channels and gather nothing.
+6. **New checks in the gate** (plumbing only):
+   - every question on a topic page appears in Gather, with no response ID used twice
+   - the page reads the storage prefix that the content file names
+   - each of the seven modules has exactly one delivery mode
+   - no MagicSchool link or `joinCode` appears in any file
+   - the new builder's `--check` reproduces its pages
+   - the Cormorant font file exists and is the only new face
+7. **New browser test**, added to `SUITES` in `scripts/run-tests.js`. It opens every
+   module, types an answer, reloads and finds it there, then gathers and parses the paste
+   with the real parser with no false `EDITED`. It also checks:
+   - the projector arrows move between concept cards
+   - modal focus and the scroll lock work
+   - a dimmed module does nothing when clicked
+   - the page fits a 400px phone screen
+
+   It also runs a **carry-over test**: seed a browser with answers in the old format
+   under the old keys, open the new page, and check that every answer is there.
+
+**Done when:** `npm run test:all -- --strict` passes on the branch with a sample topic
+built from AI3's content, viewable only through `node scripts/serve-local.js`.
+
+## Phase 2: The front door and the hubs
+
+**Students see:** the new front page and unit pages, once Jeff approves them. Topic
+pages are unchanged until each unit's own phase.
+
+1. Rebuild `scripts/lib/publication-home.html` (built by `npm run build:index`) to match
+   the mockup:
+   - today's topic and today's path
+   - the daily headline band and the Current Wire ticker
+   - one card per unit, plus a "next unit" placeholder
+   - the Course → Unit → Topic → Modules strip
+
+   The headline keeps coming from `daily-news.js`. No photo is shown unless the story has
+   one or a captioned file photo.
+2. The TODAY board keeps running the headline. Only its label font changes.
+3. Every unit gets the new hub page at its existing `index.html` address. Topic cards
+   link to the unit's current topic pages until that unit converts.
+
+**Done when:** Jeff has looked at the branch preview and said go. Then fast-forward `main`.
+
+## Phase 3: Pilot, the AI unit
+
+**Why AI first:** its content is the richest and the most recent, it already uses one
+content file (`ai.js`), and with the semester finished no class is mid-unit in it.
+Students reviewing later still find their answers, because the keys
+(`bcv2-video-first-ai-tNN-`) and the addresses (`ai/block-NN.html`) stay the same.
+
+1. Map each AI topic's existing chapters, clips, sources, sorts and eight questions
+   into the seven modules. The mockup's AI3 is the worked example:
+   - Questions 1–2 in The Read
+   - Question 6 in Watch
+   - Questions 3, 4 and 7 in Source Lab
+   - Question 5 in Make the Call, with the Bureau of Suspicious Answers
+   - Question 8 in Checkpoint
+2. Turn each topic's teaching sequence into concept cards. The teacher projector pages
+   in `teacher/` read the same cards, so a lesson is written once.
+3. Lesson plans, Canvas events and the TODAY board keep reading `ai.js`. Rebuild them
+   with their own builders.
+4. Retire `ai-renderer.js` and `assets/css/ai-midnight-ember.css` once nothing uses them.
+
+**Done when:** all six AI topics pass the full gate, Jeff has clicked through them on the
+branch preview, and an old AI answer carried over in the browser test.
+
+## Phase 4: Midterms
+
+Same steps as AI, on `midterms.js` (keys `bcv2-video-first-wp-tNN-`). Keep Topic 1's
+storage and response IDs, never prefill election results, and keep the special pages
+(the ballot, election day, the results day) working. They are Make the Call or Source
+Lab material in the new layout. Retire the Midterms-only renderers as they empty.
+
+## Phase 5: The spring's first unit, built natively
+
+The first unit written straight into the new content shape. This is the real test that
+the layout fits a fresh lesson, not just a converted one. Its dates go into
+`assets/data/announcements-schedule.js` as usual, with Lead Mode Desk days set there in
+advance.
+
+## Phase 6: Iran and Ukraine (Reverse History)
+
+1. **Iran** already has a content file (`iran.js`) with all 30 canonical questions. Its
+   narrative pages are hand-built, and `build-units.js` deliberately refuses to overwrite
+   them. That guard comes out only in this phase, once the new pages reproduce every
+   question in the same `data-group` order and the carry-over test passes on the
+   `bcv2-iran-<topic>-` keys. Each topic's Trace It Back module walks one link of the
+   chain, and the hub gets the timeline (teaching order down, history across).
+2. **Ukraine has no content file yet.** This is the largest single job in the plan:
+   write `scripts/lib/unit-content/ukraine.js` by carrying the hand-built pages' text,
+   clips, sources and questions across, word for word where students have already
+   answered. Then build it like Iran, keeping the `bcv2-ukraine-<topic>-` keys.
+3. Lead Mode stays on Iran's nuclear-bargain and final-synthesis days.
+
+## Phase 7: Social Media, then tidy up
+
+1. **Social Media** answers save through the Brief's capture block
+   (`becurrent-brief-<key>`), inside an iframe. Converting it means the topic page takes
+   over the Brief's questions under the same keys. **Topic 2's film is never named**
+   anywhere a student can read it.
+2. Remove the per-unit stylesheets and scripts that nothing loads any more. The gate's
+   dead-link and reproducibility checks confirm nothing still points at them.
+3. Update `CLAUDE.md` and `docs/claude/` (design system, modules and briefs, units and
+   topics, known gaps) so the next session finds the new layout described, not the old one.
+
+---
+
+## How each unit switches over without losing work
+
+1. Build and test it on the branch. The old pages stay live on `main` throughout.
+2. Switch between units or over a break, never while that unit is being taught.
+3. Before switching, the carry-over test proves that an answer typed in the old page
+   appears in the new page in the same browser.
+4. Fast-forward `main`. The addresses are unchanged, so Canvas links need no edits.
+5. If anything looks wrong, revert that one commit on `main`. The old pages come back
+   and the saved answers are still in the browser, because the keys never changed.
+
+## What Jeff does
+
+- Answer the four small open questions above, the spring start date most of all.
+- Look at each branch preview before it goes live. A short click-through is enough;
+  the tests cover the plumbing.
+- Nothing changes in Canvas: same addresses, same paste format, MagicSchool links still
+  in the assignments.
+
+## Rough size of each phase
+
+| Phase | Size | Risk to student work |
+|---|---|---|
+| 1 Foundation | Large | None: not live |
+| 2 Front door and hubs | Medium | None: no capture on these pages |
+| 3 AI pilot | Medium | Low: unit finished, keys kept |
+| 4 Midterms | Medium | Low: unit finished, keys kept |
+| 5 First spring unit | Medium | None: new keys from day one |
+| 6 Iran and Ukraine | Large (Ukraine content file is most of it) | Medium: hand-built pages, so the carry-over test matters most here |
+| 7 Social Media and tidy-up | Medium | Medium: iframe Briefs to topic page |
+
+If the spring term starts in early January, Phases 1 to 3 fit over winter break, and
+Phase 5 can be the first unit students meet in the new layout.
