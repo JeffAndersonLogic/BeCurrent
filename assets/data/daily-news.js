@@ -2,45 +2,32 @@
 window.BECURRENT_DAILY_NEWS = {
   "reviewed": "2026-12-16",
   "lead": {
-    "category": "World / Diplomacy",
-    "headline": "G20 summit closes near Miami with divisions over Ukraine and AI",
-    "dek": "European leaders criticized Russia’s war in Ukraine after Vladimir Putin joined by video. The summit also highlighted differences over how governments should oversee artificial intelligence.",
-    "source": "Associated Press",
+    "category": "U.S. / National",
+    "headline": "Philanthropist MacKenzie Scott donates $1 billion to Feeding America, her largest publicly disclosed gift",
+    "dek": "The grant is the biggest donation in the nonprofit's history, and the greatest publicly disclosed gift from Scott.",
+    "source": "PBS News",
     "published": "December 15, 2026",
-    "url": "https://apnews.com/article/g20-trump-xi-putin-ai-doral-82bb74d00ac9029900fabd2302971d4e"
+    "url": "https://www.pbs.org/newshour/nation/philanthropist-mackenzie-scott-donates-1-billion-to-feeding-america-her-largest-publicly-disclosed-gift",
+    "image": "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/AP26349692733667-1024x733.jpg",
+    "imageCredit": "Image: PBS News",
+    "imageCreditUrl": "https://www.pbs.org/newshour/nation/philanthropist-mackenzie-scott-donates-1-billion-to-feeding-america-her-largest-publicly-disclosed-gift"
   },
   "wire": [
     {
-      "category": "Indiana / Environment",
-      "headline": "Boone County drainage board backs Prairie Creek wastewater route",
-      "dek": "The board backed Prairie Creek as a possible outlet for treated wastewater from the LEAP district and other utility customers. Lebanon Utilities must still select a site and seek state approval.",
-      "source": "Mirror Indy",
-      "published": "December 15, 2026",
-      "url": "https://mirrorindy.org/eagle-creek-boone-county-board-approves-prairie-creek-leap-district/"
-    },
-    {
-      "category": "U.S. / Sports",
-      "headline": "House passes revised college sports bill",
-      "dek": "The proposal would set national rules for college athlete pay and transfers and limit some coaching buyouts. It goes back to the Senate, which approved a different version in September.",
+      "category": "Science / Environment",
+      "headline": "FDA approves blood test that can look for cancer in healthy people. Here's what to know.",
+      "dek": "Grail Inc.'s Galleri becomes the first test ever cleared by the Food and Drug Administration to screen for dozens of types of cancer with a single blood draw.",
       "source": "CBS News",
       "published": "December 15, 2026",
-      "url": "https://www.cbsnews.com/news/house-passes-protect-college-sports-act/"
+      "url": "https://www.cbsnews.com/news/fda-approves-grail-galleri-cancer-blood-test/"
     },
     {
-      "category": "Science / Space",
-      "headline": "Hubble image shows new stars forming in dense clouds",
-      "dek": "A new image of the Northern Coalsack Nebula shows two clumps of gas and dust where stars are forming, even as nearby bright stars disperse the surrounding cloud.",
-      "source": "NASA",
-      "published": "December 15, 2026",
-      "url": "https://science.nasa.gov/missions/hubble/hubble-reveals-the-darker-side-of-star-formation/"
-    },
-    {
-      "category": "Indiana / Arts",
-      "headline": "Broad Ripple maps out its next public art projects",
-      "dek": "The neighborhood association and Indy Arts Council gathered community input for a plan to guide where public artwork goes and how neighbors help shape it.",
-      "source": "WTHR",
-      "published": "December 15, 2026",
-      "url": "https://www.youtube.com/watch?v=BB-eB6hSMFo"
+      "category": "World / International",
+      "headline": "Russia and Ukraine say they've exchanged 500 prisoners from each side",
+      "dek": "Ukraine and Russia exchanged 500 prisoners of war from each side on Tuesday, in the first stage of what is expected to be the largest such swap of captives in the nearly 5-year-old war.",
+      "source": "NPR",
+      "published": "December 16, 2026",
+      "url": "https://www.npr.org/2026/12/16/nx-s1-6080847/russia-ukraine-prisoner-swap"
     }
   ]
 };
