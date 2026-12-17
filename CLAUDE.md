@@ -33,8 +33,10 @@ When a code comment says "see <section> in CLAUDE.md", the section is in the fil
 - **No minute counts on any student-facing surface.** Timings live in the lesson plan.
 - **Do not name the film** in Social Media Topic 2 anywhere a student can read it.
 - **Privacy.** This repo is public. Never commit student work or a real submission as a
-  fixture. Student writing leaves the device only by the student's own paste into Canvas;
-  no `<form action>`, `fetch()` or `XMLHttpRequest` on a student-facing page.
+  fixture. Student writing leaves the device only by the student's own paste into Canvas,
+  or into the MagicSchool chat through a topic page's "Build my MagicSchool message"
+  button (Jeff, 2026-12-17; plain text, never a Canvas record); no `<form action>`,
+  `fetch()` or `XMLHttpRequest` on a student-facing page.
 - **Midterms:** no Crash Course Government as explanation (Jeff, 2026-10-26); never prefill
   future election winners; preserve saved response IDs.
 
@@ -74,7 +76,7 @@ a generated file fails the push.
 | `scripts/lib/unit-content/<unit>.js` | `node scripts/build-units.js` | unit pages and Briefs |
 | `scripts/lib/unit-content/midterms.js` | `npm run build:midterms` | Midterms pages, teacher OS, projector data |
 | `scripts/lib/publication-home.html` | `npm run build:index` | `index.html` (the front door) |
-| `topic-page.js`, `unit-hub-page.js`, `front-door.js`, a topic's `modules` | `npm run build:topics` | the revamp preview in `preview/` and `home-preview.html` (not live; `docs/revamp/BUILD-PLAN.md`) |
+| `topic-page.js`, `unit-hub-page.js`, `front-door.js`, a topic's `modules`, `scripts/lib/topic-content/` | `npm run build:topics` | the revamp preview in `preview/` and `home-preview.html` (not live; `docs/revamp/BUILD-PLAN.md`) |
 | `assets/data/announcements-schedule.js` | `node scripts/build-announcements.js` | the TODAY board data |
 | unit content (targets, overviews) | `node scripts/build-canvas-events.js` | Canvas paste documents in `docs/canvas/` |
 | unit and Desk content | `node scripts/build-lesson-plans.js` | `docs/lesson-plans/` |

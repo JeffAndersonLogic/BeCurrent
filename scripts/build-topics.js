@@ -32,7 +32,10 @@ const CHECK = process.argv.includes('--check');
 const pad = n => String(n).padStart(2, '0');
 const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-const UNITS = ['ai', 'iran'].map(name => require(`./lib/unit-content/${name}`));
+// Converted units keep their content in unit-content/; units written natively for
+// the new layout live in topic-content/, where the older builders do not look.
+const UNITS = ['ai', 'iran'].map(name => require(`./lib/unit-content/${name}`))
+  .concat(['news-literacy'].map(name => require(`./lib/topic-content/${name}`)));
 
 function previewPath(unit, topic) {
   return `preview/${unit.meta.unitKey}/topic-${pad(topic.n)}.html`;
@@ -48,7 +51,8 @@ function build() {
       files[previewPath(unit, t)] = renderTopicPage(unit, t, { depth: 2, unitHref: 'index.html', preview: true });
       listed.push({ href: `${key}/topic-${pad(t.n)}.html`, title: `${unit.meta.unit}: Topic ${t.n}`, note: t.title });
     });
-    const toolbox = key === 'ai'
+    const toolbox = key === 'news-literacy' ? []
+      : key === 'ai'
       ? [{ href: '../../ai/study-guide.html', title: 'Study guide', note: 'Review every topic before the unit exam.' },
         { href: '../../ai/opening-film.html', title: 'The opening film', note: 'Missed the first day? Start here.' }]
       : [{ href: '../../iran/study-guide.html', title: 'Study guide', note: 'The whole chain, in one place.' }];

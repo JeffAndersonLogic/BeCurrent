@@ -102,6 +102,10 @@ function resolveTopic(unit, topic) {
     const content = topic.modules[def.id] || null;
     if (!content) return Object.assign({}, def, { used: false });
     if (content.magicSchool) {
+      const ms = content.magicSchool === true ? {} : content.magicSchool;
+      (ms.port || []).forEach(n => {
+        if (!(topic.questions || [])[n - 1]) throw new Error(`${where}: the MagicSchool message names question ${n}, which does not exist`);
+      });
       const blob = JSON.stringify(content.magicSchool);
       if (/https?:|joinCode|join\s*code/i.test(blob)) {
         throw new Error(`${where}: the MagicSchool block in ${def.id} carries a link or join code. `
@@ -169,9 +173,14 @@ function sourceBody(topic, m) {
   const c = m.content;
   const cards = c.sourceCards && topic.magicSchool && topic.magicSchool.sourceCards
     ? `<div class="bt-box"><span class="bt-label">Choose claim A or B</span><p>Both passages come from the opening paragraph of the same court record. Read your passage, then open the original if you can. If it will not open, say so in your answer: “provided excerpt only; original not opened.”</p></div><div class="bt-srcs">${topic.magicSchool.sourceCards.map(s => `<article class="bt-src"><span class="bt-label">Claim ${E(String(s.id).toUpperCase())}</span><h3>${E(s.claim)}</h3><p class="bt-meta">${E(s.title)}. ${E(s.author)}. ${E(s.date)}. ${E(s.location)}.</p><blockquote>${E(s.excerpt)}</blockquote><p class="bt-meta"><strong>Vocabulary:</strong> ${E(s.vocabulary)}</p><a class="bt-out" href="${E(s.url)}" target="_blank" rel="noopener noreferrer">Open the original record ↗</a></article>`).join('')}</div>` : '';
+  // Constructed write-ups always say so above them, in the content's own words.
+  const examples = c.examples
+    ? `<div class="bt-box bt-box-red"><span class="bt-label">Constructed teaching examples</span><p>${E(c.examples.note)}</p></div><div class="bt-srcs">${c.examples.items.map(x => `<article class="bt-src"><span class="bt-label">${E(x.name)}</span><h3>${E(x.headline)}</h3><blockquote>${E(x.lede)}</blockquote></article>`).join('')}</div>` : '';
+  const steps = c.steps
+    ? `<div class="bt-box"><span class="bt-label">${E(c.steps.label)}</span><ol>${c.steps.items.map(x => `<li>${E(x)}</li>`).join('')}</ol></div>` : '';
   const list = c.sources && (topic.sources || []).length
     ? `<details class="bt-box"><summary>All of today's sources</summary><ul>${topic.sources.map(s => `<li><a href="${E(s.url)}" target="_blank" rel="noopener noreferrer">${E(s.name)} ↗</a> ${E(s.note)}</li>`).join('')}</ul></details>` : '';
-  return paragraphs(topic, c.chapters) + cards + list + questionsOf(m);
+  return paragraphs(topic, c.chapters) + examples + steps + cards + list + questionsOf(m);
 }
 
 function sortBlock(topic) {
@@ -189,8 +198,17 @@ function magicSchoolBlock(topic, block) {
   const steps = (ms.steps || []).map(s => E(s)
     .replace(/\{name\}/g, `<strong>${E(ms.name)}</strong>`)
     .replace(/\{starter\}/g, `<strong>${E(ms.starter || 'START')}</strong>`));
+  // Build my MagicSchool message (Jeff, 2026-12-17): copies the student's own
+  // answers as plain text, for the student to paste into the chat. It is the one
+  // route besides the Canvas paste, it is never a Canvas record (no footer, no
+  // response IDs), and nothing is sent: the student pastes it or does not.
+  // `port` names the questions it carries; by default, every question on the page.
+  const all = topic._questions || [];
+  const port = ms.port ? all.filter(q => ms.port.includes(q.n)) : all;
+  const button = port.length
+    ? `<div class="bt-msg"><button type="button" class="bt-btn" data-ms-build data-ms-slots="${E(port.map(q => q.slot).join(' '))}" data-ms-starter="${E(ms.starter || '')}">Build my MagicSchool message</button><p class="bt-meta">It copies your answers so far, starting with ${E(ms.starter || 'your starter')}. Read it before you paste, and take out anything private.</p><p class="bt-status" data-ms-status role="status" aria-live="polite"></p><label class="bt-label" for="ms-message" data-ms-label hidden>Your MagicSchool message</label><textarea class="bt-out-box" id="ms-message" data-ms-preview readonly hidden></textarea></div>` : '';
   // The room link is never on this page: it is in the Canvas assignment only.
-  return `<div class="bt-box bt-ms"><span class="bt-label">MagicSchool · link in today's Canvas assignment</span><h3 class="bt-sh">${E(ms.name)}</h3><ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>${topic.privacy ? `<p class="bt-meta">${E(topic.privacy)}</p>` : ''}</div>`;
+  return `<div class="bt-box bt-ms"><span class="bt-label">MagicSchool · link in today's Canvas assignment</span><h3 class="bt-sh">${E(ms.name)}</h3><ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>${button}${topic.privacy ? `<p class="bt-meta">${E(topic.privacy)}</p>` : ''}</div>`;
 }
 
 function callBody(topic, m) {
@@ -253,7 +271,7 @@ function renderTopicPage(unit, topic, opts) {
   const { modules, questions } = resolveTopic(unit, topic);
   const cap = topic.capture;
   const delivery = modules.find(m => m.id === 'delivery');
-  const pageTopic = Object.assign({}, topic, { privacy: unit.meta.privacy });
+  const pageTopic = Object.assign({}, topic, { privacy: unit.meta.privacy, _questions: questions });
   const used = modules.filter(m => m.used && m.delivery === 'modal');
   const sortPrompt = topic.sort ? topic.sort.prompt : '';
   const targets = (topic.learningTargets || []).map((t, i) => {

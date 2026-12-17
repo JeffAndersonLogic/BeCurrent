@@ -505,7 +505,7 @@ module.exports = {
           "magicSchool": {
             "steps": [
               "Open today's assignment in Canvas and follow its MagicSchool link.",
-              "Choose {name} and type {starter}.",
+              "Choose {name}. Type {starter}, or use Build my MagicSchool message below to paste your answers so far (it starts with {starter}).",
               "Come back to this page to write your answers in your own words. The chat is not your submission."
             ]
           },

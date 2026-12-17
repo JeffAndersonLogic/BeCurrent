@@ -33,7 +33,8 @@ section is here. -->
   surfaces, one grammar" in `docs/CANVAS-CAPTURE.md`.
 - `node scripts/build-topics.js` (`npm run build:topics`), build the revamp's preview
   pages into `preview/`: one topic page for every topic in a unit content file that
-  carries a `modules` map, plus preview hubs for AI and Iran, plus `home-preview.html`
+  carries a `modules` map (and every topic in `scripts/lib/topic-content/`, units written
+  natively for the new layout), plus preview hubs for AI and Iran, plus `home-preview.html`
   (the new front door, at the root so its relative paths match `index.html`). `--check` fails on drift or
   on a stale preview page, and `scripts/test/topic-page.test.js` runs it in the offline
   suite. Open them through `node scripts/serve-local.js` at `/preview/`. Nothing links

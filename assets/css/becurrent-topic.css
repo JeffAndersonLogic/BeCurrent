@@ -146,6 +146,9 @@ a.bt-mod:hover,button.bt-mod:hover{transform:translateY(-2px);box-shadow:var(--s
 .bt select{min-height:44px;font:600 15px var(--ui);padding:6px 10px;border-radius:10px;border:1.5px solid var(--paper-line);background:var(--clean-paper);color:var(--ink)}
 .bt-fb{font:600 14px var(--ui);color:var(--ink-soft)}
 .bt-ms{border:1.5px dashed var(--signal-deep);background:transparent}
+.bt-msg{display:grid;gap:8px;margin:12px 0 8px}
+.bt-msg .bt-btn{justify-self:start}
+.bt-ms .bt-out-box{min-height:10rem;width:100%}
 .bt-conf{display:grid;gap:8px}
 .bt-scale{display:flex;flex-wrap:wrap;gap:8px}
 .bt-scale button{min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--paper-line);background:var(--clean-paper);font:600 14px var(--ui)}

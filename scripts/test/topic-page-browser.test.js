@@ -35,7 +35,8 @@ const PAGE = '/preview/ai/topic-03.html';
   page.setDefaultTimeout(8000);
   await page.addInitScript(() => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
-      write: async items => { window.__copied = await (await items[0].getType('text/plain')).text(); }
+      write: async items => { window.__copied = await (await items[0].getType('text/plain')).text(); },
+      writeText: async text => { window.__msCopied = text; }
     } });
   });
   const wheelLocked = async () => {
@@ -142,6 +143,20 @@ const PAGE = '/preview/ai/topic-03.html';
     const fresh = CORE.parseSubmission(await page.inputValue('#copy-preview'), 'test_student_text.txt');
     assert.deepStrictEqual(fresh.exceptions, []);
 
+    // 5b. Build my MagicSchool message: the student's own answers as plain text,
+    // starting with the bot's starter word, never a Canvas record.
+    await page.click('[data-open="mod-call"]');
+    await page.click('[data-ms-build]');
+    await page.waitForFunction(() => typeof window.__msCopied === 'string');
+    const msg = await page.evaluate(() => window.__msCopied);
+    assert(msg.startsWith(ai3.magicSchool.starter + '\n'), 'the message starts with the starter word');
+    assert(msg.includes('Question 5: ') && msg.includes('My answer: Answer 5, typed in its module.'), 'answers are in the message');
+    assert(msg.includes('My answer: Changed after gathering.'), 'the message uses the latest answer');
+    assert(!/#BHV|ai-q\d|Confidence:/.test(msg), 'no record footer, response ID or confidence in the message');
+    assert.strictEqual(await page.inputValue('#ms-message'), msg, 'the same text is shown for manual copy');
+    assert.match(await page.textContent('[data-ms-status]'), /Copied/);
+    await page.click('[data-close="mod-call"]');
+
     // 6. Phone width.
     await page.setViewportSize({ width: 400, height: 850 });
     await page.reload();
@@ -155,6 +170,44 @@ const PAGE = '/preview/ai/topic-03.html';
     assert((await page.locator('.bh-bar').count()) >= 5, 'the Iran hub draws its timeline');
     await page.goto(root + '/preview/ai/index.html');
     assert.strictEqual(await page.locator('a[href="topic-03.html"]').count(), 1, 'the AI hub links the converted topic');
+
+    // 6b. News Literacy, the first unit written natively: answer everything, gather,
+    // parse. New keys, no MagicSchool block, Watch and Trace It Back dimmed.
+    const nl = require('../lib/topic-content/news-literacy').topics[0];
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(root + '/preview/news-literacy/topic-01.html');
+    assert.strictEqual(await page.getAttribute('body', 'data-prefix'), 'bcv2-news-literacy-t01-');
+    assert.strictEqual(await page.locator('[data-ms-build]').count(), 0, 'no MagicSchool block without a bot');
+    assert.strictEqual(await page.locator('.bt-mod.bt-off').count(), 2, 'Watch and Trace It Back are dimmed');
+    await page.click('[data-open="mod-source"]');
+    assert.match(await page.textContent('#mod-source'), /constructed teaching examples, not real articles/, 'the constructed write-ups say so');
+    await page.click('[data-close="mod-source"]');
+    for (let q = 1; q <= nl.questions.length; q++) {
+      const panel = await page.evaluate(n => document.getElementById('nl-q' + n).closest('[data-module-panel]').id, q);
+      await page.click(`[data-open="${panel}"]`);
+      await page.fill('#nl-q' + q, `News Literacy answer ${q}.`);
+      await page.click(`[data-close="${panel}"]`);
+    }
+    await page.click('[data-open="mod-call"]');
+    for (let i = 0; i < nl.sort.items.length; i++) await page.selectOption('#sort-' + (i + 1), nl.sort.items[i][1]);
+    await page.click('#check-sort');
+    assert.match(await page.textContent('#sort-status'), /6 of 6 correct/);
+    await page.click('[data-close="mod-call"]');
+    await page.click('[data-open="mod-checkpoint"]');
+    await page.click('[data-conf="3"]');
+    await page.click('[data-close="mod-checkpoint"]');
+    await page.evaluate(() => { window.__copied = undefined; });
+    await page.click('#gather-work');
+    await page.waitForFunction(() => typeof window.__copied === 'string');
+    const nlParsed = CORE.parseSubmission(await page.inputValue('#copy-preview'), 'test_student_text.txt');
+    assert.deepStrictEqual(nlParsed.exceptions, [], 'News Literacy: no exceptions: ' + JSON.stringify(nlParsed.exceptions));
+    assert.deepStrictEqual(nlParsed.responses.map(r => r.slotId),
+      ['nl-q1', 'nl-q2', 'nl-q3', 'nl-q4', 'nl-q5', 'nl-claim-sort', 'nl-q6', 'nl-q7', 'nl-q8'], 'News Literacy records in module order');
+    assert.strictEqual(nlParsed.responses[8].confidence, '3', 'News Literacy confidence reaches the footer');
+    await page.setViewportSize({ width: 400, height: 850 });
+    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'News Literacy fits 400px');
+    await page.goto(root + '/preview/news-literacy/index.html');
+    assert.strictEqual(await page.locator('a[href="topic-01.html"]').count(), 1, 'the News Literacy hub links its topic');
 
     // 7. The front door preview: today's class comes from the schedule, on the
     // school's date; a day without class says so; the headline is filled.

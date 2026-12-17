@@ -349,6 +349,46 @@
       } else done(false);
     } catch (_) { done(false); }
   });
+  // ── MagicSchool message ────────────────────────────────────────────────────
+  //
+  // Jeff, 2026-12-17: the student's own answers may go to the MagicSchool chat by
+  // the student's own paste, the one route besides Canvas. This builds plain text
+  // only: the starter word, the topic, and each answered question with its prompt.
+  // It is never a Canvas record (no footer, no response IDs, no confidence), and it
+  // sends nothing: it copies, and the student decides whether to paste.
+  function magicSchoolMessage(btn) {
+    var parts = [];
+    (btn.dataset.msSlots || '').split(' ').forEach(function (slot) {
+      var el = slot && document.querySelector('[data-capture="text"][data-slot="' + slot + '"]');
+      if (el && el.value.trim()) parts.push(el.dataset.label + ': ' + el.dataset.prompt + '\nMy answer: ' + el.value.trim());
+    });
+    if (!parts.length) return '';
+    var head = (btn.dataset.msStarter ? btn.dataset.msStarter + '\n\n' : '')
+      + 'My work so far on ' + body.dataset.gatherHeading + ': ' + body.dataset.topicTitle;
+    return head + '\n\n' + parts.join('\n\n');
+  }
+  all('[data-ms-build]').forEach(function (btn) {
+    var box = btn.closest('.bt-msg');
+    var status = box.querySelector('[data-ms-status]');
+    var preview = box.querySelector('[data-ms-preview]');
+    var label = box.querySelector('[data-ms-label]');
+    btn.addEventListener('click', function () {
+      var text = magicSchoolMessage(btn);
+      if (!text) { status.textContent = 'Answer at least one question on this page first. The message is built from your own answers.'; return; }
+      preview.value = text; preview.hidden = false; label.hidden = false;
+      var done = function (copied) {
+        status.textContent = copied
+          ? 'Copied. Paste it into the MagicSchool chat as your first message. Your Canvas submission is still Gather All My Work.'
+          : 'Copying is blocked here. Select the message below, copy it, then paste it into the chat.';
+        if (!copied) { preview.focus(); preview.select(); }
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+        else done(false);
+      } catch (_) { done(false); }
+    });
+  });
+
   var selectBtn = byId('select-work');
   if (selectBtn) selectBtn.addEventListener('click', function () {
     freshPreview();

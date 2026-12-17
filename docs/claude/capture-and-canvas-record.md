@@ -114,3 +114,12 @@ This repo is **public**, because GitHub Pages serves it. Therefore:
   an `XMLHttpRequest` on any student-facing page.
 - The AI coach is not a capture channel and never has been. It builds a prompt the
   student pastes; nothing reaches the teacher through it.
+- **Build my MagicSchool message** (Jeff, 2026-12-17). On a revamp topic page
+  (`scripts/lib/topic-page.js`, `assets/js/becurrent-topic.js`) a MagicSchool block
+  carries a button that copies the student's own answers, as plain text starting with
+  the bot's starter word, for the student to paste into the chat. It is the one route
+  besides the Canvas paste. It sends nothing, and it is never a Canvas record: no
+  footer, no manifest, no response IDs, no confidence. `validate.js` fails if
+  `magicSchoolMessage` reaches for any of them. A block's `port` list limits which
+  questions it carries; by default, every question on the page. The room link stays in
+  Canvas only.

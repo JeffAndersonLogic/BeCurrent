@@ -24,8 +24,10 @@ const run = spawnSync(process.execPath, ['scripts/build-topics.js', '--check'], 
 ok(run.status === 0, 'build-topics.js --check failed:\n' + run.stdout + run.stderr);
 
 // 2. Every topic with a module map, in every unit.
-const unitDir = path.join(ROOT, 'scripts/lib/unit-content');
-const units = fs.readdirSync(unitDir).filter(f => f.endsWith('.js')).map(f => require(path.join(unitDir, f)));
+const units = ['scripts/lib/unit-content', 'scripts/lib/topic-content'].flatMap(rel => {
+  const dir = path.join(ROOT, rel);
+  return fs.readdirSync(dir).filter(f => f.endsWith('.js')).map(f => require(path.join(dir, f)));
+});
 let pages = 0;
 units.forEach(unit => unit.topics.filter(t => t.modules).forEach(topic => {
   pages++;

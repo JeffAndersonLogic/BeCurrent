@@ -172,7 +172,13 @@ if (topicJsSrc) {
   // One writer of the record grammar: the topic page calls it, never copies it.
   assert(!/#BHV\|/.test(topicJsSrc) && /bcRecordManifest\(/.test(topicJsSrc), TOPIC_JS,
     'the topic page must build its Canvas footer with bcRecordManifest from video-first-record.js, never write #BHV itself');
-  done('topic page: guarded open/close, tab trap, record grammar used not copied');
+  // The MagicSchool message (Jeff, 2026-12-17) is the student's own paste into the
+  // chat: plain text, never a Canvas record. A footer or response ID in it would
+  // make a second writer of the record grammar.
+  const msFn = (topicJsSrc.match(/function magicSchoolMessage\([\s\S]*?\n  \}\n/) || [''])[0];
+  assert(msFn && !/bcRecordManifest|bcRecordFooterHtml|dataset\.slot\b|#BHV/.test(msFn), TOPIC_JS,
+    'magicSchoolMessage must build plain text only: no record footer, no manifest, no response IDs');
+  done('topic page: guarded open/close, tab trap, record grammar used not copied, MagicSchool message is plain text');
 }
 
 // ── The deck controls ─────────────────────────────────────────────────────────
@@ -589,7 +595,9 @@ studentPages.forEach(file => {
 const codeCarriers = studentPages.concat([
   path.join(ROOT, 'scripts', 'lib', 'week-content', 'week-01.js')
 ], fs.existsSync(path.join(ROOT, 'scripts', 'lib', 'unit-content'))
-  ? glob(path.join(ROOT, 'scripts', 'lib', 'unit-content'), /\.js$/) : []);
+  ? glob(path.join(ROOT, 'scripts', 'lib', 'unit-content'), /\.js$/) : [],
+fs.existsSync(path.join(ROOT, 'scripts', 'lib', 'topic-content'))
+  ? glob(path.join(ROOT, 'scripts', 'lib', 'topic-content'), /\.js$/) : []);
 
 codeCarriers.forEach(file => {
   const src = read(file);
@@ -619,6 +627,8 @@ const AP_CARRIERS = studentPages.concat(
   glob(path.join(ROOT, 'scripts', 'lib', 'week-content'), /\.js$/),
   fs.existsSync(path.join(ROOT, 'scripts', 'lib', 'unit-content'))
     ? glob(path.join(ROOT, 'scripts', 'lib', 'unit-content'), /\.js$/) : [],
+  fs.existsSync(path.join(ROOT, 'scripts', 'lib', 'topic-content'))
+    ? glob(path.join(ROOT, 'scripts', 'lib', 'topic-content'), /\.js$/) : [],
   [path.join(ROOT, 'scripts', 'lib', 'desk-content.js')]
 );
 

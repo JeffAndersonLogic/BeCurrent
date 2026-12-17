@@ -57,19 +57,20 @@ Settled 2026-12-16: the word is **Topic**, and spring starts **January 6, 2027**
 Settled 2026-12-17: spring opens with **News Literacy, then AI**; News Literacy is built
 natively and replaces Week 01; the front page gets an **Earlier units** shelf.
 
-1. **News Literacy's class days.** How many topics, and on which dates from January 6?
-   Needed before its pages and its schedule entries are written. No date is invented.
-2. **AI in spring.** Which dates, and is it the same six topics? The saved-answer keys
-   (`bcv2-video-first-ai-tNN-`) are the fall's. On a shared or reissued device a fall
-   student's answers would appear for a spring student, so a spring run may need new keys
-   (and then the carry-over is deliberately off). Decide before AI's dates go in.
-3. **Unit numbering on the front page.** The cards show short codes (NL, AI, MT, IR, UA,
+Settled 2026-12-17 (second answer): News Literacy runs the **same number of days as last
+semester**, which the fall schedule shows as one (August 10), so it is one topic on
+January 6; AI in spring is the **same six topics**, dates pending; the **MagicSchool
+message button is approved** and built (see `docs/claude/capture-and-canvas-record.md`).
+
+1. **AI's spring dates.** Pending with Jeff. Nothing is added to the schedule until then.
+2. **AI's saved-answer keys in spring.** The keys (`bcv2-video-first-ai-tNN-`) are the
+   fall's. On a shared or reissued device a fall student's answers would appear for a
+   spring student. Recommended: new spring keys, so nothing carries over. Decide before
+   AI's dates go in.
+3. **Watch for News Literacy.** Week 01 had no clips, so the module is dimmed. It needs a
+   real clip with a real link before it can be used; none is invented.
+4. **Unit numbering on the front page.** The cards show short codes (NL, AI, MT, IR, UA,
    SM), not "Unit 1, 2, 3", because the spring order is new. Say if numbers are wanted.
-4. **The "Build my MagicSchool message" button.** Not built in Phase 1. CLAUDE.md says
-   student writing leaves the device only by the student's own paste into Canvas; a
-   button that copies a student's answers for pasting into MagicSchool is a second
-   route, so it needs Jeff's explicit yes (and a matching line in CLAUDE.md) first.
-   Without it, students type into the chat themselves, as they do today.
 
 ## The rules every phase keeps
 
@@ -265,7 +266,16 @@ Lab material in the new layout. Retire the Midterms-only renderers as they empty
 The first unit written straight into the new content shape, starting January 6. It
 replaces the old Week 01 page; Week 01's learning targets, five questions, clips and
 claims map onto the seven modules. Week 01's own pages stay where they are (and stay
-pinned by their reproducibility test) until News Literacy's pages replace the link. This is the real test that
+pinned by their reproducibility test) until News Literacy's pages replace the link.
+
+**Built 2026-12-17 as a preview** (`preview/news-literacy/`): one topic, "How to Read the
+News", dated January 6, from `scripts/lib/topic-content/news-literacy.js`. That folder,
+not `unit-content/`, holds units written natively for the new layout, because
+`build-units.js` builds live pages from every file in `unit-content/`. Eight questions
+across The Read, Source Lab, Make the Call and Checkpoint, the fact, claim or opinion sort,
+five concept cards; Watch and Trace It Back dimmed. New keys (`bcv2-news-literacy-t01-`).
+Still to do before January 6: its live address, its schedule entry, and pointing the
+front page's News Literacy card at it. This is the real test that
 the layout fits a fresh lesson, not just a converted one. Its dates go into
 `assets/data/announcements-schedule.js` as usual, with Lead Mode Desk days set there in
 advance.
