@@ -5,6 +5,16 @@
 "Corrected 2026-12-05". When a code comment says "see <section> in CLAUDE.md", the
 section is here. -->
 
+> **Status 2026-12-17.** The front door is now `scripts/lib/front-door.js` (built by
+> `scripts/build-index.js`): today's class from the schedule, the headline, then
+> **This spring** (News Literacy, then AI) and **Earlier units** (Midterms, Iran, Ukraine,
+> Social Media), in `scripts/lib/front-door-content.js`. **News Literacy** is now its own
+> unit, `news-literacy/`, one topic on January 6, 2027, written natively in the topic
+> layout from `scripts/lib/topic-content/news-literacy.js` and built by
+> `scripts/build-topics.js`. It replaced Week 01 on the front door; `week-01/` stays
+> where it is, unlinked from the front door. `validate.js` fails if a topic-content unit
+> is not linked from the front door.
+>
 > **Status 2026-12-05.** Built and on the front door: News Literacy (week 01), Social
 > Media, Iran at War (Reverse History, `iran.js`), The War in Ukraine (bespoke pages in
 > `ukraine/`, no content module), Midterms (civics, `midterms.js`) and The Machine in the
@@ -62,7 +72,8 @@ thirty "I can" statements to find it.
 ### The front door is its own builder
 
 `scripts/build-index.js` emits `index.html`, because it is the one page that must
-know about both units and weeks. Generating it from inside `build-weeks.js` meant it
+know about both units and weeks. (Since 2026-12-17 it renders `scripts/lib/front-door.js`;
+the unit cards come from `scripts/lib/front-door-content.js`.) Generating it from inside `build-weeks.js` meant it
 could not see a unit, so the first unit page shipped orphaned and reachable only by
 typing the URL. `validate.js` now fails if a unit page is not linked from the front
 door.

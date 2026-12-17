@@ -175,7 +175,7 @@ const PAGE = '/preview/ai/topic-03.html';
     // parse. New keys, no MagicSchool block, Watch and Trace It Back dimmed.
     const nl = require('../lib/topic-content/news-literacy').topics[0];
     await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(root + '/preview/news-literacy/topic-01.html');
+    await page.goto(root + '/news-literacy/topic-01.html');
     assert.strictEqual(await page.getAttribute('body', 'data-prefix'), 'bcv2-news-literacy-t01-');
     assert.strictEqual(await page.locator('[data-ms-build]').count(), 0, 'no MagicSchool block without a bot');
     assert.strictEqual(await page.locator('.bt-mod.bt-off').count(), 2, 'Watch and Trace It Back are dimmed');
@@ -206,7 +206,7 @@ const PAGE = '/preview/ai/topic-03.html';
     assert.strictEqual(nlParsed.responses[8].confidence, '3', 'News Literacy confidence reaches the footer');
     await page.setViewportSize({ width: 400, height: 850 });
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'News Literacy fits 400px');
-    await page.goto(root + '/preview/news-literacy/index.html');
+    await page.goto(root + '/news-literacy/index.html');
     assert.strictEqual(await page.locator('a[href="topic-01.html"]').count(), 1, 'the News Literacy hub links its topic');
 
     // 7. The front door preview: today's class comes from the schedule, on the
@@ -226,7 +226,7 @@ const PAGE = '/preview/ai/topic-03.html';
       const p = await ctx.newPage();
       p.on('pageerror', e => errors.push('front door: ' + e.message));
       await p.clock.install({ time: new Date(iso + 'T16:30:00Z') });
-      await p.goto(root + '/home-preview.html', { waitUntil: 'load' });
+      await p.goto(root + '/index.html', { waitUntil: 'load' });
       await p.waitForTimeout(200);
       const state = await p.evaluate(() => ({
         label: document.querySelector('[data-today-label]').textContent,

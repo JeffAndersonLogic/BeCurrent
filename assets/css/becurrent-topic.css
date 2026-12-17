@@ -243,6 +243,8 @@ a.bt-mod:hover,button.bt-mod:hover{transform:translateY(-2px);box-shadow:var(--s
 .fd-hero{background:var(--clean-paper);border-bottom:1px solid var(--paper-line);padding-block:clamp(28px,4.5vw,58px)}
 .fd-hero-grid,.fd-lead-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,52px);align-items:center}
 .fd-hero h1{font:700 clamp(32px,4.6vw,54px)/1.06 var(--display);margin:8px 0 12px}
+.fd-notice{font:700 15px/1.45 var(--ui);margin:0 0 14px}
+.fd-notice a{color:var(--signal-deep)}
 .fd-dek{font:clamp(17px,1.6vw,19px)/1.55 var(--body);color:var(--ink-soft);max-width:36em}
 .fd-actions{margin-top:20px}
 .fd-path{background:var(--black-900);color:var(--newsprint);border-radius:var(--radius);padding:clamp(18px,2.4vw,26px)}

@@ -13,8 +13,12 @@
  *   3. The units: this term's, then the Earlier units shelf
  *      (scripts/lib/front-door-content.js).
  *
- * Until Jeff approves it this is written to home-preview.html, beside the live
- * index.html, so every relative path is the same as the real front door's.
+ * Live since 2026-12-17 (Jeff: "finish the build and ship it"): scripts/build-index.js
+ * writes it to index.html. It replaced scripts/lib/publication-home.html.
+ *
+ * The class notice (data-class-announcement) is filled by daily-news-hydrate.js
+ * from the day's homeAnnouncement; becurrent-home.js shows it only on a day that
+ * has one, so it never repeats the topic title.
  */
 const path = require('path');
 const shelves = require('./front-door-content');
@@ -35,7 +39,7 @@ const GLYPHS = {
 
 function resolveUnit(entry) {
   if (!entry.content) return Object.assign({}, entry);
-  const unit = require(path.join(__dirname, 'unit-content', entry.content));
+  const unit = require(path.join(__dirname, entry.folder || 'unit-content', entry.content));
   const m = unit.meta;
   return Object.assign({
     name: m.unit,
@@ -72,7 +76,7 @@ ${o.preview ? '<p class="bt-ribbon">Preview of the new front page. Not live: stu
 <div class="fd-wire" aria-label="The Current Wire"><div class="bt-wrap fd-wire-inner"><span class="bt-label fd-wire-label">The Current Wire</span><ul class="fd-wire-list">${wireSlots}</ul></div></div>
 <main id="main">
 <section class="fd-hero" aria-labelledby="today-title"><div class="bt-wrap fd-hero-grid">
-<div><span class="bt-label" data-today-label>Today in class</span><h1 id="today-title" data-today-title>Open today\u2019s class board</h1><p class="fd-dek" data-today-note>The TODAY board has the class plan and the Canvas assignment.</p><div class="bt-row fd-actions"><a class="bt-btn bt-solid" data-today-link href="announcements.html">Open the TODAY board</a><a class="bt-btn" href="daily/index.html">Open The Desk</a></div></div>
+<div><span class="bt-label" data-today-label>Today in class</span><h1 id="today-title" data-today-title>Open today\u2019s class board</h1><p class="fd-notice" data-today-notice hidden><a data-class-announcement href="announcements.html">Open today\u2019s class board</a></p><p class="fd-dek" data-today-note>The TODAY board has the class plan and the Canvas assignment.</p><div class="bt-row fd-actions"><a class="bt-btn bt-solid" data-today-link href="announcements.html">Open the TODAY board</a><a class="bt-btn" href="daily/index.html">Open The Desk</a></div></div>
 <div class="fd-path"><h2 class="bt-label">Today\u2019s path</h2><ol data-today-path><li>Before lunch: today\u2019s topic</li><li class="fd-lunch">Lunch</li><li>After lunch: CNN 10 and The Desk</li></ol></div>
 </div></section>
 <section class="fd-lead" aria-labelledby="featured-title"><div class="bt-wrap fd-lead-grid">

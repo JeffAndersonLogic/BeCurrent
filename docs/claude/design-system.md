@@ -81,8 +81,11 @@ if any lockup disagrees. That check has fired on every redraw, 4889x810 then
 
 ### The clean surfaces
 
-Since 2026-10-20 the front door, the Desk, the TODAY board and the Midterms unit
-share one design system, `assets/css/video-first.css`: light paper, a grey title
+(Since 2026-12-17 the front door is drawn in the topic layout instead,
+`assets/css/becurrent-topic.css`, by `scripts/lib/front-door.js`; see the revamp
+stylesheet paragraph. What follows describes it before that date.) Since 2026-10-20 the
+front door, the Desk, the TODAY board and the Midterms unit share one design system,
+`assets/css/video-first.css`: light paper, a grey title
 band, system sans headings, Montserrat labels, ink buttons and the one red. The
 front door adds `publication-home.css`, the Desk `desk-clean.css`, and the board
 has its own `becurrent-announcements.css`. The dark Desk and board stylesheets are

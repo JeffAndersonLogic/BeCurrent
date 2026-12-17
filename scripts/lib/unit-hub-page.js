@@ -77,7 +77,8 @@ function renderUnitHub(unit, opts) {
   const card = t => `<article class="bh-topic"><span class="bt-label">Topic ${E(t.n)}${t.date ? ' · ' + E(shortDate(t.date)) : ''}</span><h3>${E(t.title)}</h3>${t.question ? `<p class="bh-q">${E(t.question)}</p>` : t.subtitle ? `<p class="bh-q">${E(t.subtitle)}</p>` : ''}${strip(t)}<a class="bh-go" href="${E(hrefFor(t))}">Open Topic ${E(t.n)}<span class="bt-sr">: ${E(t.title)}</span> →</a></article>`;
   const side = [
     ['Topics', String(topics.length)],
-    dates.length ? ['Runs', `${shortDate(dates[0])} to ${shortDate(dates[dates.length - 1])}`] : null,
+    dates.length ? (dates[0] === dates[dates.length - 1] ? ['Date', shortDate(dates[0])]
+      : ['Runs', `${shortDate(dates[0])} to ${shortDate(dates[dates.length - 1])}`]) : null,
     meta.code ? ['Course code', meta.code] : null
   ].filter(Boolean);
 

@@ -1,4 +1,4 @@
-/* Schedule: historical entries retained; forward dates generated from scripts/lib/semester-calendar.js by build-ai.js. */
+/* Schedule: entries before 2026-11-09 and after the fall calendar retained as written; 2026-11-09 to the fall final generated from scripts/lib/semester-calendar.js by build-ai.js. */
 window.BECURRENT_SCHEDULE={
   "settings": {
     "courseName": "Current Events",
@@ -1008,6 +1008,33 @@ window.BECURRENT_SCHEDULE={
         "Check that your exam is turned in before leaving."
       ],
       "homework": "No final project."
+    },
+    {
+      "date": "2027-01-06",
+      "topicTitle": "News Literacy | How to Read the News",
+      "homeAnnouncement": "Work through the modules in order, then Gather All My Work and submit in Canvas.",
+      "showLead": true,
+      "href": "news-literacy/topic-01.html",
+      "note": "Spring semester, first class. The five questions you will ask about every story this year.",
+      "doNow": "Think of the last news story you saw. Where did you see it, and who reported it?",
+      "agenda": [
+        "Open News Literacy, Topic 1: How to Read the News.",
+        "Work through the modules in order: The Read, Content Delivery, Source Lab, Make the Call, Checkpoint.",
+        "Gather All My Work and paste it into today’s Canvas assignment.",
+        "After lunch: CNN 10 and The Desk."
+      ],
+      "learningTargets": [
+        "I can identify who produced a news story and what they stand to gain from it.",
+        "I can separate a verifiable fact from a claim and from an opinion.",
+        "I can explain how two outlets reporting the same facts can leave different impressions.",
+        "I can check a surprising claim against a second independent source."
+      ],
+      "successCriteria": [
+        "I can name the outlet, the reporter, and the date on any story I read.",
+        "I can rewrite a headline two ways, both accurate, that push a reader in opposite directions.",
+        "I can describe the lateral reading steps I took, not just the conclusion I reached."
+      ],
+      "homework": "Finish and submit How to Read the News in Canvas."
     }
   ],
   "assessments": [

@@ -52,6 +52,10 @@
     setText('[data-today-title]', day.topicTitle || 'Today\u2019s class');
     setText('[data-today-note]', day.note || day.doNow || 'The TODAY board has the class plan and the Canvas assignment.');
     drawPath(day.agenda || []);
+    // The class notice: daily-news-hydrate.js writes the words; show the line only
+    // on a day whose schedule entry has its own announcement.
+    var notice = q('[data-today-notice]');
+    if (notice) notice.hidden = !day.homeAnnouncement;
     // A topic page link, when the schedule names one. Otherwise the board.
     if (day.href) {
       var link = q('[data-today-link]');

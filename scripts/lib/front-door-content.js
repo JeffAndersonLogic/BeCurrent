@@ -5,22 +5,23 @@
  * The order is a teaching decision, not a rule (Jeff, 2026-12-17): spring 2027
  * opens on January 6 with News Literacy, then The Machine in the Room. Units that
  * are finished sit on the Earlier units shelf, open for review. Moving a unit
- * between shelves is a one-line change here, then `npm run build:topics`.
+ * between shelves is a one-line change here, then `npm run build:index`.
  *
  * A unit with a content file takes its question and topic count from it, so the
  * card cannot disagree with the unit. `question` here is only for a unit without
- * one (Ukraine), and is the wording the current front door already uses.
+ * one (Ukraine), and is the wording the old front door used. `folder` names where
+ * the content file lives: unit-content/ by default, topic-content/ for a unit
+ * written natively for the topic layout.
  */
 module.exports = {
   current: [
     {
       code: 'NL',
-      name: 'News Literacy',
+      content: 'news-literacy',
+      folder: 'topic-content',
       title: 'How to Read the News',
-      href: 'week-01/index.html',
       type: 'Orientation',
       status: 'Up first this spring',
-      question: 'The five questions you will ask about every story this year.',
       size: 'Opens January 6'
     },
     {

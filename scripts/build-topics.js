@@ -1,22 +1,24 @@
 #!/usr/bin/env node
 'use strict';
 /**
- * Build the revamp's preview pages into preview/ (docs/revamp/BUILD-PLAN.md).
+ * Build the revamp's topic-layout pages (docs/revamp/BUILD-PLAN.md): the live pages
+ * of units written natively for the layout, and the preview pages of units still
+ * being converted.
  *
  *   node scripts/build-topics.js           write them
  *   node scripts/build-topics.js --check   fail if any written page has drifted
  *
- * Every topic in scripts/lib/unit-content/ that carries a `modules` map gets a
- * preview topic page, and the AI and Iran units get a preview hub. Nothing links to
+ * LIVE: every unit in scripts/lib/topic-content/ (News Literacy, live since
+ * 2026-12-17) is written at its own address, <unitKey>/index.html and
+ * <unitKey>/topic-NN.html, linked from the front door.
+ *
+ * PREVIEW: every topic in scripts/lib/unit-content/ that carries a `modules` map
+ * gets a preview topic page, and the AI and Iran units get a preview hub. Nothing links to
  * preview/ from a student page: Jeff opens it through `node scripts/serve-local.js`
  * at /preview/. The pages carry the same saved-answer keys as the live pages they
  * will replace, so an answer typed on the live AI3 page shows up in the preview in
  * the same browser. That is the point of previewing it, and it is safe: both pages
  * read and write the same student's own device, and nothing leaves it.
- *
- * It also writes home-preview.html, the new front door (scripts/lib/front-door.js),
- * at the site root beside the live index.html so every relative path matches the
- * real front door's. It replaces index.html only when Jeff approves it.
  *
  * Generated files: change scripts/lib/topic-page.js, scripts/lib/unit-hub-page.js
  * or the content files, then rebuild. Never edit preview/ by hand.
@@ -25,17 +27,19 @@ const fs = require('fs');
 const path = require('path');
 const { renderTopicPage } = require('./lib/topic-page');
 const { renderUnitHub } = require('./lib/unit-hub-page');
-const { renderFrontDoor } = require('./lib/front-door');
 
 const ROOT = path.resolve(__dirname, '..');
 const CHECK = process.argv.includes('--check');
 const pad = n => String(n).padStart(2, '0');
 const E = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-// Converted units keep their content in unit-content/; units written natively for
-// the new layout live in topic-content/, where the older builders do not look.
-const UNITS = ['ai', 'iran'].map(name => require(`./lib/unit-content/${name}`))
-  .concat(['news-literacy'].map(name => require(`./lib/topic-content/${name}`)));
+// Units being converted keep their content in unit-content/ and are previewed.
+const UNITS = ['ai', 'iran'].map(name => require(`./lib/unit-content/${name}`));
+// Units written natively for the layout live in topic-content/, where the older
+// builders do not look, and are built live at their own address.
+const NATIVE_DIR = path.join(__dirname, 'lib', 'topic-content');
+const NATIVE = fs.readdirSync(NATIVE_DIR).filter(f => f.endsWith('.js')).sort()
+  .map(f => require(path.join(NATIVE_DIR, f)));
 
 function previewPath(unit, topic) {
   return `preview/${unit.meta.unitKey}/topic-${pad(topic.n)}.html`;
@@ -51,8 +55,7 @@ function build() {
       files[previewPath(unit, t)] = renderTopicPage(unit, t, { depth: 2, unitHref: 'index.html', preview: true });
       listed.push({ href: `${key}/topic-${pad(t.n)}.html`, title: `${unit.meta.unit}: Topic ${t.n}`, note: t.title });
     });
-    const toolbox = key === 'news-literacy' ? []
-      : key === 'ai'
+    const toolbox = key === 'ai'
       ? [{ href: '../../ai/study-guide.html', title: 'Study guide', note: 'Review every topic before the unit exam.' },
         { href: '../../ai/opening-film.html', title: 'The opening film', note: 'Missed the first day? Start here.' }]
       : [{ href: '../../iran/study-guide.html', title: 'Study guide', note: 'The whole chain, in one place.' }];
@@ -66,8 +69,13 @@ function build() {
     listed.push({ href: `${key}/index.html`, title: `${unit.meta.unit}: unit page`, note: 'The hub, with its topic cards.' });
   });
 
-  files['home-preview.html'] = renderFrontDoor({ preview: true });
-  listed.unshift({ href: '../home-preview.html', title: 'The front page', note: 'Today in class, today\u2019s headline, every unit.' });
+  NATIVE.forEach(unit => {
+    const key = unit.meta.unitKey;
+    unit.topics.forEach(t => {
+      files[`${key}/${t.page}`] = renderTopicPage(unit, t, { depth: 1, unitHref: 'index.html' });
+    });
+    files[`${key}/index.html`] = renderUnitHub(unit, { depth: 1, hrefFor: t => t.page, toolbox: [] });
+  });
 
   files['preview/index.html'] = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Revamp preview | BeCurrent</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/css/becurrent-brand.css"><link rel="stylesheet" href="../assets/css/becurrent-topic.css"></head>
@@ -88,10 +96,10 @@ function main() {
     changed.push(rel);
     if (!CHECK) { fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, text, 'utf8'); }
   }
-  // A preview page that no content asks for any more is a stale copy of a lesson.
-  const dir = path.join(ROOT, 'preview');
+  // A page that no content asks for any more is a stale copy of a lesson, in
+  // preview/ and in every native unit's own folder.
   const stale = [];
-  (function walk(d) {
+  ['preview'].concat(NATIVE.map(u => u.meta.unitKey)).forEach(rel => (function walk(d) {
     if (!fs.existsSync(d)) return;
     fs.readdirSync(d).forEach(f => {
       const full = path.join(d, f);
@@ -99,18 +107,18 @@ function main() {
       const rel = path.relative(ROOT, full).split(path.sep).join('/');
       if (!files[rel]) stale.push(rel);
     });
-  })(dir);
+  })(path.join(ROOT, rel)));
 
   if (CHECK) {
     if (changed.length || stale.length) {
-      console.error('Preview pages have drifted from their source. Run node scripts/build-topics.js\n'
+      console.error('Topic-layout pages have drifted from their source. Run node scripts/build-topics.js\n'
         + changed.map(f => '  changed: ' + f).concat(stale.map(f => '  not built by anything: ' + f)).join('\n'));
       process.exit(1);
     }
-    console.log(`PASS: ${Object.keys(files).length} preview pages match their source.`);
+    console.log(`PASS: ${Object.keys(files).length} topic-layout pages match their source.`);
   } else {
     stale.forEach(rel => fs.unlinkSync(path.join(ROOT, rel)));
-    console.log(`Preview pages: ${changed.length} written, ${stale.length} removed, ${Object.keys(files).length} in all.`);
+    console.log(`Topic-layout pages: ${changed.length} written, ${stale.length} removed, ${Object.keys(files).length} in all.`);
   }
 
 }

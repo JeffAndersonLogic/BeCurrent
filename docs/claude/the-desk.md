@@ -45,8 +45,10 @@ validates.
 
 **Nothing else may retype the Desk's facts.** The TODAY board and the Canvas News
 Log read `desk-content.js`. (Corrected 2026-12-05: the front door is now a locked
-publication template, `scripts/lib/publication-home.html`, whose headlines hydrate from
-`assets/data/daily-news.js`; it must not restate the Desk's routine either.) `index.html` used to state
+publication template whose headlines hydrate from `assets/data/daily-news.js`; it must
+not restate the Desk's routine either. Since 2026-12-17 that template is
+`scripts/lib/front-door.js`, built by `scripts/build-index.js`; it replaced
+`scripts/lib/publication-home.html`.) `index.html` used to state
 "First 25 minutes" and "four beats" as literals, and when the routine grew a step
 and the four rotating beats became two fixed lanes it went on advertising the old
 shape with every check green.
@@ -173,8 +175,8 @@ because the page does not use it.**
 
 **The units are the spine.** (Corrected 2026-12-05: the front door is no longer built
 from a `SPINE` list in `scripts/build-index.js`. Since 2026-10-20 that script copies the
-locked publication template `scripts/lib/publication-home.html`, so a new unit reaches the
-front door by editing that template. The built investigations are listed in
+locked publication template, so a new unit reaches the front door by editing it.
+Since 2026-12-17 that is the unit shelves in `scripts/lib/front-door-content.js`. The built investigations are listed in
 `units-and-topics.md`.)
 
 **The orientation week is the method**, not a third content type. Week 01 teaches

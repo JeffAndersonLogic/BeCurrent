@@ -3,10 +3,11 @@
 Written 2026-12-16, after three rounds of review on the planning mockup
 (`docs/revamp/mockup.html`, also kept as a private claude.ai artifact).
 
-**Status (2026-12-17): Phase 1 is built, and the Phase 2 front page is built as a
-preview** on branch `claude/gracious-brown-yifvft` (`preview/` and `home-preview.html`).
-The live site is unchanged. See "Phase 1: what was built" and "Phase 2: what was built"
-below, and "The order for spring" for the order the phases now run in.
+**Status (2026-12-17): live.** Jeff: "finish the build and ship it." The new front page
+is `index.html` (built by `scripts/build-index.js` from `scripts/lib/front-door.js`), and
+News Literacy is live at `news-literacy/`, on the schedule for January 6, 2027. The AI
+and Iran conversions are still previews in `preview/`. See "Phase 1: what was built",
+"Phase 2: what was built", and "The order for spring" for what comes next.
 
 ## In one paragraph
 
@@ -63,10 +64,10 @@ January 6; AI in spring is the **same six topics**, dates pending; the **MagicSc
 message button is approved** and built (see `docs/claude/capture-and-canvas-record.md`).
 
 1. **AI's spring dates.** Pending with Jeff. Nothing is added to the schedule until then.
-2. **AI's saved-answer keys in spring.** The keys (`bcv2-video-first-ai-tNN-`) are the
-   fall's. On a shared or reissued device a fall student's answers would appear for a
-   spring student. Recommended: new spring keys, so nothing carries over. Decide before
-   AI's dates go in.
+   Settled 2026-12-17: AI's spring run gets **new saved-answer keys** (Jeff deferred the
+   call; every student has their own computer, so the risk is small, but new keys make it
+   none). Set them when AI's spring pages are built.
+2. (Merged into 1.)
 3. **Watch for News Literacy.** Week 01 had no clips, so the module is dimmed. It needs a
    real clip with a real link before it can be used; none is invented.
 4. **Unit numbering on the front page.** The cards show short codes (NL, AI, MT, IR, UA,
@@ -194,8 +195,8 @@ pages are unchanged until each unit's own phase.
 
 ### Phase 2: what was built (2026-12-17)
 
-The front page only, as `home-preview.html` beside the live `index.html` (so every
-relative path is the real front door's). Built by `npm run build:topics` from
+The front page, first as a preview, then live as `index.html` the same day (Jeff:
+"ship it"). Built by `npm run build:index` from
 `scripts/lib/front-door.js`, with the unit shelves in `scripts/lib/front-door-content.js`.
 
 - **Today in class** comes from `assets/data/announcements-schedule.js` in the browser
@@ -215,9 +216,9 @@ relative path is the real front door's). Built by `npm run build:topics` from
 **Still to do in Phase 2:** the unit hubs for Midterms and Social Media (the hub must
 strip the `<em>` in Social Media's titles first). Iran's and Ukraine's `index.html` *is*
 their Topic 1, so their hubs cannot take over `index.html` until Phase 6; until then the
-hub needs its own address. Swapping the real front door means pointing `build-index.js`
-at the new page and updating `daily-news-refresh.test.js` (which pins `index.html` to
-`publication-home.html`) and `ai-unit-browser.test.js` (which opens `/index.html`).
+hub needs its own address. The front door swap is done (2026-12-17): `build-index.js`
+renders `front-door.js`, `daily-news-refresh.test.js` pins `index.html` to it, and
+`publication-home.html` is gone (`publication-home.css` stays: `briefs/index.html` uses it).
 
 ## The order for spring (2026-12-17)
 
@@ -274,8 +275,11 @@ not `unit-content/`, holds units written natively for the new layout, because
 `build-units.js` builds live pages from every file in `unit-content/`. Eight questions
 across The Read, Source Lab, Make the Call and Checkpoint, the fact, claim or opinion sort,
 five concept cards; Watch and Trace It Back dimmed. New keys (`bcv2-news-literacy-t01-`).
-Still to do before January 6: its live address, its schedule entry, and pointing the
-front page's News Literacy card at it. This is the real test that
+**Live 2026-12-17** at `news-literacy/` (hub and `topic-01.html`), linked from the front
+door, and on the schedule for January 6 (`assets/data/announcements-schedule.js`; days
+after the fall calendar are written there by hand and `build-ai.js` keeps them).
+Still open: a Watch clip (Jeff is sending a link) and the Canvas Text Entry assignment
+for January 6, which Jeff creates in Canvas. This is the real test that
 the layout fits a fresh lesson, not just a converted one. Its dates go into
 `assets/data/announcements-schedule.js` as usual, with Lead Mode Desk days set there in
 advance.

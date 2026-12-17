@@ -219,7 +219,9 @@ const manifest=fs.readFileSync(path.join(ROOT,'teacher/teaching-os-manifest.js')
 for(let n=1;n<=6;n++)assert(manifest.includes('"code":"AI'+n+'"'));
 const raw=fs.readFileSync(path.join(ROOT,'assets/data/announcements-schedule.js'),'utf8');
 const sandbox={window:{}};vm.runInNewContext(raw,sandbox);
-const future=sandbox.window.BECURRENT_SCHEDULE.days.filter(d=>d.date>='2026-11-09');
+// The fall calendar's days only: spring days after it are written by hand (2026-12-17).
+const fallEnd=cal.events.map(e=>e.date).sort().pop();
+const future=sandbox.window.BECURRENT_SCHEDULE.days.filter(d=>d.date>='2026-11-09'&&d.date<=fallEnd);
 assert.deepStrictEqual(JSON.parse(JSON.stringify(future)),cal.boardDays(unit));
 assert.strictEqual(future.find(d=>d.date==='2026-11-17').topicTitle,'AI1 - Intro to AI (Nova Video)');
 assert.strictEqual(future.find(d=>d.date==='2026-11-23').topicTitle,'AI3 - When AI Gets it Wrong');

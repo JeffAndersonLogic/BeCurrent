@@ -67,6 +67,16 @@ const unitDirs = (() => {
     try { return require(path.join(dir, f)).meta.unitKey; } catch (e) { return null; }
   }).filter(k => k && fs.existsSync(path.join(ROOT, k))).sort();
 })();
+// Units written natively for the topic layout (scripts/lib/topic-content/, built by
+// scripts/build-topics.js). Every student-page rule applies to them; the Brief
+// rules for unitDirs do not, because they have no Briefs.
+const nativeUnitDirs = (() => {
+  const dir = path.join(ROOT, 'scripts', 'lib', 'topic-content');
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir).filter(f => f.endsWith('.js'))
+    .map(f => require(path.join(dir, f)).meta.unitKey)
+    .filter(k => fs.existsSync(path.join(ROOT, k))).sort();
+})();
 
 section('Content directories');
 assert(weekDirs.length + unitDirs.length > 0, ROOT, 'no week-NN or unit directories found');
@@ -551,7 +561,7 @@ done(`${briefFiles.length} wrapper${briefFiles.length === 1 ? '' : 's'}, ${weekD
 // is asserted rather than trusted.
 section('No capture channel but Canvas');
 const studentPages = [];
-weekDirs.concat(unitDirs).forEach(dir => {
+weekDirs.concat(unitDirs, nativeUnitDirs).forEach(dir => {
   glob(path.join(ROOT, dir), /\.html$/).forEach(f => studentPages.push(f));
 });
 studentPages.push(path.join(ROOT, 'index.html'));
@@ -568,8 +578,7 @@ glob(PREVIEW, /\.html$/).forEach(f => studentPages.push(f));
 (fs.existsSync(PREVIEW) ? fs.readdirSync(PREVIEW) : [])
   .filter(d => fs.statSync(path.join(PREVIEW, d)).isDirectory())
   .forEach(d => glob(path.join(PREVIEW, d), /\.html$/).forEach(f => studentPages.push(f)));
-// The new front door's preview, and the script it alone loads.
-studentPages.push(path.join(ROOT, 'home-preview.html'));
+// The front door's own script (scripts/lib/front-door.js loads it).
 studentPages.push(path.join(ROOT, 'assets', 'js', 'becurrent-home.js'));
 [TOPIC_JS].forEach(f => studentPages.push(f));
 [RENDERER].forEach(f => studentPages.push(f));
@@ -654,6 +663,10 @@ done(`${AP_CARRIERS.length} files carry no AP framing`);
 //      student who missed that topic and came looking for the reading.
 section('Unit pages');
 const frontDoor = read(path.join(ROOT, 'index.html')) || '';
+nativeUnitDirs.forEach(key => {
+  assert(frontDoor.includes(`href="${key}/index.html"`), path.join(ROOT, 'index.html'),
+    `nothing on the front door links ${key}/index.html, so the unit is orphaned`);
+});
 unitDirs.forEach(key => {
   const page = path.join(ROOT, key, 'index.html');
   if (!assert(fs.existsSync(page), page, 'unit has no index.html mapping its topics')) return;

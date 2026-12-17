@@ -1712,6 +1712,51 @@ window.BECURRENT_ANNOUNCEMENTS = {
         "Complete the traditional semester final exam.",
         "Check that your exam is turned in before leaving."
       ]
+    },
+    {
+      "date": "2027-01-06",
+      "topic": "News Literacy | How to Read the News",
+      "learningTargets": [
+        {
+          "text": "I can identify who produced a news story and what they stand to gain from it.",
+          "label": ""
+        },
+        {
+          "text": "I can separate a verifiable fact from a claim and from an opinion.",
+          "label": ""
+        },
+        {
+          "text": "I can explain how two outlets reporting the same facts can leave different impressions.",
+          "label": ""
+        },
+        {
+          "text": "I can check a surprising claim against a second independent source.",
+          "label": ""
+        }
+      ],
+      "successCriteria": [
+        {
+          "text": "I can name the outlet, the reporter, and the date on any story I read.",
+          "label": ""
+        },
+        {
+          "text": "I can rewrite a headline two ways, both accurate, that push a reader in opposite directions.",
+          "label": ""
+        },
+        {
+          "text": "I can describe the lateral reading steps I took, not just the conclusion I reached.",
+          "label": ""
+        }
+      ],
+      "homework": "Finish and submit How to Read the News in Canvas.",
+      "note": "Spring semester, first class. The five questions you will ask about every story this year.",
+      "doNow": "Think of the last news story you saw. Where did you see it, and who reported it?",
+      "agenda": [
+        "Open News Literacy, Topic 1: How to Read the News.",
+        "Work through the modules in order: The Read, Content Delivery, Source Lab, Make the Call, Checkpoint.",
+        "Gather All My Work and paste it into today’s Canvas assignment.",
+        "After lunch: CNN 10 and The Desk."
+      ]
     }
   ],
   "assessments": [

@@ -29,11 +29,13 @@ async function main() {
   assert.equal(news.safePhotoUrl('https://npr.org.evil.example/photo.jpg'), '');
   assert.equal(news.feedPhoto('<item><media:content url="' + pbsPhoto + '" /></item>'), pbsPhoto);
   assert.equal(news.publisherPhoto('<meta property="og:image" content="' + pbsPhoto + '">'), pbsPhoto);
-  const publication = fs.readFileSync(path.join(__dirname, '..', 'lib', 'publication-home.html'), 'utf8');
+  // The front door is built by scripts/build-index.js from scripts/lib/front-door.js
+  // (since 2026-12-17). It must reproduce, and it must carry every hydrate hook.
+  const publication = require('../lib/front-door').renderFrontDoor({ preview: false });
   const homepage = fs.readFileSync(path.join(__dirname, '..', '..', 'index.html'), 'utf8');
   const hydrate = fs.readFileSync(path.join(__dirname, '..', '..', 'assets', 'js', 'daily-news-hydrate.js'), 'utf8');
-  const css = fs.readFileSync(path.join(__dirname, '..', '..', 'assets', 'css', 'publication-home.css'), 'utf8');
-  assert.equal(homepage, publication);
+  const css = fs.readFileSync(path.join(__dirname, '..', '..', 'assets', 'css', 'becurrent-topic.css'), 'utf8');
+  assert.equal(homepage, publication, 'index.html has drifted: run node scripts/build-index.js');
   assert.match(homepage, /data-daily-hero/);
   assert.match(homepage, /data-daily-lead-title/);
   assert.match(homepage, /data-daily-lead-link/);
