@@ -14,6 +14,10 @@
  * the same browser. That is the point of previewing it, and it is safe: both pages
  * read and write the same student's own device, and nothing leaves it.
  *
+ * It also writes home-preview.html, the new front door (scripts/lib/front-door.js),
+ * at the site root beside the live index.html so every relative path matches the
+ * real front door's. It replaces index.html only when Jeff approves it.
+ *
  * Generated files: change scripts/lib/topic-page.js, scripts/lib/unit-hub-page.js
  * or the content files, then rebuild. Never edit preview/ by hand.
  */
@@ -21,6 +25,7 @@ const fs = require('fs');
 const path = require('path');
 const { renderTopicPage } = require('./lib/topic-page');
 const { renderUnitHub } = require('./lib/unit-hub-page');
+const { renderFrontDoor } = require('./lib/front-door');
 
 const ROOT = path.resolve(__dirname, '..');
 const CHECK = process.argv.includes('--check');
@@ -57,11 +62,14 @@ function build() {
     listed.push({ href: `${key}/index.html`, title: `${unit.meta.unit}: unit page`, note: 'The hub, with its topic cards.' });
   });
 
+  files['home-preview.html'] = renderFrontDoor({ preview: true });
+  listed.unshift({ href: '../home-preview.html', title: 'The front page', note: 'Today in class, today\u2019s headline, every unit.' });
+
   files['preview/index.html'] = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Revamp preview | BeCurrent</title><link rel="icon" href="../assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="../assets/css/becurrent-brand.css"><link rel="stylesheet" href="../assets/css/becurrent-topic.css"></head>
 <body class="bt bt-hub">
 <p class="bt-ribbon">Preview of the new layout. Not live: students still use the current pages.</p>
-<main id="main"><section class="bt-band"><div class="bt-wrap"><span class="bt-label">Revamp · Phase 1</span><h1 class="bt-h2">Preview pages</h1><p class="bt-intro">Built from the live content files by scripts/build-topics.js. Answers typed here save to this device under the same keys as the live pages.</p><div class="bh-toolbox">${listed.map(x => `<a href="${E(x.href)}"><b>${E(x.title)}</b><span>${E(x.note)}</span></a>`).join('')}</div></div></section></main>
+<main id="main"><section class="bt-band"><div class="bt-wrap"><span class="bt-label">Revamp preview</span><h1 class="bt-h2">Preview pages</h1><p class="bt-intro">Built from the live content files by scripts/build-topics.js. Answers typed here save to this device under the same keys as the live pages.</p><div class="bh-toolbox">${listed.map(x => `<a href="${E(x.href)}"><b>${E(x.title)}</b><span>${E(x.note)}</span></a>`).join('')}</div></div></section></main>
 </body></html>
 `;
   return files;

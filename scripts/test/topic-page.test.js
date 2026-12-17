@@ -98,4 +98,15 @@ ok(fs.existsSync(path.join(ROOT, 'assets/fonts/cormorant-garamond-latin-700-norm
 ok(fs.existsSync(path.join(ROOT, 'assets/fonts/OFL-Cormorant-Garamond.txt')), 'Cormorant Garamond licence missing');
 ok(/--label\s*:/.test(fs.readFileSync(path.join(ROOT, 'assets/css/becurrent-brand.css'), 'utf8')), 'no --label token');
 
+// 7. The front door preview: every unit card opens a page that exists, and the
+// page holds to the student-page rules.
+const { renderFrontDoor } = require('../lib/front-door');
+const door = renderFrontDoor({ preview: true });
+const unitLinks = (door.match(/class="fd-(?:unit|earlier)" href="([^"]+)"/g) || []).map(m => m.replace(/.*href="/, '').slice(0, -1));
+ok(unitLinks.length >= 6, `front door: ${unitLinks.length} unit cards`);
+unitLinks.forEach(href => ok(fs.existsSync(path.join(ROOT, href.split('#')[0])), `front door: ${href} does not exist`));
+ok(!/\bfetch\s*\(|XMLHttpRequest|<form[^>]*action=/i.test(door), 'front door: a capture channel other than Canvas');
+ok(!/\b\d+\s*(?:-\s*)?minutes?\b/i.test(door), 'front door: a minute count on a student page');
+ok(!/magicschool\.ai|joinCode/i.test(door), 'front door: a MagicSchool link');
+
 console.log(`PASS: topic pages, ${pages} built from content, ${checks} checks (keys, gather, delivery, no links, carry-over IDs).`);

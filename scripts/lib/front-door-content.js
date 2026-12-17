@@ -1,0 +1,47 @@
+'use strict';
+/**
+ * The front door's unit shelves (revamp Phase 2, docs/revamp/BUILD-PLAN.md).
+ *
+ * The order is a teaching decision, not a rule (Jeff, 2026-12-17): spring 2027
+ * opens on January 6 with News Literacy, then The Machine in the Room. Units that
+ * are finished sit on the Earlier units shelf, open for review. Moving a unit
+ * between shelves is a one-line change here, then `npm run build:topics`.
+ *
+ * A unit with a content file takes its question and topic count from it, so the
+ * card cannot disagree with the unit. `question` here is only for a unit without
+ * one (Ukraine), and is the wording the current front door already uses.
+ */
+module.exports = {
+  current: [
+    {
+      code: 'NL',
+      name: 'News Literacy',
+      title: 'How to Read the News',
+      href: 'week-01/index.html',
+      type: 'Orientation',
+      status: 'Up first this spring',
+      question: 'The five questions you will ask about every story this year.',
+      size: 'Opens January 6'
+    },
+    {
+      code: 'AI',
+      content: 'ai',
+      type: 'Investigation',
+      status: 'Up next'
+    }
+  ],
+  earlier: [
+    { code: 'MT', content: 'midterms', type: 'Civics', status: 'Open for review' },
+    { code: 'IR', content: 'iran', type: 'Reverse History', status: 'Open for review' },
+    {
+      code: 'UA',
+      name: 'The War in Ukraine',
+      href: 'ukraine/index.html',
+      type: 'Reverse History',
+      status: 'Open for review',
+      question: 'Start with the war as it exists now, then trace backward through 2022, 2014 and Ukraine\u2019s post-Soviet choices.',
+      size: '6 topics'
+    },
+    { code: 'SM', content: 'social-media', type: 'Investigation', status: 'Open for review' }
+  ]
+};

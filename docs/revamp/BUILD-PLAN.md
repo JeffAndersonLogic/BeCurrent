@@ -3,9 +3,10 @@
 Written 2026-12-16, after three rounds of review on the planning mockup
 (`docs/revamp/mockup.html`, also kept as a private claude.ai artifact).
 
-**Status (2026-12-16): Phase 1 is built** on branch `claude/gracious-brown-yifvft`, as
-preview pages only (`preview/`). The live site is unchanged. See "Phase 1: what was built"
-below.
+**Status (2026-12-17): Phase 1 is built, and the Phase 2 front page is built as a
+preview** on branch `claude/gracious-brown-yifvft` (`preview/` and `home-preview.html`).
+The live site is unchanged. See "Phase 1: what was built" and "Phase 2: what was built"
+below, and "The order for spring" for the order the phases now run in.
 
 ## In one paragraph
 
@@ -35,6 +36,8 @@ and no student loses work that is already typed.
 | Iran and Ukraine are rebuilt in the new layout | Plus a Reverse History timeline on the unit page and the Trace It Back module |
 | The word is **Topic** | "Topic 3", never "Day 3", on every page |
 | **Spring starts January 6, 2027** | Phases 1 to 3 are done over winter break; Phase 5's unit is the first students meet in the new layout |
+| **Spring opens with News Literacy, then AI** (2026-12-17) | News Literacy is the Phase 5 unit, written natively in the new layout, and it replaces the old Week 01 page. AI follows it |
+| **An "Earlier units" shelf** (2026-12-17) | The front page shows this term's units as large cards and every finished unit on a smaller shelf, open for review |
 
 ### The seven modules
 
@@ -51,13 +54,17 @@ and no student loses work that is already typed.
 ## Still open (small, and none of them blocks Phase 1)
 
 Settled 2026-12-16: the word is **Topic**, and spring starts **January 6, 2027**.
+Settled 2026-12-17: spring opens with **News Literacy, then AI**; News Literacy is built
+natively and replaces Week 01; the front page gets an **Earlier units** shelf.
 
-1. **Finished units on the front door:** keep them all, or move them to an "Earlier units"
-   shelf as the list grows? (Needed for Phase 2.)
-2. **What is the spring's first unit?** It is the one built natively in Phase 5.
-3. **Week 01 (News Literacy orientation):** convert it, or leave it as it is? Its pages
-   are pinned byte-for-byte by a reproducibility test, so converting it is deliberate
-   extra work. The plan assumes it stays as it is, linked from the front door like any unit.
+1. **News Literacy's class days.** How many topics, and on which dates from January 6?
+   Needed before its pages and its schedule entries are written. No date is invented.
+2. **AI in spring.** Which dates, and is it the same six topics? The saved-answer keys
+   (`bcv2-video-first-ai-tNN-`) are the fall's. On a shared or reissued device a fall
+   student's answers would appear for a spring student, so a spring run may need new keys
+   (and then the carry-over is deliberately off). Decide before AI's dates go in.
+3. **Unit numbering on the front page.** The cards show short codes (NL, AI, MT, IR, UA,
+   SM), not "Unit 1, 2, 3", because the spring order is new. Say if numbers are wanted.
 4. **The "Build my MagicSchool message" button.** Not built in Phase 1. CLAUDE.md says
    student writing leaves the device only by the student's own paste into Canvas; a
    button that copies a student's answers for pasting into MagicSchool is a second
@@ -184,6 +191,45 @@ pages are unchanged until each unit's own phase.
 
 **Done when:** Jeff has looked at the branch preview and said go. Then fast-forward `main`.
 
+### Phase 2: what was built (2026-12-17)
+
+The front page only, as `home-preview.html` beside the live `index.html` (so every
+relative path is the real front door's). Built by `npm run build:topics` from
+`scripts/lib/front-door.js`, with the unit shelves in `scripts/lib/front-door-content.js`.
+
+- **Today in class** comes from `assets/data/announcements-schedule.js` in the browser
+  (`assets/js/becurrent-home.js`), on the school's date: the day's topic title, its note,
+  and its agenda as the path, with Lunch drawn before the first after-lunch step. A day
+  with no class says so and names the next scheduled class; past the end of the
+  schedule it says no class is scheduled. Nothing is guessed.
+- **The headline band and the Current Wire** use the existing `daily-news-hydrate.js`
+  hooks, so the photo rules stay in one place. The headline is a sentence, so it is set
+  in Libre Baskerville, not Cinzel.
+- **Units:** News Literacy (up first this spring) and AI (up next) as large cards; Midterms,
+  Iran, Ukraine and Social Media on the Earlier units shelf. News Literacy's card opens
+  the current Week 01 page until its native unit exists.
+- Tested: the offline test checks every unit card opens a page that exists; the browser
+  test sets the clock to a class day, a day without class and a day past the schedule.
+
+**Still to do in Phase 2:** the unit hubs for Midterms and Social Media (the hub must
+strip the `<em>` in Social Media's titles first). Iran's and Ukraine's `index.html` *is*
+their Topic 1, so their hubs cannot take over `index.html` until Phase 6; until then the
+hub needs its own address. Swapping the real front door means pointing `build-index.js`
+at the new page and updating `daily-news-refresh.test.js` (which pins `index.html` to
+`publication-home.html`) and `ai-unit-browser.test.js` (which opens `/index.html`).
+
+## The order for spring (2026-12-17)
+
+News Literacy comes first, so the phases now run in this order. The phase numbers below
+are kept so earlier notes still point at the right section.
+
+1. **Phase 2**, the front door (preview built), then Jeff's go.
+2. **Phase 5**, News Literacy written natively, before January 6.
+3. **Phase 3**, AI, re-dated for spring, before AI's first day.
+4. **Phase 4**, Midterms.
+5. **Phase 6**, Iran and Ukraine.
+6. **Phase 7**, Social Media, then the tidy-up.
+
 ## Phase 3: Pilot, the AI unit
 
 **Why AI first:** its content is the richest and the most recent, it already uses one
@@ -214,9 +260,12 @@ storage and response IDs, never prefill election results, and keep the special p
 (the ballot, election day, the results day) working. They are Make the Call or Source
 Lab material in the new layout. Retire the Midterms-only renderers as they empty.
 
-## Phase 5: The spring's first unit, built natively
+## Phase 5: The spring's first unit, built natively: News Literacy
 
-The first unit written straight into the new content shape. This is the real test that
+The first unit written straight into the new content shape, starting January 6. It
+replaces the old Week 01 page; Week 01's learning targets, five questions, clips and
+claims map onto the seven modules. Week 01's own pages stay where they are (and stay
+pinned by their reproducibility test) until News Literacy's pages replace the link. This is the real test that
 the layout fits a fresh lesson, not just a converted one. Its dates go into
 `assets/data/announcements-schedule.js` as usual, with Lead Mode Desk days set there in
 advance.
@@ -260,7 +309,7 @@ advance.
 
 ## What Jeff does
 
-- Answer the open questions above, the spring's first unit most of all.
+- Answer the open questions above, News Literacy's dates most of all.
 - Look at each branch preview before it goes live. A short click-through is enough;
   the tests cover the plumbing.
 - Nothing changes in Canvas: same addresses, same paste format, MagicSchool links still
@@ -278,5 +327,5 @@ advance.
 | 6 Iran and Ukraine | Large (Ukraine content file is most of it) | Medium: hand-built pages, so the carry-over test matters most here |
 | 7 Social Media and tidy-up | Medium | Medium: iframe Briefs to topic page |
 
-Spring starts January 6, 2027, so Phases 1 to 3 fit over winter break, and Phase 5 can
-be the first unit students meet in the new layout.
+Spring starts January 6, 2027 with News Literacy, so Phase 2 and Phase 5 come first over
+winter break, and News Literacy is the first unit students meet in the new layout.

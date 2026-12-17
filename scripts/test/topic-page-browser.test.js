@@ -13,6 +13,8 @@
  *   5. Gather All My Work, parsed by the real Canvas parser: no exceptions, no
  *      false EDITED, the confidence reaches the footer.
  *   6. The page fits a 400px phone screen.
+ *   7. The front door preview (home-preview.html) on a class day, a day without
+ *      class, and a day past the end of the schedule, with the clock set.
  *
  * Exit 2 (skip) when playwright-core is absent, like every browser test here.
  */
@@ -154,8 +156,55 @@ const PAGE = '/preview/ai/topic-03.html';
     await page.goto(root + '/preview/ai/index.html');
     assert.strictEqual(await page.locator('a[href="topic-03.html"]').count(), 1, 'the AI hub links the converted topic');
 
+    // 7. The front door preview: today's class comes from the schedule, on the
+    // school's date; a day without class says so; the headline is filled.
+    global.window = {};
+    require('../../assets/data/announcements-schedule.js');
+    const days = global.window.BECURRENT_SCHEDULE.days.slice().sort((a, b) => (a.date < b.date ? -1 : 1));
+    delete global.window;
+    const classDay = days.find(d => (d.agenda || []).some(a => /^after lunch/i.test(a)));
+    const dayAfter = iso => new Date(Date.parse(iso + 'T12:00:00Z') + 864e5).toISOString().slice(0, 10);
+    const gap = days.map(d => dayAfter(d.date)).find(iso => iso < days[days.length - 1].date && !days.some(d => d.date === iso));
+    const nextAfterGap = days.find(d => d.date > gap);
+    const afterAll = dayAfter(days[days.length - 1].date);
+    // Noon in Indianapolis is 17:00 UTC in winter and 16:00 in summer; 16:30 is noon-ish either way.
+    const frontAt = async (iso, width) => {
+      const ctx = await browser.newContext({ viewport: { width, height: 900 } });
+      const p = await ctx.newPage();
+      p.on('pageerror', e => errors.push('front door: ' + e.message));
+      await p.clock.install({ time: new Date(iso + 'T16:30:00Z') });
+      await p.goto(root + '/home-preview.html', { waitUntil: 'load' });
+      await p.waitForTimeout(200);
+      const state = await p.evaluate(() => ({
+        label: document.querySelector('[data-today-label]').textContent,
+        title: document.querySelector('[data-today-title]').textContent,
+        path: [...document.querySelectorAll('[data-today-path] li')].map(li => li.textContent),
+        pathHidden: document.querySelector('.fd-path').hidden,
+        lead: document.querySelector('[data-daily-lead-title]').textContent,
+        wire: [...document.querySelectorAll('.fd-wire-list li')].filter(li => !li.hidden).map(li => li.querySelector('a').target),
+        fits: document.documentElement.scrollWidth <= innerWidth + 1
+      }));
+      await ctx.close();
+      return state;
+    };
+    const onClass = await frontAt(classDay.date, 1280);
+    assert(onClass.label.startsWith('Today in class'), 'a class day is labelled as one: ' + onClass.label);
+    assert.strictEqual(onClass.title, classDay.topicTitle, 'today\u2019s topic comes from the schedule');
+    const lunchAt = onClass.path.indexOf('Lunch');
+    assert(lunchAt > -1 && /^after lunch/i.test(onClass.path[lunchAt + 1]), 'Lunch sits before the after-lunch step: ' + onClass.path);
+    assert.strictEqual(onClass.path.length, classDay.agenda.length + 1, 'every agenda step is on the path');
+    assert(onClass.lead && !/^Today\u2019s top story$/.test(onClass.lead), 'the headline is filled from the daily news');
+    assert(onClass.wire.every(t => t === '_blank'), 'only filled wire slots show');
+    const onGap = await frontAt(gap, 1280);
+    assert(onGap.label.startsWith('No class today'), 'a day without class says so: ' + onGap.label);
+    assert(onGap.title.startsWith('Next class:') && onGap.pathHidden, 'it names the next class and hides the class-day path');
+    assert(nextAfterGap && onGap.title.length > 'Next class: '.length, 'the next class is found');
+    const offEnd = await frontAt(afterAll, 400);
+    assert.strictEqual(offEnd.title, 'No class is scheduled', 'past the schedule, nothing is invented');
+    assert(offEnd.fits, 'the front door fits 400px');
+
     assert.deepStrictEqual(errors, [], 'no page errors');
-    console.log('PASS: topic page carry-over, modules, autosave, projector, gather and parse, 400px.');
+    console.log('PASS: topic page carry-over, modules, autosave, projector, gather and parse, 400px; front door from the schedule.');
   } finally {
     await browser.close();
     server.close();

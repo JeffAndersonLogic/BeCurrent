@@ -562,6 +562,9 @@ glob(PREVIEW, /\.html$/).forEach(f => studentPages.push(f));
 (fs.existsSync(PREVIEW) ? fs.readdirSync(PREVIEW) : [])
   .filter(d => fs.statSync(path.join(PREVIEW, d)).isDirectory())
   .forEach(d => glob(path.join(PREVIEW, d), /\.html$/).forEach(f => studentPages.push(f)));
+// The new front door's preview, and the script it alone loads.
+studentPages.push(path.join(ROOT, 'home-preview.html'));
+studentPages.push(path.join(ROOT, 'assets', 'js', 'becurrent-home.js'));
 [TOPIC_JS].forEach(f => studentPages.push(f));
 [RENDERER].forEach(f => studentPages.push(f));
 
