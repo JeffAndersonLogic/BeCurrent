@@ -1,46 +1,49 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  "reviewed": "2026-12-17",
-  "lead": {
-    "category": "World / Diplomacy",
-    "headline": "Russia and Ukraine carry out their largest prisoner exchange of the war",
-    "dek": "Officials said each side returned 502 prisoners on Wednesday. The exchange brought the total released over two days to just over 2,000.",
-    "source": "Associated Press",
-    "published": "December 16, 2026",
-    "url": "https://apnews.com/article/34d78ab93323acf8ffc1656803792968"
+  reviewed: "2026-12-17",
+  lead: {
+    category: "U.S. / Democracy",
+    headline: "Who's behind a firm profiting from U.S. rare earth investments? Not even Congress knows",
+    dek: "Commerce Secretary Howard Lutnick faces scrutiny for his role in a secretive, multi-billion-dollar deal to mine rare earth minerals.",
+    source: "NPR",
+    published: "December 16, 2026",
+    url: "https://www.npr.org/2026/12/16/nx-s1-6081054/whos-behind-a-firm-profiting-from-u-s-rare-earth-investments-not-even-congress-knows",
+    image: "https://media.npr.org/include/images/facebook-default-wide-s1400-c85.jpg",
+    imageCredit: "Image: NPR",
+    imageCreditUrl: "https://www.npr.org/2026/12/16/nx-s1-6081054/whos-behind-a-firm-profiting-from-u-s-rare-earth-investments-not-even-congress-knows"
   },
-  "wire": [
+  wire: [
     {
-      "category": "Indiana / Public Policy",
-      "headline": "Indiana seeks to bring back summer food benefits for children",
-      "dek": "Gov. Mike Braun said Indiana requested to rejoin SUN Bucks after sitting out in 2025 and 2026. The federal program helps eligible families buy groceries when school is out.",
-      "source": "WFYI",
-      "published": "December 16, 2026",
-      "url": "https://www.wfyi.org/statewide/2026-12-16/after-two-years-summer-food-program-for-children-could-be-back"
+      category: "World / International",
+      headline: "Andy Burnham says UK will abolish Parliament's unelected House of Lords before 2030",
+      dek: "The U.K. will sweep away 700 years of tradition by abolishing Parliament’s unelected House of Lords as part of a major package of economic and political reforms, Prime Minister Andy Burnham said Thursday.",
+      source: "PBS News",
+      published: "December 17, 2026",
+      url: "https://www.pbs.org/newshour/world/andy-burnham-says-uk-will-abolish-parliaments-unelected-house-of-lords-before-2030"
     },
     {
-      "category": "U.S. / Sports",
-      "headline": "College sports bill would cap international players on most Division I teams",
-      "dek": "The House version would generally limit international players to 20% of a roster starting in 2029. The proposal goes back to the Senate and is not law.",
-      "source": "Associated Press",
-      "published": "December 16, 2026",
-      "url": "https://apnews.com/article/congress-college-sports-international-82b27efd6151a55d0e6a60aa93652f7f"
+      category: "Technology",
+      headline: "The 'China Shock' led to mass layoffs in the 2000s. How can the U.S. better prepare for AI?",
+      dek: "Offshoring jobs to China led to mass layoffs in the 2000s and helped trigger a decade of political upheaval. How can the U.S. better prepare today's workforce for potential AI job shocks?",
+      source: "NPR",
+      published: "December 17, 2026",
+      url: "https://www.npr.org/2026/12/17/nx-s1-6003539/china-shock-layoffs-lessons-for-ai"
     },
     {
-      "category": "Science / Health",
-      "headline": "FDA approves its first blood test to screen for multiple cancers",
-      "dek": "The prescription test is approved for adults 50 and older who are not already being evaluated for suspected cancer. The FDA says it does not replace routine cancer screenings.",
-      "source": "FDA",
-      "published": "December 15, 2026",
-      "url": "https://www.fda.gov/news-events/press-announcements/first-fda-approval-multi-cancer-detection-blood-test-adults-aged-50-and-older"
+      category: "U.S. / Government",
+      headline: "Watch Live: Lutnick testifies at Senate hearing on Nvidia scandal",
+      dek: "Commerce Secretary Howard Lutnick is defending himself under skeptical questioning from both Democrats and Republicans. Follow live updates.",
+      source: "CBS News",
+      published: "December 17, 2026",
+      url: "https://www.cbsnews.com/live-updates/howard-lutnick-senate-hearing-nvidia-chips-jensen-huang/"
     },
     {
-      "category": "Indiana / Arts",
-      "headline": "Indianapolis jazz trio puts its spin on a holiday classic",
-      "dek": "The Sock Joplin Trio performed a song from A Charlie Brown Christmas at Broadway United Methodist Church. Mirror Indy recorded the performance.",
-      "source": "Mirror Indy",
-      "published": "December 16, 2026",
-      "url": "https://mirrorindy.org/sock-joplin-trio-christmas-carol-mirror-indy-2026/"
+      category: "U.S. / Government",
+      headline: "House votes overwhelmingly to override Trump's Epstein transparency bill veto. Senate comes next",
+      dek: "The override came with remarkable speed as Democrats and Republicans united against Trump less than 12 hours after his veto message was received.",
+      source: "PBS News",
+      published: "December 17, 2026",
+      url: "https://www.pbs.org/newshour/politics/house-votes-overwhelmingly-to-override-trumps-epstein-transparency-bill-veto-senate-comes-next"
     }
   ]
 };
