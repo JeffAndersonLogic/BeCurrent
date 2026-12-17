@@ -15,6 +15,13 @@
  *   modules   an object keyed by the seven fixed ids below. A module set to null
  *             (or left out) is drawn dimmed as "Not used today".
  *
+ * Inside a module (all optional): `chapters` (a number, or { ch, paras, title } for
+ * part of one), `terms` (pairs, or a path such as "magicSchool.glossary"), `boxes`
+ * (a label and a topic field, shown in that field's own words), `sort`,
+ * `magicSchool`, `questions`, and `stages`: a lead line, a reading, an evidence desk
+ * or the MagicSchool block, then the questions that part leads to, so a chatbot
+ * game's rounds keep their play order on the page and in Gather.
+ *
  * Questions are named by number, so their text and help stay in the topic's own
  * `questions` list and the module map cannot disagree with it. Every question has
  * to be placed in exactly one module; `resolveTopic` throws otherwise, because a
@@ -112,13 +119,25 @@ function resolveTopic(unit, topic) {
           + 'Links stay in the Canvas assignment only.');
       }
     }
+    // Questions either sit at the end of the module or inside one of its stages
+    // (a stage is a reading, an activity and the questions it leads to, so a
+    // chatbot game's rounds keep their play order). Stage questions come first in
+    // the page, so they are resolved first and Gather meets them in that order.
+    const stageQs = (content.stages || []).flatMap((st, k) =>
+      (st.questions || []).map(ref => Object.assign(questionOf(ref, def.id), { stage: k })));
     return Object.assign({}, def, { used: true, content,
-      questions: (content.questions || []).map(ref => questionOf(ref, def.id)) });
+      questions: stageQs.concat((content.questions || []).map(ref => questionOf(ref, def.id))) });
   });
 
   (topic.questions || []).forEach((q, i) => {
     if (!seen.has(i + 1)) throw new Error(`${where}: question ${i + 1} is on no module, so no student can answer it`);
   });
+
+  // The sort is one capture point with fixed element ids: one module, and only if
+  // the topic has a sort to draw.
+  const sorted = modules.filter(m => m.used && m.content.sort);
+  if (sorted.length > 1) throw new Error(`${where}: the sort is placed in ${sorted.map(m => m.id).join(' and ')}`);
+  if (sorted.length && !topic.sort) throw new Error(`${where}: module ${sorted[0].id} shows a sort, but the topic has none`);
 
   const delivery = modules.find(m => m.id === 'delivery');
   if (delivery.used && !(delivery.content.cards || []).length) {
@@ -129,11 +148,43 @@ function resolveTopic(unit, topic) {
 
 // ── Pieces ───────────────────────────────────────────────────────────────────
 
-function paragraphs(topic, indexes) {
-  return (indexes || []).map(i => {
-    const ch = topic.chapters[i];
-    if (!ch) throw new Error(`${topic.key}: no chapter ${i}`);
-    return `<div class="bt-reading"><h3 class="bt-sh">${E(ch.title)}</h3>${ch.paragraphs.map(p => `<p>${E(p)}</p>`).join('')}</div>`;
+// A chapter is named by number, or as { ch, paras, title } to use part of one
+// (a chapter whose first half belongs to one module and second half to another).
+function paragraphs(topic, refs) {
+  return (refs || []).map(ref => {
+    const part = typeof ref === 'object' ? ref : { ch: ref };
+    const ch = topic.chapters[part.ch];
+    if (!ch) throw new Error(`${topic.key}: no chapter ${part.ch}`);
+    const paras = part.paras ? part.paras.map(i => {
+      if (ch.paragraphs[i] == null) throw new Error(`${topic.key}: chapter ${part.ch} has no paragraph ${i}`);
+      return ch.paragraphs[i];
+    }) : ch.paragraphs;
+    return `<div class="bt-reading"><h3 class="bt-sh">${E(part.title || ch.title)}</h3>${paras.map(p => `<p>${E(p)}</p>`).join('')}</div>`;
+  }).join('');
+}
+
+// A value named by its path in the topic ("magicSchool.workplace"), so a box on
+// the new page shows the same words as the live page instead of a second copy.
+function field(topic, path) {
+  const v = String(path).split('.').reduce((o, k) => (o == null ? o : o[k]), topic);
+  if (v == null || v === '') throw new Error(`${topic.key}: no ${path}`);
+  return v;
+}
+
+function boxes(topic, list) {
+  return (list || []).map(b => {
+    let v = b.text || field(topic, b.field);
+    let label = b.label;
+    // Text that opens with its own capitalised label ("CONSTRUCTED WORKPLACE
+    // EXAMPLE - not a real company policy: ...") gives the box that label, so the
+    // words are not shown twice. The qualifier after the dash stays in the text.
+    const lead = typeof v === 'string' && !label && v.match(/^([A-Z][A-Z ]+[A-Z])(?:\s+-\s+([^:]+))?:\s*/);
+    if (lead) {
+      label = lead[1].charAt(0) + lead[1].slice(1).toLowerCase();
+      v = (lead[2] ? lead[2].charAt(0).toUpperCase() + lead[2].slice(1) + '. ' : '') + v.slice(lead[0].length);
+    }
+    const body = Array.isArray(v) ? `<ul>${v.map(x => `<li>${E(x)}</li>`).join('')}</ul>` : `<p>${E(v)}</p>`;
+    return `<div class="bt-box${b.red ? ' bt-box-red' : ''}"><span class="bt-label">${E(label || '')}</span>${body}</div>`;
   }).join('');
 }
 
@@ -146,33 +197,81 @@ function questionBlock(q, opts) {
     + '</div>';
 }
 
+// The module's closing questions: the ones that are not inside a stage.
 function questionsOf(m, opts) {
-  return (m.questions || []).map(q => questionBlock(q, opts)).join('');
+  return (m.questions || []).filter(q => q.stage == null).map(q => questionBlock(q, opts)).join('');
+}
+
+// An evidence desk: dated sources side by side, each with what it does and does
+// not establish. Desks live in the topic (magicSchool.evidenceDesks) and are named
+// by id, so the live page and this one show the same passages.
+function evidenceDesk(topic, id) {
+  const ms = topic.magicSchool || {};
+  const desk = (ms.evidenceDesks || []).find(d => d.id === id);
+  if (!desk) throw new Error(`${topic.key}: no evidence desk ${id}`);
+  const table = desk.comparison && ms.comparison
+    ? `<div class="bt-table"><table><caption>A dated comparison, not a forecast</caption><thead><tr><th scope="col">Compare</th>${desk.cards.map(c => `<th scope="col">Source ${E(String(c.id).toUpperCase())}</th>`).join('')}</tr></thead><tbody>${ms.comparison.map(([label, ...cells]) => `<tr><th scope="row">${E(label)}</th>${cells.map(x => `<td>${E(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`
+      + (ms.numberExample ? boxes(topic, [{ field: 'magicSchool.numberExample', red: true }]) : '') : '';
+  const card = c => `<article class="bt-src"><span class="bt-label">Source ${E(String(c.id).toUpperCase())}</span><h3>${E(c.title)}</h3><p class="bt-meta">${E(c.author)}. ${E(c.date)}.</p>`
+    + (c.excerpt ? `<blockquote>${E(c.excerpt)}</blockquote><p class="bt-meta">${E(c.location)} ${E(c.excerptNote || '')}</p>` : '')
+    + `<details><summary>${c.excerpt ? 'Checking notes' : 'What it found'}</summary><p>${E(c.summary)}</p><p><strong>What this does not establish:</strong> ${E(c.limit)}</p></details>`
+    + `<a class="bt-out" href="${E(c.url)}" target="_blank" rel="noopener noreferrer">Open the original<span class="bt-sr"> (${E(c.title)})</span> ↗</a></article>`;
+  return `<div class="bt-box"><span class="bt-label">${E(desk.title)}</span><p>${E(desk.directions)}</p></div>${table}<div class="bt-srcs">${desk.cards.map(card).join('')}</div>`;
+}
+
+// Stages: each one is a lead line, its reading, an optional desk or MagicSchool
+// block, and then the questions it leads to.
+function stagesOf(topic, m) {
+  const st = m.content.stages || [];
+  return st.map((s, k) => {
+    const lead = s.lead === true ? (topic.chapters[typeof s.chapters[0] === 'object' ? s.chapters[0].ch : s.chapters[0]] || {}).activity : s.lead;
+    return `<div class="bt-stage"><span class="bt-label">${E(s.label || `Part ${k + 1} of ${st.length}`)}</span>${lead ? `<p class="bt-lead">${E(lead)}</p>` : ''}`
+      + paragraphs(topic, s.chapters) + boxes(topic, s.boxes)
+      + (s.desk ? evidenceDesk(topic, s.desk) : '')
+      + (s.magicSchool ? magicSchoolBlock(topic, m.content.magicSchool) : '')
+      + m.questions.filter(q => q.stage === k).map(q => questionBlock(q)).join('') + '</div>';
+  }).join('');
 }
 
 function readBody(topic, m) {
   const c = m.content;
   const scenario = c.scenario && topic.magicSchool && topic.magicSchool.scenario
     ? `<div class="bt-box bt-box-red"><span class="bt-label">Your first decision</span><p>${E(topic.magicSchool.scenario)}</p></div>` : '';
-  const terms = (c.terms || []).length
-    ? `<div class="bt-box"><span class="bt-label">Key terms</span><dl class="bt-terms">${c.terms.map(([t, d]) => `<dt>${E(t)}</dt><dd>${E(d)}</dd>`).join('')}</dl></div>` : '';
-  return paragraphs(topic, c.chapters) + terms + scenario + questionsOf(m);
+  // Terms are listed in the map, or named by path ("magicSchool.glossary").
+  const termList = typeof c.terms === 'string' ? field(topic, c.terms) : (c.terms || []);
+  const terms = termList.length
+    ? `<div class="bt-box"><span class="bt-label">Key terms</span><dl class="bt-terms">${termList.map(([t, d]) => `<dt>${E(t)}</dt><dd>${E(d)}</dd>`).join('')}</dl></div>` : '';
+  return paragraphs(topic, c.chapters) + terms + scenario + boxes(topic, c.boxes)
+    + (c.magicSchool && !(c.stages || []).some(s => s.magicSchool) ? magicSchoolBlock(topic, c.magicSchool) : '')
+    + stagesOf(topic, m) + questionsOf(m) + (c.sort ? sortBlock(topic) : '');
 }
 
 function watchBody(topic, m) {
-  const vids = (m.content.videos || []).map(i => {
+  const c = m.content;
+  const vids = (c.videos || []).map(i => {
     const v = (topic.openingVideos || [])[i];
     if (!v) throw new Error(`${topic.key}: no opening video ${i}`);
     return v;
   });
+  // An optional review clip (the topic's `clip`) says so on its card.
+  if (c.clip) {
+    if (!topic.clip) throw new Error(`${topic.key}: the watch module names a clip, but the topic has none`);
+    vids.push(Object.assign({}, topic.clip, { optional: true, note: topic.clip.assigned }));
+  }
   const total = vids.length;
-  return `<div class="bt-clips">${vids.map((v, i) => `<article class="bt-clip"><span class="bt-label">Clip ${i + 1} of ${total}${v.duration ? ' · ' + E(v.duration) : ''}</span><h3>${E(v.title)}</h3><p class="bt-meta">${E(v.source)}</p><p class="bt-prompt"><strong>Watch for:</strong> ${E(v.prompt)}</p>${v.note ? `<p class="bt-meta">${E(v.note)}</p>` : ''}<a class="bt-out" href="${E(v.url)}" target="_blank" rel="noopener noreferrer">Open the clip in a new tab<span class="bt-sr"> (${E(v.title)})</span> ↗</a></article>`).join('')}</div>` + questionsOf(m);
+  // Chapter cues are viewing landmarks, never extra questions.
+  const cues = v => (v.chapters || []).length
+    ? `<details><summary>Chapter guide</summary><ol class="bt-cues">${v.chapters.map(([t, name]) => `<li><span>${E(t)}</span> ${E(name)}</li>`).join('')}</ol></details>` : '';
+  const tag = (v, i) => (v.optional ? 'Optional review' : total > 1 ? `Clip ${i + 1} of ${total}` : 'The clip') + (v.duration ? ' · ' + E(v.duration) : '');
+  return (c.lead ? `<p class="bt-lead">${E(c.lead)}</p>` : '')
+    + `<div class="bt-clips">${vids.map((v, i) => `<article class="bt-clip"><span class="bt-label">${tag(v, i)}</span><h3>${E(v.title)}</h3><p class="bt-meta">${E(v.source)}</p><p class="bt-prompt"><strong>Watch for:</strong> ${E(v.prompt)}</p>${v.note ? `<p class="bt-meta">${E(v.note)}</p>` : ''}${cues(v)}<a class="bt-out" href="${E(v.url)}" target="_blank" rel="noopener noreferrer">Open the clip in a new tab<span class="bt-sr"> (${E(v.title)})</span> ↗</a></article>`).join('')}</div>` + questionsOf(m);
 }
 
 function sourceBody(topic, m) {
   const c = m.content;
+  // `sourceCards` is the instruction above the cards, in the content's own words.
   const cards = c.sourceCards && topic.magicSchool && topic.magicSchool.sourceCards
-    ? `<div class="bt-box"><span class="bt-label">Choose claim A or B</span><p>Both passages come from the opening paragraph of the same court record. Read your passage, then open the original if you can. If it will not open, say so in your answer: “provided excerpt only; original not opened.”</p></div><div class="bt-srcs">${topic.magicSchool.sourceCards.map(s => `<article class="bt-src"><span class="bt-label">Claim ${E(String(s.id).toUpperCase())}</span><h3>${E(s.claim)}</h3><p class="bt-meta">${E(s.title)}. ${E(s.author)}. ${E(s.date)}. ${E(s.location)}.</p><blockquote>${E(s.excerpt)}</blockquote><p class="bt-meta"><strong>Vocabulary:</strong> ${E(s.vocabulary)}</p><a class="bt-out" href="${E(s.url)}" target="_blank" rel="noopener noreferrer">Open the original record ↗</a></article>`).join('')}</div>` : '';
+    ? `<div class="bt-box"><span class="bt-label">Choose claim A or B</span><p>${E(c.sourceCards)}</p></div><div class="bt-srcs">${topic.magicSchool.sourceCards.map(s => `<article class="bt-src"><span class="bt-label">Claim ${E(String(s.id).toUpperCase())}</span><h3>${E(s.claim)}</h3><p class="bt-meta">${E(s.title)}. ${E(s.author)}. ${E(s.date)}. ${E(s.location)}.</p><blockquote>${E(s.excerpt)}</blockquote><p class="bt-meta"><strong>Vocabulary:</strong> ${E(s.vocabulary)}</p><a class="bt-out" href="${E(s.url)}" target="_blank" rel="noopener noreferrer">Open the original record ↗</a></article>`).join('')}</div>` : '';
   // Constructed write-ups always say so above them, in the content's own words.
   const examples = c.examples
     ? `<div class="bt-box bt-box-red"><span class="bt-label">Constructed teaching examples</span><p>${E(c.examples.note)}</p></div><div class="bt-srcs">${c.examples.items.map(x => `<article class="bt-src"><span class="bt-label">${E(x.name)}</span><h3>${E(x.headline)}</h3><blockquote>${E(x.lede)}</blockquote></article>`).join('')}</div>` : '';
@@ -180,15 +279,18 @@ function sourceBody(topic, m) {
     ? `<div class="bt-box"><span class="bt-label">${E(c.steps.label)}</span><ol>${c.steps.items.map(x => `<li>${E(x)}</li>`).join('')}</ol></div>` : '';
   const list = c.sources && (topic.sources || []).length
     ? `<details class="bt-box"><summary>All of today's sources</summary><ul>${topic.sources.map(s => `<li><a href="${E(s.url)}" target="_blank" rel="noopener noreferrer">${E(s.name)} ↗</a> ${E(s.note)}</li>`).join('')}</ul></details>` : '';
-  return paragraphs(topic, c.chapters) + examples + steps + cards + list + questionsOf(m);
+  return paragraphs(topic, c.chapters) + boxes(topic, c.boxes) + examples + steps + cards + stagesOf(topic, m) + list + questionsOf(m);
 }
 
 function sortBlock(topic) {
   const s = topic.sort;
   if (!s) return '';
-  return `<div class="bt-sort" data-capture="sort"><span class="bt-label">Practice sort</span><h3 class="bt-sh">${E(s.prompt)}</h3>`
+  // An optional sort is filed only if the student tried it (as on the live AI
+  // pages). A sample-workflow sort shows suggestions, not a score.
+  const flags = (s.optional ? ' data-optional="true"' : '') + (s.sampleClassifications ? ' data-suggested="true"' : '');
+  return `<div class="bt-sort" data-capture="sort"${flags}><span class="bt-label">${s.optional ? 'Optional practice' : 'Practice sort'}</span><h3 class="bt-sh">${E(s.prompt)}</h3>`
     + `<div class="bt-sort-grid">${s.items.map((r, i) => `<div class="bt-sort-card"><label for="sort-${i + 1}">${i + 1}. ${E(r[0])}</label><select id="sort-${i + 1}" data-sort="${i + 1}" data-prompt="${E(r[0])}" data-correct="${E(r[1])}" data-explanation="${E(r[2])}"><option value="">Choose one</option>${s.options.map(o => `<option value="${E(o)}">${E(o)}</option>`).join('')}</select><p class="bt-fb" id="sort-feedback-${i + 1}" data-sort-feedback="${i + 1}" hidden></p></div>`).join('')}</div>`
-    + `<button type="button" class="bt-btn" id="check-sort">Check my sort</button><p class="bt-fb" id="sort-status" role="status">Practice is not graded. Check, read the explanation, and correct.</p></div>`;
+    + `<button type="button" class="bt-btn" id="check-sort">${s.sampleClassifications ? 'Compare with the samples' : 'Check my sort'}</button><p class="bt-fb" id="sort-status" role="status">${s.sampleClassifications ? 'These are sample workflows, not a score. Different choices can be defended.' : 'Practice is not graded. Check, read the explanation, and correct.'}${s.optional ? ' You do not have to do it.' : ''}</p></div>`;
 }
 
 function magicSchoolBlock(topic, block) {
@@ -208,12 +310,17 @@ function magicSchoolBlock(topic, block) {
   const button = port.length
     ? `<div class="bt-msg"><button type="button" class="bt-btn" data-ms-build data-ms-slots="${E(port.map(q => q.slot).join(' '))}" data-ms-starter="${E(ms.starter || '')}">Build my MagicSchool message</button><p class="bt-meta">It copies your answers so far, starting with ${E(ms.starter || 'your starter')}. Read it before you paste, and take out anything private.</p><p class="bt-status" data-ms-status role="status" aria-live="polite"></p><label class="bt-label" for="ms-message" data-ms-label hidden>Your MagicSchool message</label><textarea class="bt-out-box" id="ms-message" data-ms-preview readonly hidden></textarea></div>` : '';
   // The room link is never on this page: it is in the Canvas assignment only.
-  return `<div class="bt-box bt-ms"><span class="bt-label">MagicSchool · link in today's Canvas assignment</span><h3 class="bt-sh">${E(ms.name)}</h3><ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>${button}${topic.privacy ? `<p class="bt-meta">${E(topic.privacy)}</p>` : ''}</div>`;
+  // `help` names topic.magicSchool fields (support, lunch, outage) shown folded.
+  const help = (ms.help || []).length
+    ? `<details><summary>${E(ms.helpLabel || 'Support, lunch, or a restarted chat')}</summary>${ms.help.map(k => `<p>${E(field(topic, 'magicSchool.' + k))}</p>`).join('')}</details>` : '';
+  return `<div class="bt-box bt-ms"><span class="bt-label">MagicSchool · link in today's Canvas assignment</span><h3 class="bt-sh">${E(ms.name)}</h3><ol>${steps.map(s => `<li>${s}</li>`).join('')}</ol>${button}${help}${topic.privacy ? `<p class="bt-meta">${E(topic.privacy)}</p>` : ''}</div>`;
 }
 
 function callBody(topic, m) {
   const c = m.content;
-  return paragraphs(topic, c.chapters) + (c.sort ? sortBlock(topic) : '') + magicSchoolBlock(topic, c.magicSchool) + questionsOf(m);
+  const msInStage = (c.stages || []).some(s => s.magicSchool);
+  return paragraphs(topic, c.chapters) + boxes(topic, c.boxes) + (c.sort ? sortBlock(topic) : '')
+    + (msInStage ? '' : magicSchoolBlock(topic, c.magicSchool)) + stagesOf(topic, m) + questionsOf(m);
 }
 
 function confidenceRow() {
@@ -222,7 +329,8 @@ function confidenceRow() {
 
 function checkpointBody(topic, m) {
   const c = m.content;
-  return paragraphs(topic, c.chapters) + questionsOf(m, { confidence: c.confidence }) + (c.confidence ? confidenceRow() : '');
+  return (c.lead ? `<p class="bt-lead">${E(c.lead)}</p>` : '') + paragraphs(topic, c.chapters) + boxes(topic, c.boxes)
+    + questionsOf(m, { confidence: c.confidence }) + (c.confidence ? confidenceRow() : '');
 }
 
 function traceBody(topic, m) {

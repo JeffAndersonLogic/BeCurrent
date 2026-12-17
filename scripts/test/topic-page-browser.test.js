@@ -209,6 +209,61 @@ const PAGE = '/preview/ai/topic-03.html';
     await page.goto(root + '/news-literacy/index.html');
     assert.strictEqual(await page.locator('a[href="topic-01.html"]').count(), 1, 'the News Literacy hub links its topic');
 
+    // 6c. AI2, AI4 and AI5 in the topic layout (preview): every answer box is found
+    // wherever its stage put it, Gather files the eight slots in play order, and an
+    // optional sort is filed only once it is tried.
+    const aiUnit = require('../lib/unit-content/ai');
+    const expectOrder = {
+      2: ['ai-q1', 'ai-q2', 'ai-q3', 'ai-q4', 'ai-q5', 'ai-q6', 'ai-q7', 'ai-q8'],
+      4: ['ai-q1', 'ai-q2', 'ai-q3', 'ai-q4', 'ai-q5', 'ai-q6', 'ai-q7', 'ai-practice-sort', 'ai-q8'],
+      5: ['ai-q1', 'ai-practice-sort', 'ai-q2', 'ai-q3', 'ai-q4', 'ai-q5', 'ai-q6', 'ai-q7', 'ai-q8']
+    };
+    for (const n of [2, 4, 5]) {
+      const t = aiUnit.topics.find(x => x.n === n);
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      const p = await ctx.newPage();
+      p.on('pageerror', e => errors.push(`AI${n}: ` + e.message));
+      p.setDefaultTimeout(8000);
+      await p.addInitScript(() => {
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+          write: async items => { window.__copied = await (await items[0].getType('text/plain')).text(); },
+          writeText: async () => {}
+        } });
+      });
+      await p.goto(root + `/preview/ai/topic-0${n}.html`);
+      await p.click('#gather-work');
+      const untouched = CORE.parseSubmission(await p.inputValue('#copy-preview'), 'test_student_text.txt');
+      assert(!untouched.responses.some(r => r.slotId === 'ai-practice-sort'), `AI${n}: an untried optional sort is not filed`);
+      for (let q = 1; q <= t.questions.length; q++) {
+        const panel = await p.evaluate(k => document.getElementById('ai-q' + k).closest('[data-module-panel]').id, q);
+        await p.click(`[data-open="${panel}"]`);
+        await p.fill('#ai-q' + q, `AI${n} answer ${q}.`);
+        await p.click(`[data-close="${panel}"]`);
+      }
+      if (t.sort) {
+        const panel = await p.evaluate(() => document.getElementById('sort-1').closest('[data-module-panel]').id);
+        await p.click(`[data-open="${panel}"]`);
+        for (let i = 0; i < t.sort.items.length; i++) await p.selectOption('#sort-' + (i + 1), t.sort.items[i][1]);
+        await p.click('#check-sort');
+        if (t.sort.sampleClassifications) assert.match(await p.textContent('#sort-status'), /sample workflows, not a score/, `AI${n}: sample sort is not scored`);
+        await p.click(`[data-close="${panel}"]`);
+      }
+      await p.click('[data-open="mod-checkpoint"]');
+      await p.click('[data-conf="4"]');
+      await p.click('[data-close="mod-checkpoint"]');
+      await p.evaluate(() => { window.__copied = undefined; });
+      await p.click('#gather-work');
+      await p.waitForFunction(() => typeof window.__copied === 'string');
+      const parsed = CORE.parseSubmission(await p.inputValue('#copy-preview'), 'test_student_text.txt');
+      assert.deepStrictEqual(parsed.exceptions, [], `AI${n}: no exceptions: ` + JSON.stringify(parsed.exceptions));
+      assert.deepStrictEqual(parsed.responses.map(r => r.slotId), expectOrder[n], `AI${n}: records in play order`);
+      assert.strictEqual(parsed.responses.find(r => r.slotId === 'ai-q8').confidence, '4', `AI${n}: confidence on the checkpoint`);
+      assert(!/magicschool\.ai/i.test(await p.content()), `AI${n}: no MagicSchool link on the page`);
+      await p.setViewportSize({ width: 400, height: 850 });
+      assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `AI${n} fits 400px`);
+      await ctx.close();
+    }
+
     // 7. The front door preview: today's class comes from the schedule, on the
     // school's date; a day without class says so; the headline is filled.
     global.window = {};

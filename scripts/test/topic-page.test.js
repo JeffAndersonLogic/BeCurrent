@@ -45,7 +45,8 @@ units.forEach(unit => unit.topics.filter(t => t.modules).forEach(topic => {
 
   // Gather reads [data-capture]: every answer box and the sort, nothing else.
   const captures = (html.match(/data-capture="/g) || []).length;
-  ok(captures === slots.length + (topic.modules.call && topic.modules.call.sort ? 1 : 0),
+  const sorted = Object.values(topic.modules).some(m => m && m.sort);
+  ok(captures === slots.length + (sorted ? 1 : 0),
     `${where}: ${captures} capture points, expected every question plus the sort`);
 
   // The page reads the prefix the content file names.
@@ -67,16 +68,21 @@ units.forEach(unit => unit.topics.filter(t => t.modules).forEach(topic => {
 }));
 ok(pages > 0, 'no topic carries a module map yet');
 
-// 3. AI3 carries over: the preview uses the live page's exact keys and IDs.
+// 3. Every converted AI topic carries over: the preview uses the live page's exact
+// keys and IDs (spring gets new keys only when the unit goes live).
 const ai = require('../lib/unit-content/ai');
+ai.topics.filter(t => t.modules).forEach(t => {
+  const live = fs.readFileSync(path.join(ROOT, 'ai', t.page), 'utf8');
+  const liveLesson = (live.match(/data-lesson="([^"]+)"/) || [])[1];
+  ok(t.capture.prefix === `bcv2-video-first-${liveLesson}-`, `${t.key} prefix differs from the key family video-first.js uses on the live page`);
+  const liveSlots = (live.match(/data-slot="([^"]+)"/g) || []).map(m => m.slice(11, -1)).sort();
+  const newSlots = resolveTopic(ai, t).questions.map(q => q.slot).sort();
+  ok(JSON.stringify(liveSlots) === JSON.stringify(newSlots), `${t.key} response IDs differ: live ${liveSlots} / new ${newSlots}`);
+  ok((live.match(/data-sort-slot="([^"]+)"/) || [])[1] === t.capture.sortSlot, `${t.key} sort slot differs from the live page`);
+  ok((live.match(/data-sort-label="([^"]+)"/) || [])[1] === t.capture.sortLabel, `${t.key} sort label differs from the live page`);
+  ok((live.match(/data-gather-heading="([^"]+)"/) || [])[1] === t.capture.heading, `${t.key} gather heading differs from the live page`);
+});
 const ai3 = ai.topics.find(t => t.key === 'ai-t03');
-const live = fs.readFileSync(path.join(ROOT, 'ai', ai3.page), 'utf8');
-const liveLesson = (live.match(/data-lesson="([^"]+)"/) || [])[1];
-ok(ai3.capture.prefix === `bcv2-video-first-${liveLesson}-`, 'AI3 prefix differs from the key family video-first.js uses on the live page');
-const liveSlots = (live.match(/data-slot="([^"]+)"/g) || []).map(m => m.slice(11, -1)).sort();
-const newSlots = resolveTopic(ai, ai3).questions.map(q => q.slot).sort();
-ok(JSON.stringify(liveSlots) === JSON.stringify(newSlots), `AI3 response IDs differ: live ${liveSlots} / new ${newSlots}`);
-ok((live.match(/data-sort-slot="([^"]+)"/) || [])[1] === ai3.capture.sortSlot, 'AI3 sort slot differs from the live page');
 
 // 4. The renderer refuses what would lose work or leak a link.
 const clone = o => JSON.parse(JSON.stringify(o));

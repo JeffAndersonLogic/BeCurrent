@@ -127,6 +127,17 @@ a.bt-mod:hover,button.bt-mod:hover{transform:translateY(-2px);box-shadow:var(--s
 .bt-src h3{font:700 17px/1.35 var(--body)}
 .bt-prompt{font:italic 15px/1.5 var(--body)}
 .bt-src blockquote{margin:0;padding:10px 12px;border-left:3px solid var(--signal);background:var(--ink-tint);font:italic 15px/1.55 var(--body)}
+/* Stages: a lead line, its reading, then the questions it leads to */
+.bt-stage{display:grid;gap:16px;padding-top:18px;border-top:3px solid var(--signal)}
+.bt-stage>.bt-label{font-size:13px}
+.bt-lead{font:700 16px/1.5 var(--ui)}
+.bt-table{overflow-x:auto}
+.bt-table table{width:100%;border-collapse:collapse;font:15px/1.45 var(--body)}
+.bt-table caption{text-align:left;font:700 13px var(--label);text-transform:uppercase;letter-spacing:.06em;padding-bottom:6px}
+.bt-table th,.bt-table td{border:1px solid var(--paper-line);padding:8px 10px;text-align:left;vertical-align:top}
+.bt-table thead th,.bt-table th[scope="row"]{font:700 14px var(--ui);background:var(--ink-tint)}
+.bt-cues{margin:6px 0 0;padding-left:0;list-style:none;display:grid;gap:2px;font:14px/1.45 var(--body)}
+.bt-cues span{display:inline-block;min-width:3.4em;font:700 13px var(--ui)}
 .bt-chain-link{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .bt-chain-link div{border:1px solid var(--paper-line);border-radius:12px;padding:14px}
 

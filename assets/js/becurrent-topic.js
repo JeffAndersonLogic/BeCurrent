@@ -96,6 +96,8 @@
     all('[data-capture]').forEach(function (el) {
       if (el.dataset.capture === 'sort') {
         var picks = all('[data-sort]', el);
+        // An optional sort is never on the to-do list.
+        if (el.dataset.optional === 'true') return;
         list.push({ label: 'Practice sort', started: picks.some(function (s) { return s.value; }),
           ready: picks.every(function (s) { return s.value; }), target: picks.filter(function (s) { return !s.value; })[0] || picks[0] });
       } else {
@@ -144,12 +146,17 @@
       var fb = document.querySelector('[data-sort-feedback="' + el.dataset.sort + '"]');
       if (fb) {
         fb.hidden = false;
-        fb.textContent = (right ? 'Correct. ' : el.value ? 'Try again. ' : 'Choose an answer. ') + (el.dataset.explanation || '');
+        fb.textContent = (el.closest('[data-suggested="true"]')
+          ? (el.value ? 'Sample: ' + el.dataset.correct + '. ' : 'Choose one first. ')
+          : (right ? 'Correct. ' : el.value ? 'Try again. ' : 'Choose an answer. ')) + (el.dataset.explanation || '');
         el.setAttribute('aria-describedby', fb.id);
       }
     });
     var status = byId('sort-status');
-    if (status) status.textContent = correct + ' of ' + sorts.length + ' correct. ' + (correct === sorts.length ? 'You have it.' : 'Use the reading, then try again. This is practice, not a grade.');
+    var suggested = sorts.length && sorts[0].closest('[data-suggested="true"]');
+    if (status) status.textContent = suggested
+      ? 'These are sample workflows, not a score. Compare who is responsible, who checks, and what could go wrong.'
+      : correct + ' of ' + sorts.length + ' correct. ' + (correct === sorts.length ? 'You have it.' : 'Use the reading, then try again. This is practice, not a grade.');
   });
 
   // ── Modals ─────────────────────────────────────────────────────────────────
@@ -280,6 +287,8 @@
     all('[data-capture]').forEach(function (el) {
       if (el.dataset.capture === 'sort') {
         var picks = all('[data-sort]', el);
+        // An optional sort is filed only if the student tried it.
+        if (el.dataset.optional === 'true' && !picks.some(function (s) { return s.value; })) return;
         out.push({ ord: String(ord++).padStart(2, '0'), id: body.dataset.sortSlot, label: body.dataset.sortLabel,
           prompt: body.dataset.sortPrompt || '', confidence: '',
           text: picks.some(function (s) { return s.value; })
@@ -295,7 +304,7 @@
   function gather() {
     var recs = records();
     var heading = body.dataset.gatherHeading, title = body.dataset.topicTitle;
-    var manifest = bcRecordManifest(recs, { topic: body.dataset.lesson, expected: all('[data-capture]').length, isoStamp: new Date().toISOString() });
+    var manifest = bcRecordManifest(recs, { topic: body.dataset.lesson, expected: recs.length, isoStamp: new Date().toISOString() });
     var html = '<h1>' + bcEsc(heading) + '</h1><p>' + bcEsc(title) + '</p>' + recs.map(function (r) {
       return '<h2>' + bcEsc(r.label) + '</h2>' + (r.showConf ? '<p>Confidence: ' + bcEsc(confidencePhrase(r.confidence)) + '</p>' : '')
         + '<p>Prompt: ' + bcEsc(r.prompt) + '</p><p>My response:</p>' + bcParagraphsHtml(r.text, '');

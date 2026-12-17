@@ -6,7 +6,8 @@ Written 2026-12-16, after three rounds of review on the planning mockup
 **Status (2026-12-17): live.** Jeff: "finish the build and ship it." The new front page
 is `index.html` (built by `scripts/build-index.js` from `scripts/lib/front-door.js`), and
 News Literacy is live at `news-literacy/`, on the schedule for January 6, 2027. The AI
-and Iran conversions are still previews in `preview/`. See "Phase 1: what was built",
+and Iran conversions are still previews in `preview/` (AI2 to AI5 are mapped; see
+"Phase 3: where it stands"). See "Phase 1: what was built",
 "Phase 2: what was built", and "The order for spring" for what comes next.
 
 ## In one paragraph
@@ -254,6 +255,42 @@ Students reviewing later still find their answers, because the keys
 
 **Done when:** all six AI topics pass the full gate, Jeff has clicked through them on the
 branch preview, and an old AI answer carried over in the browser test.
+
+### Phase 3: where it stands (2026-12-17)
+
+Jeff: "Start on the AI unit conversion next." Still preview only, at `preview/ai/`.
+
+- **All four investigation topics are mapped:** AI2, AI3, AI4 and AI5 carry `capture`
+  and `modules` in `ai.js`, with the live pages' keys (so the browser test proves every
+  old answer carries over). The live `ai/block-NN.html` pages ignore both.
+  - **AI2** (chatbot game): Read is the briefing before MagicSchool (no questions);
+    Watch is the optional NOVA review; Source Lab is "check it outside the chatbot";
+    Make the Call holds the game, Questions 1 to 7 in three stages that follow the
+    rounds; Checkpoint is Question 8.
+  - **AI4** (jobs and Boone County): Read is Round 1 and starts the chat (Questions 1
+    to 3, the glossary, the constructed workplace message); Watch is the full Be Smart
+    video with its chapter guide; Source Lab is Rounds 2 and 3 with both evidence desks
+    (Questions 4 to 7); Make the Call is the optional sample-workflow sort and the
+    extensions; Checkpoint is Question 8.
+  - **AI5** (who makes the rules): Read is Question 1 and the optional sort; Watch is
+    the ABC clip; Source Lab is Indiana's label and the December 2025 order (Questions 2
+    to 4); Make the Call is the escape room (Questions 5 to 7); Checkpoint is Question 8.
+  - Concept cards for each were written only from that topic's own reviewed chapters.
+- **The renderer grew to fit them, without special cases:** stages (a lead line, a
+  reading, a desk or the MagicSchool block, then the questions it leads to), part of a
+  chapter, boxes that show a topic field's own words, evidence desks with the comparison
+  table, the optional review clip and a video chapter guide, optional and
+  sample-workflow sorts (filed only if tried, as on the live pages), MagicSchool help
+  folded under the steps, and `port: []` for a bot that needs no answers pasted in.
+- **Not done yet, and why:**
+  - **AI1 (film day) and AI6 (study guide)** are `days`, not topics: they have no eight
+    questions to map. The plan is to keep them as their own pages, linked from the AI
+    hub. Waiting on Jeff.
+  - **Spring dates.** The previews still show the fall dates, and AI2's text says the
+    film was "November 17". Those change when the spring dates arrive, along with the new
+    saved-answer keys.
+  - Teacher projector pages, lesson plans and Canvas events still read the live pages;
+    `ai-renderer.js` stays until the unit goes live.
 
 ## Phase 4: Midterms
 

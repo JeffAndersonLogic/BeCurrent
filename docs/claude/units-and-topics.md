@@ -13,7 +13,9 @@ section is here. -->
 > layout from `scripts/lib/topic-content/news-literacy.js` and built by
 > `scripts/build-topics.js`. It replaced Week 01 on the front door; `week-01/` stays
 > where it is, unlinked from the front door. `validate.js` fails if a topic-content unit
-> is not linked from the front door.
+> is not linked from the front door. **AI** is being converted (Phase 3): AI2 to AI5
+> carry module maps in `ai.js` and build only to `preview/ai/`; the live `ai/` pages are
+> unchanged until AI's spring dates and new keys arrive (`docs/revamp/BUILD-PLAN.md`).
 >
 > **Status 2026-12-05.** Built and on the front door: News Literacy (week 01), Social
 > Media, Iran at War (Reverse History, `iran.js`), The War in Ukraine (bespoke pages in

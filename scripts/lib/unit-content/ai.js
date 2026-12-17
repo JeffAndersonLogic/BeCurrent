@@ -95,6 +95,176 @@ module.exports = {
     {
       "n": 2,
       "key": "ai-t02",
+      // The topic page (scripts/lib/topic-page.js), previewed only. ai/block-02.html is
+      // still the live page. The capture keys are the live page's, so a preview shows the
+      // same saved answers; spring 2027 gets new keys when this goes live (BUILD-PLAN.md).
+      "capture": {
+        "prefix": "bcv2-video-first-ai-t02-",
+        "textKey": "text-{slot}",
+        "sortKey": "sort-{n}",
+        "slot": "ai-q{n}",
+        "label": "Question {n}",
+        "heading": "BeCurrent | The Machine in the Room | Topic 2"
+      },
+      "modules": {
+        "read": {
+          "title": "How a Chatbot Answers",
+          "summary": "Read this before you open MagicSchool: how a reply is built, the prompt recipe, and the class red lines.",
+          "chapters": [
+            0
+          ],
+          "terms": [
+            [
+              "Prompt",
+              "What you type to the chatbot. A strong one says what you want, who it is for, and how you want it."
+            ],
+            [
+              "Pattern",
+              "A phrase so common it is easy to predict."
+            ],
+            [
+              "Fact",
+              "A statement with one answer you can check."
+            ],
+            [
+              "Opinion",
+              "A view with no single correct answer."
+            ],
+            [
+              "Red line",
+              "Something you never do with AI in this class, such as typing personal information or faking a real person's words."
+            ]
+          ]
+        },
+        "watch": {
+          "title": "The NOVA Film, If You Want It Again",
+          "summary": "Optional review of the film from the first day. There is no replay in class.",
+          "clip": true
+        },
+        "delivery": {
+          "title": "A Very Good Guesser",
+          "summary": "Five concept cards your teacher projects. Open any card large.",
+          "cards": [
+            {
+              "title": "Patterns, not typed-in rules",
+              "bullets": [
+                "NOVA showed AI that learns patterns from enormous numbers of examples.",
+                "Nobody typed its rules in one by one.",
+                "A chatbot is trained on huge amounts of text."
+              ]
+            },
+            {
+              "title": "One piece at a time",
+              "bullets": [
+                "A chatbot builds its reply a piece at a time.",
+                "It chooses what is likely to come next.",
+                "That is why it can sound like it understands you."
+              ]
+            },
+            {
+              "title": "Pattern, fact or opinion",
+              "bullets": [
+                "A pattern is a phrase so common it is easy to predict.",
+                "A fact has one answer you can check.",
+                "An opinion has no single correct answer. A chatbot has no favorite food."
+              ]
+            },
+            {
+              "title": "Checking means leaving the chat",
+              "bullets": [
+                "Use a source outside the chatbot: a government, university, museum or encyclopedia site, or an official site for your interest.",
+                "Asking the chatbot again is not checking.",
+                "Write down the source you used."
+              ]
+            },
+            {
+              "title": "Help, not hand-in",
+              "bullets": [
+                "AI can help you brainstorm, study, quiz yourself, or understand something confusing.",
+                "You write what you hand in.",
+                "Never type personal information, and never use AI to fake images, quotes or messages about real people."
+              ]
+            }
+          ]
+        },
+        "source": {
+          "title": "Check It Outside the Chatbot",
+          "summary": "How to check one of the chatbot's answers, and today's two sources.",
+          "steps": {
+            "label": "How to check an answer",
+            "items": [
+              "Pick one answer from the chatbot that has one checkable answer.",
+              "Look it up outside the chatbot: a government, university, museum or encyclopedia site, or an official site for your interest, like a league or a team.",
+              "Asking the chatbot again is not checking.",
+              "Write down the source you used. Question 4 asks for it."
+            ]
+          },
+          "sources": true
+        },
+        "trace": null,
+        "call": {
+          "title": "Can You Outsmart the Machine?",
+          "summary": "Five rounds against the chatbot in MagicSchool. When it sends you back, write your answers here.",
+          "magicSchool": {
+            "name": "Can You Outsmart the Machine? (AI2)",
+            "starter": "READY",
+            "port": [],
+            "steps": [
+              "Open today's assignment in Canvas and follow its MagicSchool link. Sign in the way your teacher shows you.",
+              "Choose {name} and type {starter}. The chatbot shows you how to talk to it first, then the game starts.",
+              "Lost? Type HELP or \"What should I do now?\" and the chatbot tells you your next step.",
+              "When the chatbot sends you back, write your answers below in your own words. The chat is not your submission."
+            ]
+          },
+          "stages": [
+            {
+              "label": "Rounds 1 and 2",
+              "chapters": [
+                1
+              ],
+              "lead": true,
+              "questions": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "label": "Round 3",
+              "chapters": [
+                2
+              ],
+              "lead": true,
+              "questions": [
+                4,
+                5,
+                6
+              ]
+            },
+            {
+              "label": "Rounds 4 and 5",
+              "chapters": [
+                3
+              ],
+              "lead": true,
+              "questions": [
+                7
+              ]
+            }
+          ]
+        },
+        "checkpoint": {
+          "title": "When Should We Trust the Machine?",
+          "summary": "Judge the very good guesser, then rate how well you understand today.",
+          "chapters": [
+            4
+          ],
+          "confidence": true,
+          "questions": [
+            8
+          ]
+        }
+      },
       "page": "block-02.html",
       "date": "2026-11-19",
       "title": "What Exactly AI Is",
@@ -486,7 +656,7 @@ module.exports = {
             1,
             3
           ],
-          "sourceCards": true,
+          "sourceCards": "Both passages come from the opening paragraph of the same court record. Read your passage, then open the original if you can. If it will not open, say so in your answer: “provided excerpt only; original not opened.”",
           "sources": true,
           "questions": [
             3,
@@ -856,6 +1026,183 @@ module.exports = {
     {
       "n": 4,
       "key": "ai-t04",
+      // The topic page (scripts/lib/topic-page.js), previewed only. ai/block-04.html is
+      // still the live page. The capture keys are the live page's, so a preview shows the
+      // same saved answers; spring 2027 gets new keys when this goes live (BUILD-PLAN.md).
+      "capture": {
+        "prefix": "bcv2-video-first-ai-t04-",
+        "textKey": "text-{slot}",
+        "sortKey": "sort-{n}",
+        "slot": "ai-q{n}",
+        "label": "Question {n}",
+        "sortSlot": "ai-practice-sort",
+        "sortLabel": "AI Topic 4 / practice classification",
+        "heading": "BeCurrent | The Machine in the Room | Topic 4"
+      },
+      "modules": {
+        "read": {
+          "title": "Your Future Job",
+          "summary": "A job is made of tasks. Choose a career, start the chat, and answer the first three questions.",
+          "chapters": [
+            0
+          ],
+          "terms": "magicSchool.glossary",
+          "boxes": [
+            {
+              "field": "magicSchool.scenario",
+              "red": true
+            },
+            {
+              "field": "magicSchool.workplace",
+              "red": true
+            }
+          ],
+          "magicSchool": {
+            "steps": [
+              "After the Be Smart video, open today's assignment in Canvas and follow its MagicSchool link.",
+              "Choose {name} and type {starter}. Keep the same chat open before and after lunch.",
+              "The chat has three rounds. Round 1 is your future job, here. Rounds 2 and 3 are in Source Lab.",
+              "Talk it through in the chat, then write each final answer once, on this page. The chat is not your submission."
+            ],
+            "help": [
+              "supportedRoute",
+              "lunchRecovery",
+              "offline"
+            ]
+          },
+          "stages": [
+            {
+              "label": "Round 1 · Your future job",
+              "lead": "In the chat, choose a career and classify three tasks. Read the workplace message above. Then write Questions 1 to 3 here and type NEXT in the chat.",
+              "questions": [
+                1,
+                2,
+                3
+              ]
+            }
+          ]
+        },
+        "watch": {
+          "title": "The Real Cost of AI",
+          "summary": "Your class watches the full Be Smart video together, before anything else.",
+          "lead": "Your class watches this together first. The chapter guide helps you find a claim again later. These are viewing cues, not extra questions.",
+          "videos": [
+            0
+          ]
+        },
+        "delivery": {
+          "title": "Who Benefits, Who Pays",
+          "summary": "Five concept cards your teacher projects. Open any card large.",
+          "cards": [
+            {
+              "title": "A job is made of tasks",
+              "bullets": [
+                "AI might automate some tasks, assist with others, and leave people responsible for judgment, relationships and accountability.",
+                "A task being technically possible does not make it right to automate."
+              ]
+            },
+            {
+              "title": "A gap, not a layoff count",
+              "bullets": [
+                "Stanford, August 2026: employment for workers ages 22 to 25 in highly AI-exposed jobs was about 19% below what was expected.",
+                "That is a relative gap. It is not 19% of all workers losing jobs.",
+                "Stanford calls these descriptive patterns, not proof of how much AI caused."
+              ]
+            },
+            {
+              "title": "Two studies, both true",
+              "bullets": [
+                "Yale, October 2026: no clear evidence of broad AI-related disruption across the economy.",
+                "The two studies look at different groups and different measures.",
+                "No broad disruption does not mean nobody has been affected."
+              ]
+            },
+            {
+              "title": "AI runs on buildings",
+              "bullets": [
+                "AI requests are processed by chips and servers in data centers.",
+                "Data centers need electricity, cooling, networking, land and people.",
+                "The environmental impact depends on the facility and the grid."
+              ]
+            },
+            {
+              "title": "Promises and a pause",
+              "bullets": [
+                "Meta's Lebanon announcement gives projections and commitments, not measured results.",
+                "Boone County paused new data-center applications in its unincorporated areas for one year (Ordinance 2026-08, June 2026).",
+                "A pause is government action, not proof of harm. Your judgment stays provisional."
+              ]
+            }
+          ]
+        },
+        "source": {
+          "title": "The Headline and the County",
+          "summary": "Compare two job studies, then read the company's words and the county's words.",
+          "stages": [
+            {
+              "label": "Round 2 · The headline challenge",
+              "chapters": [
+                1
+              ],
+              "desk": "research-desk",
+              "lead": "Use the comparison and the two sources to explain the findings. Test a misleading headline in the chat, then write Questions 4 and 5 here, including one limit on what the studies prove.",
+              "questions": [
+                4,
+                5
+              ]
+            },
+            {
+              "label": "Round 3 · The Boone County decision",
+              "chapters": [
+                {
+                  "ch": 2,
+                  "paras": [
+                    0,
+                    1,
+                    2
+                  ]
+                }
+              ],
+              "desk": "local-desk",
+              "lead": "Read Source M and Source C in their own words first. Explain in the chat what each one emphasizes, then write Questions 6 and 7 here.",
+              "questions": [
+                6,
+                7
+              ]
+            }
+          ],
+          "sources": true
+        },
+        "trace": null,
+        "call": {
+          "title": "Who Should Do the Task?",
+          "summary": "Optional: compare the jobs you gave AI with sample workflows.",
+          "sort": true,
+          "boxes": [
+            {
+              "label": "Finished early? Optional extensions",
+              "field": "magicSchool.extensions"
+            }
+          ]
+        },
+        "checkpoint": {
+          "title": "Your Boone County Judgment",
+          "summary": "Make a provisional judgment, then rate how well you understand today.",
+          "chapters": [
+            {
+              "ch": 2,
+              "paras": [
+                3
+              ],
+              "title": "Your judgment is provisional"
+            }
+          ],
+          "confidence": true,
+          "questions": [
+            8
+          ]
+        }
+      },
       "page": "block-04.html",
       "date": "2026-11-30",
       "title": "What AI Changes",
@@ -1353,6 +1700,190 @@ module.exports = {
     {
       "n": 5,
       "key": "ai-t05",
+      // The topic page (scripts/lib/topic-page.js), previewed only. ai/block-05.html is
+      // still the live page. The capture keys are the live page's, so a preview shows the
+      // same saved answers; spring 2027 gets new keys when this goes live (BUILD-PLAN.md).
+      "capture": {
+        "prefix": "bcv2-video-first-ai-t05-",
+        "textKey": "text-{slot}",
+        "sortKey": "sort-{n}",
+        "slot": "ai-q{n}",
+        "label": "Question {n}",
+        "sortSlot": "ai-practice-sort",
+        "sortLabel": "AI Topic 5 / practice classification",
+        "heading": "BeCurrent | The Machine in the Room | Topic 5"
+      },
+      "modules": {
+        "read": {
+          "title": "Who Makes AI Rules?",
+          "summary": "Four groups can make rules for the same tool. Which one changes what you do?",
+          "chapters": [
+            0
+          ],
+          "terms": [
+            [
+              "Deepfake",
+              "A realistic fake that makes someone appear to say or do something they never did."
+            ],
+            [
+              "Disclaimer",
+              "A warning label, such as one saying a campaign video contains fabricated media."
+            ],
+            [
+              "Executive order",
+              "A president's direction to parts of the federal government, under authority it already has."
+            ]
+          ],
+          "questions": [
+            1
+          ],
+          "sort": true
+        },
+        "watch": {
+          "title": "AI Regulations",
+          "summary": "A short clip your class watches first.",
+          "videos": [
+            0
+          ]
+        },
+        "delivery": {
+          "title": "Rules for a New Tool",
+          "summary": "Five concept cards your teacher projects. Open any card large.",
+          "cards": [
+            {
+              "title": "One tool, four rule-makers",
+              "bullets": [
+                "You decide what to share and whether to check what AI gives you.",
+                "Your school decides when AI is allowed for classwork.",
+                "The company sets who can have an account. Governments make laws about specific uses."
+              ]
+            },
+            {
+              "title": "Indiana's label for some campaign ads",
+              "bullets": [
+                "Indiana requires a disclaimer when a campaign communication includes certain fabricated media of a candidate.",
+                "For covered video, the label stays on screen the whole time.",
+                "It covers one use in elections. It is not a ban on AI."
+              ]
+            },
+            {
+              "title": "What a label can miss",
+              "bullets": [
+                "A label can prompt someone to look for the original footage.",
+                "A short repost might crop the label out.",
+                "A viewer might miss it, or still not know which part was changed."
+              ]
+            },
+            {
+              "title": "One national rule, or fifty?",
+              "bullets": [
+                "One national rule gives companies one standard and users the same protections in every state.",
+                "States can act on problems close to home, and other states can learn from them.",
+                "A December 2025 executive order told federal officials to challenge some state laws. The order alone did not cancel them."
+              ]
+            },
+            {
+              "title": "A rule you can test",
+              "bullets": [
+                "\"Give me help if I get stuck\" is hard to check.",
+                "\"If I ask for a hint, give me one clue without revealing the answer\" can be checked.",
+                "Try one move, change the rule, then try the same move again."
+              ]
+            }
+          ]
+        },
+        "source": {
+          "title": "Indiana's Label and the President's Order",
+          "summary": "One state law and one national order. Weigh both sides before you choose.",
+          "stages": [
+            {
+              "label": "Indiana's rule",
+              "chapters": [
+                1
+              ],
+              "questions": [
+                2
+              ]
+            },
+            {
+              "label": "One rule or many",
+              "chapters": [
+                2
+              ],
+              "questions": [
+                3,
+                4
+              ]
+            }
+          ],
+          "sources": true
+        },
+        "trace": null,
+        "call": {
+          "title": "Build and Play an Escape Room",
+          "summary": "Design a game in MagicSchool, test one rule, change it, and test again.",
+          "magicSchool": {
+            "name": "AI5 Escape Room Studio",
+            "starter": "START",
+            "port": [],
+            "steps": [
+              "Keep this page open. In Canvas, open today's assignment and follow its MagicSchool link. Choose {name} and type {starter}.",
+              "Pick a place and change one rule. Try a castle, a stadium, a museum, a space station, or your own made-up place. Example: \"Castle. Let me ask you to check an answer you mark wrong.\"",
+              "Type PLAY when the game plan is ready. Read the clue and try an answer. Type HINT if you get stuck.",
+              "Type TEST. Pick one thing to try, such as asking for a hint or trying to win without solving the puzzle. Write down what really happens.",
+              "Tell the AI what to change in your rule, and try the same move again. Did the result change? A rule can pass your test.",
+              "Type EXPORT to get the final game plan, then answer Questions 5 to 7 here. Type HELP if the directions are confusing, or SUPPORT for a one-puzzle version."
+            ]
+          },
+          "stages": [
+            {
+              "label": "Build and play",
+              "chapters": [
+                3
+              ],
+              "magicSchool": true,
+              "questions": [
+                5
+              ]
+            },
+            {
+              "label": "Test, change, test again",
+              "chapters": [
+                {
+                  "ch": 4,
+                  "paras": [
+                    0,
+                    1
+                  ],
+                  "title": "Compare your results"
+                }
+              ],
+              "questions": [
+                6,
+                7
+              ]
+            }
+          ]
+        },
+        "checkpoint": {
+          "title": "Who Should Make the School Rule?",
+          "summary": "Connect your game to a real school rule, then rate how well you understand today.",
+          "chapters": [
+            {
+              "ch": 4,
+              "paras": [
+                2,
+                3
+              ],
+              "title": "Who should check a mistake?"
+            }
+          ],
+          "confidence": true,
+          "questions": [
+            8
+          ]
+        }
+      },
       "page": "block-05.html",
       "date": "2026-12-02",
       "title": "Who Makes the Rules?",
