@@ -15,35 +15,35 @@ window.BECURRENT_DAILY_NEWS = {
   wire: [
     {
       category: "World / International",
-      headline: "Andy Burnham says UK will abolish Parliament's unelected House of Lords before 2030",
-      dek: "The U.K. will sweep away 700 years of tradition by abolishing Parliament’s unelected House of Lords as part of a major package of economic and political reforms, Prime Minister Andy Burnham said Thursday.",
+      headline: "EU fines TikTok $2 billion as regulators target features that keep users scrolling",
+      dek: "The EU’s executive arm said its investigation found that TikTok neglected to assess the “serious risks” that the video-sharing platform's design posed to its 189 million users in the 27-nation bloc, especially teens and vulnerable adults.",
       source: "PBS News",
       published: "December 17, 2026",
-      url: "https://www.pbs.org/newshour/world/andy-burnham-says-uk-will-abolish-parliaments-unelected-house-of-lords-before-2030"
+      url: "https://www.pbs.org/newshour/world/eu-fines-tiktok-2-billion-as-regulators-target-features-that-keep-users-scrolling"
     },
     {
       category: "Technology",
-      headline: "The 'China Shock' led to mass layoffs in the 2000s. How can the U.S. better prepare for AI?",
-      dek: "Offshoring jobs to China led to mass layoffs in the 2000s and helped trigger a decade of political upheaval. How can the U.S. better prepare today's workforce for potential AI job shocks?",
+      headline: "Google will let parents, schools turn off AI in Search as part of $1 billion FTC deal",
+      dek: "Google makes a deal with the FTC for a record-breaking $1 billion to settle charges on violating children's privacy law.",
       source: "NPR",
+      published: "December 16, 2026",
+      url: "https://www.npr.org/2026/12/16/nx-s1-6081521/google-will-let-parents-schools-turn-off-ai-in-search-as-part-of-1-billion-ftc-deal"
+    },
+    {
+      category: "U.S. / National",
+      headline: "House overrides Trump's veto of bill to release more Epstein files",
+      dek: "House Republicans rebuked President Trump, voting to override his veto of legislation that would compel the release of more files on Jeffrey Epstein.",
+      source: "CBS News",
       published: "December 17, 2026",
-      url: "https://www.npr.org/2026/12/17/nx-s1-6003539/china-shock-layoffs-lessons-for-ai"
+      url: "https://www.cbsnews.com/news/epstein-bill-house-overrides-trump-veto/"
     },
     {
       category: "U.S. / Government",
-      headline: "Watch Live: Lutnick testifies at Senate hearing on Nvidia scandal",
-      dek: "Commerce Secretary Howard Lutnick is defending himself under skeptical questioning from both Democrats and Republicans. Follow live updates.",
+      headline: "Lutnick deflects blame for Nvidia chip scandal at Senate hearing",
+      dek: "Commerce Secretary Howard Lutnick mounted a spirited defense of his handling of chip exports under questioning from senators.",
       source: "CBS News",
       published: "December 17, 2026",
       url: "https://www.cbsnews.com/live-updates/howard-lutnick-senate-hearing-nvidia-chips-jensen-huang/"
-    },
-    {
-      category: "U.S. / Government",
-      headline: "House votes overwhelmingly to override Trump's Epstein transparency bill veto. Senate comes next",
-      dek: "The override came with remarkable speed as Democrats and Republicans united against Trump less than 12 hours after his veto message was received.",
-      source: "PBS News",
-      published: "December 17, 2026",
-      url: "https://www.pbs.org/newshour/politics/house-votes-overwhelmingly-to-override-trumps-epstein-transparency-bill-veto-senate-comes-next"
     }
   ]
 };
