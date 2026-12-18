@@ -1,49 +1,46 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-12-17",
-  lead: {
-    category: "U.S. / Democracy",
-    headline: "Who's behind a firm profiting from U.S. rare earth investments? Not even Congress knows",
-    dek: "Commerce Secretary Howard Lutnick faces scrutiny for his role in a secretive, multi-billion-dollar deal to mine rare earth minerals.",
-    source: "NPR",
-    published: "December 16, 2026",
-    url: "https://www.npr.org/2026/12/16/nx-s1-6081054/whos-behind-a-firm-profiting-from-u-s-rare-earth-investments-not-even-congress-knows",
-    image: "https://media.npr.org/include/images/facebook-default-wide-s1400-c85.jpg",
-    imageCredit: "Image: NPR",
-    imageCreditUrl: "https://www.npr.org/2026/12/16/nx-s1-6081054/whos-behind-a-firm-profiting-from-u-s-rare-earth-investments-not-even-congress-knows"
+  "reviewed": "2026-12-18",
+  "lead": {
+    "category": "World / Diplomacy",
+    "headline": "Ukraine opens the final areas of its EU membership talks",
+    "dek": "The new talks cover areas including energy and agriculture. They move Ukraine’s application forward without setting a date for joining.",
+    "source": "Associated Press",
+    "published": "December 18, 2026",
+    "url": "https://apnews.com/article/eu-ukraine-membership-accession-talks-1b958276a53b2865b253668e6a3a11d8"
   },
-  wire: [
+  "wire": [
     {
-      category: "World / International",
-      headline: "EU fines TikTok $2 billion as regulators target features that keep users scrolling",
-      dek: "The EU’s executive arm said its investigation found that TikTok neglected to assess the “serious risks” that the video-sharing platform's design posed to its 189 million users in the 27-nation bloc, especially teens and vulnerable adults.",
-      source: "PBS News",
-      published: "December 17, 2026",
-      url: "https://www.pbs.org/newshour/world/eu-fines-tiktok-2-billion-as-regulators-target-features-that-keep-users-scrolling"
+      "category": "Indiana / Local",
+      "headline": "Indianapolis postpones vote on data center tax breaks",
+      "dek": "A city commission delayed a decision on incentives for the proposed Metrobloks data center in Martindale-Brightwood. It did not set a new date.",
+      "source": "WFYI",
+      "published": "December 16, 2026",
+      "url": "https://www.wfyi.org/wfyi-news/2026-12-16/city-asks-for-delay-on-tax-break-vote-for-martindale-brightwood-data-center"
     },
     {
-      category: "Technology",
-      headline: "Google will let parents, schools turn off AI in Search as part of $1 billion FTC deal",
-      dek: "Google makes a deal with the FTC for a record-breaking $1 billion to settle charges on violating children's privacy law.",
-      source: "NPR",
-      published: "December 16, 2026",
-      url: "https://www.npr.org/2026/12/16/nx-s1-6081521/google-will-let-parents-schools-turn-off-ai-in-search-as-part-of-1-billion-ftc-deal"
+      "category": "Technology",
+      "headline": "EU fines TikTok €1.91 billion over app design",
+      "dek": "The European Commission said TikTok failed to adequately address risks from features such as infinite scroll, especially for younger users.",
+      "source": "European Commission",
+      "published": "December 17, 2026",
+      "url": "https://digital-strategy.ec.europa.eu/en/news/commission-fines-tiktok-eur191-billion-breaching-digital-services-act"
     },
     {
-      category: "U.S. / National",
-      headline: "House overrides Trump's veto of bill to release more Epstein files",
-      dek: "House Republicans rebuked President Trump, voting to override his veto of legislation that would compel the release of more files on Jeffrey Epstein.",
-      source: "CBS News",
-      published: "December 17, 2026",
-      url: "https://www.cbsnews.com/news/epstein-bill-house-overrides-trump-veto/"
+      "category": "U.S. / Health",
+      "headline": "U.S. life expectancy reached 79.3 years in 2025",
+      "dek": "Final federal data put life expectancy at birth at a record high, up from 79 years in 2024.",
+      "source": "CDC",
+      "published": "December 17, 2026",
+      "url": "https://www.cdc.gov/nchs/pressroom/releases/20261217.html"
     },
     {
-      category: "U.S. / Government",
-      headline: "Lutnick deflects blame for Nvidia chip scandal at Senate hearing",
-      dek: "Commerce Secretary Howard Lutnick mounted a spirited defense of his handling of chip exports under questioning from senators.",
-      source: "CBS News",
-      published: "December 17, 2026",
-      url: "https://www.cbsnews.com/live-updates/howard-lutnick-senate-hearing-nvidia-chips-jensen-huang/"
+      "category": "Sports",
+      "headline": "Netflix gets U.S. rights to two men’s World Cups",
+      "dek": "FIFA says Netflix will show every match of the 2030 and 2034 tournaments in English and Spanish in the United States.",
+      "source": "FIFA",
+      "published": "December 17, 2026",
+      "url": "https://inside.fifa.com/tournament-organisation/commercial/media-releases/netflix-2030-and-2034-editions-of-the-fifa-world-cup"
     }
   ]
 };
