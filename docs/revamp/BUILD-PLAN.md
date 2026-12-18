@@ -292,6 +292,31 @@ Jeff: "Start on the AI unit conversion next." Still preview only, at `preview/ai
   - Teacher projector pages, lesson plans and Canvas events still read the live pages;
     `ai-renderer.js` stays until the unit goes live.
 
+### The look, redone (2026-12-18)
+
+Jeff: "I want the look and structure to more closely resemble the model feel of
+BeHistorical ... intricate details that set this apart." His choices: gradients from
+the brand's own red, black and paper; the topic page and the unit hub; arrows between
+modules, a title card with quick buttons, video cards with stills; a newsroom theme.
+
+- **One renderer, so every topic-layout page changed at once:** News Literacy (live once
+  this reaches `main`), the AI previews, and the hubs. The front door is untouched.
+- **Topic page, top to bottom:** a sticky header with the answer count; a title card
+  with the nameplate, the question as a pull quote and quick buttons (Start the lesson,
+  Modules, Concept cards, Videos, File my work); dark banners opening "Today's path"
+  (three moves, no minute counts), "Targets and criteria" (numbered, two cards) and
+  "Seven modules" (dark tiles with line art and a progress meter); the concept cards on
+  a dark band with The Read's key terms picked out; "The filing desk"; a dark footer.
+- **Module windows:** dark header with "No. 0N" and a red reading-progress line, the
+  module summary as a callout, numbered question cards with a ruled answer box, a word
+  count and "Saved on this device", and Previous / Next plus numbered dots at the
+  bottom (side arrows on wide screens, arrow keys when not typing).
+- **Video cards** show the clip's own still, saved locally in `assets/images/clips/`
+  and credited (`thumb` in the topic's `openingVideos` and `clip`).
+- Nothing about saving, keys, Gather or the Canvas record changed; the browser test
+  proves it, and now also covers the module stepping, focus return and the meters.
+  The rules behind the look are in `docs/claude/design-system.md`.
+
 ## Phase 4: Midterms
 
 Same steps as AI, on `midterms.js` (keys `bcv2-video-first-wp-tNN-`). Keep Topic 1's

@@ -157,6 +157,36 @@ const PAGE = '/preview/ai/topic-03.html';
     assert.match(await page.textContent('[data-ms-status]'), /Copied/);
     await page.click('[data-close="mod-call"]');
 
+    // 5c. The redesign (2026-12-18): under each answer a word count and a saved
+    // mark; on each tile a meter, full once its questions are answered.
+    assert.strictEqual(await page.textContent('[data-wc="ai-q1"]'), '3 words');
+    assert.strictEqual(await page.evaluate(() => document.querySelector('[data-saved="ai-q1"]').hidden), false, 'saved mark shows');
+    assert.strictEqual(await page.evaluate(() => document.querySelector('[data-module-meter="read"]').style.width), '100%');
+    assert(await page.locator('.bt-mod.bt-done[data-module="read"]').count() === 1, 'the answered module is marked done');
+
+    // Moving between modules: Start opens the first module, Next and the arrow
+    // keys step one module at a time, an arrow key typed in an answer stays in the
+    // answer, and Close returns focus to the card of the module last open.
+    const firstId = await page.getAttribute('[data-go]', 'data-go');
+    const open = () => page.$$eval('.bt-panel.show', ps => ps.map(p => p.id));
+    await page.click('[data-go]');
+    assert.deepStrictEqual(await open(), [firstId], 'Start opens the first module');
+    await page.click(`#${firstId} .bt-step-next`);
+    const [secondId] = await open();
+    assert(secondId && secondId !== firstId && (await open()).length === 1, 'Next opens the next module, alone');
+    await page.waitForTimeout(30);
+    await page.keyboard.press('ArrowLeft');
+    assert.deepStrictEqual(await open(), [firstId], 'ArrowLeft steps back');
+    await page.focus(`#${firstId} textarea`);
+    await page.keyboard.press('ArrowRight');
+    assert.deepStrictEqual(await open(), [firstId], 'an arrow key in an answer does not change module');
+    await page.click(`#${firstId} .bt-dots [data-goto="${secondId}"]`);
+    assert.deepStrictEqual(await open(), [secondId], 'a numbered dot opens its module');
+    await page.keyboard.press('Escape');
+    assert.deepStrictEqual(await open(), [], 'Escape closes');
+    assert.strictEqual(await page.evaluate(() => document.activeElement.dataset.open), secondId, 'focus returns to the last module\u2019s card');
+    assert.strictEqual(await page.evaluate(() => document.body.style.overflow), '', 'the scroll lock lifts');
+
     // 6. Phone width.
     await page.setViewportSize({ width: 400, height: 850 });
     await page.reload();
@@ -207,7 +237,8 @@ const PAGE = '/preview/ai/topic-03.html';
     await page.setViewportSize({ width: 400, height: 850 });
     assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'News Literacy fits 400px');
     await page.goto(root + '/news-literacy/index.html');
-    assert.strictEqual(await page.locator('a[href="topic-01.html"]').count(), 1, 'the News Literacy hub links its topic');
+    assert.strictEqual(await page.locator('.bh-topic a[href="topic-01.html"]').count(), 1, 'the News Literacy hub links its topic');
+    assert.strictEqual(await page.locator('.bt-quick a[href="topic-01.html"]').count(), 1, 'and its Start button opens Topic 1');
 
     // 6c. AI2, AI4 and AI5 in the topic layout (preview): every answer box is found
     // wherever its stage put it, Gather files the eight slots in play order, and an

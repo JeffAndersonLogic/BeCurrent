@@ -191,6 +191,39 @@ for reading, Montserrat for buttons and controls. Light for reading; the black b
 the topic header and the concept cards, which are scanned and projected. Like the other
 component stylesheets it defines no token, and `validate.js` checks that.
 
+**The topic page and hub look (Jeff, 2026-12-18: "more closely resemble the model
+feel of BeHistorical", gradients to make it richer, a newsroom theme).** What it is
+made of, so a later change keeps it whole:
+
+- **Gradients only from the brand's own black, paper and red.** The tokens are
+  `--grad-page`, `--grad-paper`, `--grad-ink`, `--grad-ink-deep`, `--grad-signal`,
+  `--glow-signal`, `--halftone`, `--halftone-ink`, `--shadow-card` and `--shadow-tile`,
+  with `--paper-deep`, `--black-950` and `--newsprint-muted`, all in the brand file with
+  their contrast measured. No third colour, ever.
+- **Words on the dark gradients** are `--newsprint`, `--newsprint-muted` or
+  `--signal-pale`. `--signal` on the lightest dark stop is 2.48:1, so on dark, red is a
+  rule, a bar, a glow or a 20px-plus display letter, never a word.
+- **Light for reading still holds.** The title card, the flow, the targets, the
+  question cards and the module windows' bodies are paper. Dark is for the banners that
+  open sections, the module tiles, the concept band, the window headers and the footer:
+  all scanned, none read at length.
+- **The newsroom details:** the nameplate (unit · Topic 0N · dateline between a thick and
+  a thin rule), "No. 0N" on each module window, a halftone screen on the dark bands, a
+  drop cap on the first reading and a square end mark after each reading, sources
+  labelled like a rubber stamp, the hub's dates as tear-off calendar leaves, and each
+  topic's number drawn large in outline.
+- **Banner and tile titles are names** ("Seven modules", "Targets and criteria"), so
+  Cinzel holds. A sentence there goes in the banner's paragraph, in `--body`.
+- **Moving between modules** (the Previous / Next bar, the numbered dots, the side
+  arrows on wide screens, the arrow keys) closes one window and opens the next through
+  `bcCloseModal` / `bcOpenModal`. The arrow keys do nothing while the cursor is in an
+  answer or a sort. Without the script none of it shows.
+- **Clip stills** are the clip's own frame, saved in `assets/images/clips/` (640x360
+  JPEG), set in the content as `thumb`, and credited under the still ("Still from the
+  video. <source>."). The still is a second route to the card's own link, so it is out of
+  the tab order and hidden from screen readers. A clip without a saved still shows none:
+  never a stand-in picture.
+
 **Cinzel is effectively caps-only** (its lowercase codepoints are small capitals),
 **so `--display` is for names, not sentences.** A short title
 in caps is a title; a whole question in caps is shouting, and it is measurably

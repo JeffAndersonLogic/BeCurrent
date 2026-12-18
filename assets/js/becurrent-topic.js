@@ -30,7 +30,7 @@
   var storage = {
     get: function (key) { try { return localStorage.getItem(prefix + key); } catch (_) { return null; } },
     put: function (key, value) {
-      try { localStorage.setItem(prefix + key, value); } catch (_) {
+      try { localStorage.setItem(prefix + key, value); return true; } catch (_) {
         var warning = byId('storage-warning');
         if (!warning) {
           warning = document.createElement('p');
@@ -39,6 +39,7 @@
           byId('modules').querySelector('.bt-wrap').prepend(warning);
         }
         warning.textContent = 'This browser is not saving. Keep this tab open and gather your work into Canvas before you leave.';
+        return false;
       }
     }
   };
@@ -60,10 +61,20 @@
     }
   }
 
+  // Under each answer: a word count, and "Saved on this device" once the browser
+  // has really kept it. Both are for the student's eye only (aria-hidden).
+  function drawAnswerMeta(el, saved) {
+    var n = (el.value.trim().match(/\S+/g) || []).length;
+    var wc = document.querySelector('[data-wc="' + el.dataset.slot + '"]');
+    if (wc) wc.textContent = n ? n + (n === 1 ? ' word' : ' words') : 'No words yet';
+    var mark = document.querySelector('[data-saved="' + el.dataset.slot + '"]');
+    if (mark) mark.hidden = !(saved && el.value.trim());
+  }
   slots.forEach(function (el) {
     var key = textKey.replace('{slot}', el.dataset.slot);
     el.value = storage.get(key) || '';
-    el.addEventListener('input', function () { storage.put(key, el.value); markEdited(); updateProgress(); });
+    drawAnswerMeta(el, !!el.value);
+    el.addEventListener('input', function () { drawAnswerMeta(el, storage.put(key, el.value)); markEdited(); updateProgress(); });
   });
   sorts.forEach(function (el) {
     var key = sortKey.replace('{n}', el.dataset.sort);
@@ -115,6 +126,7 @@
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'bt-link';
+    b.dataset.state = item.ready ? 'done' : item.started ? 'started' : 'todo';
     b.textContent = item.label + ': ' + (item.ready ? 'answered' : item.started ? 'started' : 'not started');
     b.addEventListener('click', function () { goTo(item.target); });
     return b;
@@ -132,6 +144,11 @@
       var mine = slots.filter(function (s) { return s.dataset.module === el.dataset.moduleStatus; });
       var answered = mine.filter(function (s) { return s.value.trim(); }).length;
       el.textContent = answered + ' of ' + mine.length + ' answered';
+      // The meter on the module's tile, and the tile marked done when it is.
+      var meter = document.querySelector('[data-module-meter="' + el.dataset.moduleStatus + '"]');
+      if (meter) meter.style.width = (mine.length ? Math.round(answered / mine.length * 100) : 0) + '%';
+      var tile = el.closest('.bt-mod');
+      if (tile) tile.classList.toggle('bt-done', mine.length > 0 && answered === mine.length);
     });
   }
   updateProgress();
@@ -235,6 +252,17 @@
     p.hidden = false;
     p.addEventListener('click', function (e) { if (e.target === p) bcCloseModal(p.id); });
   });
+  // The red line under a module's header: how far through the module you are.
+  function drawReadbar(panel) {
+    var d = panel.querySelector('.bt-dialog'), bar = panel.querySelector('[data-readbar]');
+    if (!d || !bar) return;
+    var max = d.scrollHeight - d.clientHeight;
+    bar.style.width = (max > 0 ? Math.min(100, Math.round(d.scrollTop / max * 100)) : 100) + '%';
+  }
+  all('[data-module-panel]').forEach(function (p) {
+    var d = p.querySelector('.bt-dialog');
+    if (d) d.addEventListener('scroll', function () { drawReadbar(p); }, { passive: true });
+  });
   function openPanel(id) {
     var el = byId(id);
     if (!el) return;
@@ -242,9 +270,37 @@
     bcOpenModal(id, id + '-title');
     var scroller = el.querySelector('.bt-dialog');
     if (scroller) scroller.scrollTop = 0;
+    drawReadbar(el);
   }
   all('[data-open]').forEach(function (b) { b.addEventListener('click', function () { openPanel(b.dataset.open); }); });
   all('[data-close]').forEach(function (b) { b.addEventListener('click', function () { bcCloseModal(b.dataset.close); }); });
+  // The hero's quick buttons open a module without being its card.
+  all('[data-go]').forEach(function (b) { b.addEventListener('click', function () { openPanel(b.dataset.go); }); });
+
+  // ── Module to module ───────────────────────────────────────────────────────
+  //
+  // The arrows, the dots and the Previous / Next bar inside a module. Moving is a
+  // close and an open through the same two functions, never a class swap, and the
+  // new module's card becomes its launcher, so Close returns focus to the card of
+  // the module the student was last in.
+  function stepTo(id) {
+    var top = BCModalStack.length ? BCModalStack[BCModalStack.length - 1].el : null;
+    if (top && top.id === id) return;
+    if (top) bcCloseModal(top.id);
+    var card = document.querySelector('[data-open="' + id + '"]');
+    if (card) card.focus({ preventScroll: true });
+    openPanel(id);
+  }
+  all('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { stepTo(b.dataset.goto); }); });
+  document.addEventListener('keydown', function (e) {
+    if ((e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    var top = BCModalStack.length ? BCModalStack[BCModalStack.length - 1].el : null;
+    if (!top || !top.hasAttribute('data-module-panel') || !top.classList.contains('show')) return;
+    // Arrow keys still move the caret in an answer and change a sort choice.
+    if (e.target && e.target.closest && e.target.closest('textarea, input, select, [contenteditable]')) return;
+    var step = top.querySelector('.bt-arrow-' + (e.key === 'ArrowRight' ? 'next' : 'prev'));
+    if (step) { e.preventDefault(); stepTo(step.dataset.goto); }
+  });
 
   // ── The concept-card projector ─────────────────────────────────────────────
   var slides = all('[data-slide]');

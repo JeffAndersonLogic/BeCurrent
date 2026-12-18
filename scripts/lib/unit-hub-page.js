@@ -46,13 +46,26 @@ function timeline(unit, now) {
   const pct = y => ((y - lo) / (hi - lo)) * 100;
   const ticks = [];
   for (let y = lo; y <= hi; y += Math.max(10, Math.ceil((hi - lo) / 6 / 10) * 10)) ticks.push(y);
-  return `<section class="bt-band" aria-labelledby="tl-title"><div class="bt-wrap"><span class="bt-label">Reverse History</span><h2 class="bt-h2" id="tl-title">Start with now, then go back</h2><p class="bt-intro">Each topic is a stop on the way back. Teaching order runs down the side; history runs across.</p><div class="bh-tl"><div class="bh-tlrow bh-scalerow" aria-hidden="true"><span></span><p class="bh-scale">${ticks.map(y => `<span style="left:${pct(y).toFixed(1)}%">${y}</span>`).join('')}<span style="left:100%">Now</span></p></div>${rows.map(({ t, era }) => {
+  return `<section class="bt-band" id="timeline" aria-labelledby="tl-title"><div class="bt-wrap"><div class="bt-banner"><div><span class="bt-label">Reverse History</span><h2 class="bt-h2" id="tl-title">Now, then back</h2><p>Start with the present, then go back. Each topic is a stop on the way back. Teaching order runs down the side; history runs across.</p></div></div><div class="bh-tl"><div class="bh-tlrow bh-scalerow" aria-hidden="true"><span></span><p class="bh-scale">${ticks.map(y => `<span style="left:${pct(y).toFixed(1)}%">${y}</span>`).join('')}<span style="left:100%">Now</span></p></div>${rows.map(({ t, era }) => {
     const label = era ? (era[0] === era[1] ? String(era[0]) : `${era[0]}–${era[1]}`) : 'No single date';
     const isNow = era && era[1] >= now;
     const bar = era ? `<span class="bh-bar${isNow ? ' bh-now' : ''}" style="left:${pct(era[0]).toFixed(1)}%;width:${Math.max(1.2, pct(era[1] + 1) - pct(era[0])).toFixed(1)}%"></span>` : '';
     return `<div class="bh-tlrow"><p class="bh-tlname">Topic ${E(t.n)} · ${E(t.title)}<small>${E(label)}</small></p><div class="bh-track" role="img" aria-label="Topic ${E(t.n)}: ${E(label)}">${bar}</div></div>`;
   }).join('')}<p class="bh-legend"><span><i class="bh-now"></i>The present</span><span><i></i>A stop in the past</span></p></div></div></section>`;
 }
+
+// The path as tear-off calendar leaves: month across the top, the day large.
+function leaf(t) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(t.date || ''))) return `<li><span class="bh-mon">Topic</span><b>${E(t.n)}</b><span class="bh-wd">Undated</span></li>`;
+  const [y, m, d] = t.date.split('-').map(Number);
+  const at = new Date(Date.UTC(y, m - 1, d, 12));
+  const f = o => at.toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, o));
+  return `<li><span class="bh-mon">${E(f({ month: 'short' }))}</span><b>${d}</b><span class="bh-wd">${E(f({ weekday: 'short' }))} · Topic ${E(t.n)}</span></li>`;
+}
+
+// A dark banner that opens a section, as on the topic pages.
+const banner = (eyebrow, id, title, text) =>
+  `<div class="bt-banner"><div><span class="bt-label">${E(eyebrow)}</span><h2 class="bt-h2" id="${id}">${E(title)}</h2>${text ? `<p>${E(text)}</p>` : ''}</div></div>`;
 
 /**
  * `opts`:
@@ -71,16 +84,26 @@ function renderUnitHub(unit, opts) {
   const now = o.now || (dates.length ? Number(dates[dates.length - 1].slice(0, 4)) : new Date().getFullYear());
   const hrefFor = o.hrefFor || (t => t.page);
   const reverse = meta.renderer === 'reverse-history';
+  const tl = reverse ? timeline(unit, now) : '';
 
   const strip = t => t.modules
-    ? `<ul class="bh-strip" aria-label="Modules">${MODULES.map(m => `<li class="${t.modules[m.id] ? '' : 'bh-off'}">${m.num} ${E(m.name)}</li>`).join('')}</ul>` : '';
-  const card = t => `<article class="bh-topic"><span class="bt-label">Topic ${E(t.n)}${t.date ? ' · ' + E(shortDate(t.date)) : ''}</span><h3>${E(t.title)}</h3>${t.question ? `<p class="bh-q">${E(t.question)}</p>` : t.subtitle ? `<p class="bh-q">${E(t.subtitle)}</p>` : ''}${strip(t)}<a class="bh-go" href="${E(hrefFor(t))}">Open Topic ${E(t.n)}<span class="bt-sr">: ${E(t.title)}</span> →</a></article>`;
+    ? `<ul class="bh-strip" aria-label="Modules">${MODULES.map(m => `<li class="${t.modules[m.id] ? '' : 'bh-off'}" title="${E(m.name)}${t.modules[m.id] ? '' : ': not used'}"><span aria-hidden="true">${m.num}</span><span class="bt-sr">${m.num} ${E(m.name)}${t.modules[m.id] ? '' : ', not used'}</span></li>`).join('')}</ul>` : '';
+  const used = t => t.modules ? MODULES.filter(m => t.modules[m.id]).length : 0;
+  const card = t => `<article class="bh-topic"><span class="bh-numeral" aria-hidden="true">${String(t.n).padStart(2, '0')}</span><span class="bt-label">Topic ${E(t.n)}${t.date ? ' · ' + E(shortDate(t.date)) : ''}</span><h3>${E(t.title)}</h3>${t.question ? `<p class="bh-q">${E(t.question)}</p>` : t.subtitle ? `<p class="bh-q">${E(t.subtitle)}</p>` : ''}${strip(t)}${t.modules ? `<p class="bh-count">${used(t)} of 7 modules today</p>` : ''}<a class="bh-go" href="${E(hrefFor(t))}">Open Topic ${E(t.n)}<span class="bt-sr">: ${E(t.title)}</span> →</a></article>`;
   const side = [
     ['Topics', String(topics.length)],
     dates.length ? (dates[0] === dates[dates.length - 1] ? ['Date', shortDate(dates[0])]
       : ['Runs', `${shortDate(dates[0])} to ${shortDate(dates[dates.length - 1])}`]) : null,
     meta.code ? ['Course code', meta.code] : null
   ].filter(Boolean);
+  const runs = dates.length ? (dates[0] === dates[dates.length - 1] ? shortDate(dates[0]) : `${shortDate(dates[0])} to ${shortDate(dates[dates.length - 1])}`) : 'Dates to come';
+
+  const quick = [
+    topics.length ? `<a class="bt-pillbtn bt-pill-solid" href="${E(hrefFor(topics[0]))}">Start Topic ${E(topics[0].n)}</a>` : '',
+    '<a class="bt-pillbtn" href="#topics">Topics</a>',
+    tl ? '<a class="bt-pillbtn" href="#timeline">Timeline</a>' : '',
+    o.toolbox.length ? '<a class="bt-pillbtn" href="#tools">Toolbox</a>' : ''
+  ].join('');
 
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${o.preview ? '<meta name="robots" content="noindex,nofollow">' : ''}<title>${E(meta.unit)} | BeCurrent</title><link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${up}assets/css/becurrent-brand.css"><link rel="stylesheet" href="${up}assets/css/becurrent-topic.css"></head>
@@ -88,13 +111,20 @@ function renderUnitHub(unit, opts) {
 <a class="bt-skip" href="#main">Skip to the unit</a>
 ${o.preview ? '<p class="bt-ribbon">Preview of the new layout. Not live: students still use the current page.</p>' : ''}<header class="bt-site"><div class="bt-wrap"><a class="bt-logo" href="${up}index.html"><img src="${up}assets/images/brand/becurrent-wordmark-ink.svg" alt="BeCurrent" width="1786" height="266"></a><nav aria-label="Course"><a href="${up}index.html">All units</a><a href="${up}announcements.html">Today</a><a href="${up}daily/index.html">The Desk</a></nav></div></header>
 <main id="main">
-<header class="bh-head"><div class="bt-wrap bh-head-grid"><div><p class="bt-crumbs"><a href="${up}index.html">BeCurrent</a> / ${E(meta.unit)}</p><span class="bt-label">${reverse ? 'Reverse History investigation' : 'Unit'}${meta.code ? ' · ' + E(meta.code) : ''}</span><h1>${E(meta.unit)}</h1>${meta.terminalQuestion ? `<p class="bh-bigq">${E(meta.terminalQuestion)}</p>` : ''}</div><dl class="bh-side">${side.map(([k, v]) => `<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join('')}</dl></div></header>
-<section class="bt-band" aria-labelledby="path-title"><div class="bt-wrap"><span class="bt-label">The path</span><h2 class="bt-h2" id="path-title">${topics.length} class day${topics.length === 1 ? '' : 's'}</h2><ol class="bh-path">${topics.map(t => `<li><b>${E(t.n)}</b>${E(t.date ? shortDate(t.date) : 'Topic ' + t.n)}</li>`).join('')}</ol>${meta.overview ? `<p class="bt-intro">${E(meta.overview)}</p>` : ''}</div></section>
-${reverse ? timeline(unit, now) : ''}
-<section class="bt-band" aria-labelledby="topics-title"><div class="bt-wrap"><span class="bt-label">Topics</span><h2 class="bt-h2" id="topics-title">Every topic in this unit</h2><div class="bh-topics" style="margin-top:22px">${topics.map(card).join('')}</div></div></section>
-${o.toolbox.length ? `<section class="bt-band" aria-labelledby="tools-title"><div class="bt-wrap"><span class="bt-label">Toolbox</span><h2 class="bt-h2" id="tools-title">When you need it</h2><div class="bh-toolbox">${o.toolbox.map(x => `<a href="${E(x.href)}"><b>${E(x.title)}</b><span>${E(x.note)}</span></a>`).join('')}</div></div></section>` : ''}
+<section class="bt-hero" aria-labelledby="unit-title"><div class="bt-wrap"><div class="bt-herocard">
+<p class="bt-nameplate"><span>${reverse ? 'Reverse History investigation' : 'Unit'}</span><span class="bt-np-mid">${E(meta.code || 'BeCurrent')}</span><span>${E(runs)}</span></p>
+<p class="bt-crumbs"><a href="${up}index.html">BeCurrent</a> / ${E(meta.unit)}</p>
+<h1 id="unit-title">${E(meta.unit)}</h1>
+${meta.terminalQuestion ? `<blockquote class="bt-tq"><span class="bt-label">The unit question</span><p>${E(meta.terminalQuestion)}</p></blockquote>` : ''}
+<dl class="bh-side">${side.map(([k, v]) => `<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>
+<div class="bt-quick">${quick}</div>
+</div></div></section>
+<section class="bt-band" aria-labelledby="path-title"><div class="bt-wrap">${banner('The path', 'path-title', `${topics.length} class day${topics.length === 1 ? '' : 's'}`, meta.overview || '')}<ol class="bh-path">${topics.map(leaf).join('')}</ol></div></section>
+${tl}
+<section class="bt-band" id="topics" aria-labelledby="topics-title"><div class="bt-wrap">${banner('The topics', 'topics-title', 'Every topic', 'One topic is one class day. Each opens on its own page with the same seven modules; the strip shows which ones that day uses.')}<div class="bh-topics">${topics.map(card).join('')}</div></div></section>
+${o.toolbox.length ? `<section class="bt-band" id="tools" aria-labelledby="tools-title"><div class="bt-wrap">${banner('Toolbox', 'tools-title', 'When you need it', '')}<div class="bh-toolbox">${o.toolbox.map(x => `<a href="${E(x.href)}"><b>${E(x.title)}</b><span>${E(x.note)}</span></a>`).join('')}</div></div></section>` : ''}
 </main>
-<footer class="bt-foot"><div class="bt-wrap">BeCurrent · ${E(meta.unit)}${meta.reviewed ? ` · Sources reviewed ${E(meta.reviewed)}` : ''}</div></footer>
+<footer class="bt-foot"><div class="bt-wrap"><img src="${up}assets/images/brand/becurrent-wordmark.svg" alt="BeCurrent" width="1786" height="266"><p>${E(meta.unit)}</p>${meta.reviewed ? `<p class="bt-meta">Sources reviewed ${E(meta.reviewed)}</p>` : ''}</div></footer>
 </body></html>
 `;
 }

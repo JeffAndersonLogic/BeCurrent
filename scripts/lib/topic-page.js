@@ -190,8 +190,9 @@ function boxes(topic, list) {
 
 function questionBlock(q, opts) {
   const conf = opts && opts.confidence ? ' data-confidence="checkpoint"' : '';
-  return `<div class="bt-qa"><label for="${E(q.slot)}"><span class="bt-label">${E(q.label)}</span>${E(q.prompt)}</label>`
+  return `<div class="bt-qa"><span class="bt-qn" aria-hidden="true">${E(q.n)}</span><label for="${E(q.slot)}"><span class="bt-label">${E(q.label)}</span>${E(q.prompt)}</label>`
     + `<textarea id="${E(q.slot)}" data-capture="text" data-slot="${E(q.slot)}" data-label="${E(q.label)}" data-prompt="${E(q.prompt)}" data-module="${E(q.module)}"${conf} rows="4"></textarea>`
+    + `<p class="bt-qmeta" aria-hidden="true"><span data-wc="${E(q.slot)}">No words yet</span><span class="bt-saved" data-saved="${E(q.slot)}" hidden>Saved on this device</span></p>`
     + (q.startHere ? `<details><summary>Start here</summary><p>${E(q.startHere)}</p></details>` : '')
     + (q.pushFurther ? `<details><summary>Push further (optional)</summary><p>${E(q.pushFurther)}</p></details>` : '')
     + '</div>';
@@ -246,6 +247,17 @@ function readBody(topic, m) {
     + stagesOf(topic, m) + questionsOf(m) + (c.sort ? sortBlock(topic) : '');
 }
 
+// A clip's still, saved locally (assets/images/clips/) and credited under it.
+// The still is a second route to the same link, so it is hidden from the
+// keyboard and from screen readers; the card's own link stays the control.
+function thumb(topic, v) {
+  if (!v.thumb) return '';
+  return `<a class="bt-thumb" href="${E(v.url)}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">`
+    + `<img src="${E((topic._up || '') + v.thumb)}" alt="" width="640" height="360" loading="lazy">`
+    + `<span class="bt-play"></span><span class="bt-vpill">Video clip</span></a>`
+    + `<p class="bt-credit">Still from the video. ${E(v.source)}.</p>`;
+}
+
 function watchBody(topic, m) {
   const c = m.content;
   const vids = (c.videos || []).map(i => {
@@ -264,7 +276,7 @@ function watchBody(topic, m) {
     ? `<details><summary>Chapter guide</summary><ol class="bt-cues">${v.chapters.map(([t, name]) => `<li><span>${E(t)}</span> ${E(name)}</li>`).join('')}</ol></details>` : '';
   const tag = (v, i) => (v.optional ? 'Optional review' : total > 1 ? `Clip ${i + 1} of ${total}` : 'The clip') + (v.duration ? ' · ' + E(v.duration) : '');
   return (c.lead ? `<p class="bt-lead">${E(c.lead)}</p>` : '')
-    + `<div class="bt-clips">${vids.map((v, i) => `<article class="bt-clip"><span class="bt-label">${tag(v, i)}</span><h3>${E(v.title)}</h3><p class="bt-meta">${E(v.source)}</p><p class="bt-prompt"><strong>Watch for:</strong> ${E(v.prompt)}</p>${v.note ? `<p class="bt-meta">${E(v.note)}</p>` : ''}${cues(v)}<a class="bt-out" href="${E(v.url)}" target="_blank" rel="noopener noreferrer">Open the clip in a new tab<span class="bt-sr"> (${E(v.title)})</span> ↗</a></article>`).join('')}</div>` + questionsOf(m);
+    + `<div class="bt-clips">${vids.map((v, i) => `<article class="bt-clip"><span class="bt-label">${tag(v, i)}</span><h3>${E(v.title)}</h3>${v.thumb ? thumb(topic, v) : `<p class="bt-meta">${E(v.source)}</p>`}<p class="bt-prompt"><strong>Watch for:</strong> ${E(v.prompt)}</p>${v.note ? `<p class="bt-meta">${E(v.note)}</p>` : ''}${cues(v)}<a class="bt-out" href="${E(v.url)}" target="_blank" rel="noopener noreferrer">Open the clip in a new tab<span class="bt-sr"> (${E(v.title)})</span> ↗</a></article>`).join('')}</div>` + questionsOf(m);
 }
 
 function sourceBody(topic, m) {
@@ -342,30 +354,92 @@ function traceBody(topic, m) {
 
 const BODIES = { read: readBody, watch: watchBody, source: sourceBody, call: callBody, checkpoint: checkpointBody, trace: traceBody };
 
-function panel(topic, m) {
+// ── The page ─────────────────────────────────────────────────────────────────
+//
+// The layout follows BeHistorical's lesson page (Jeff, 2026-12-18: "more closely
+// resemble the model feel of BeHistorical"): a title card with quick buttons, a
+// dark command-center banner and the classroom flow, numbered targets and
+// criteria, dark module tiles with large line art, pop-outs that step from module
+// to module, the concept cards on a dark band, and the filing desk. The details
+// are a newsroom's: a nameplate with a dateline between double rules, "No." on
+// each module like an edition, drop caps, an end mark on each reading, and a
+// halftone screen on the dark bands.
+
+// The large faint line art on each module tile, drawn from the same icon paths.
+const art = id => `<svg class="bt-art" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">${ICONS[id]}</svg>`;
+
+// The modules that open as pop-outs, in order: the ones the arrows step through.
+const steppable = modules => modules.filter(m => m.used && m.delivery === 'modal');
+
+function moduleNav(m, list) {
+  const at = list.findIndex(x => x.id === m.id);
+  const prev = list[at - 1], next = list[at + 1];
+  const name = x => `Module ${x.num} · ${E(x.name)}`;
+  const step = (x, dir) => x
+    ? `<button type="button" class="bt-step bt-step-${dir}" data-goto="mod-${x.id}"><span class="bt-label">${dir === 'prev' ? 'Previous' : 'Next'}</span>${name(x)}</button>`
+    : `<span class="bt-step bt-step-${dir} bt-step-end">${dir === 'prev' ? 'The first module' : 'The last module. Then Gather All My Work.'}</span>`;
+  const dots = `<ol class="bt-dots" aria-label="Modules">${list.map(x => `<li><button type="button" data-goto="mod-${x.id}"${x.id === m.id ? ' aria-current="step"' : ''} aria-label="Module ${x.num}, ${E(x.name)}"><span aria-hidden="true">${x.num}</span></button></li>`).join('')}</ol>`;
+  const arrow = (x, dir) => x
+    ? `<button type="button" class="bt-arrow bt-arrow-${dir}" data-goto="mod-${x.id}" aria-label="${dir === 'prev' ? 'Previous' : 'Next'} module: Module ${x.num}, ${E(x.name)}"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><path d="${dir === 'prev' ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7'}"/></svg></button>` : '';
+  return {
+    bar: `<nav class="bt-mnav" aria-label="Move between modules">${step(prev, 'prev')}${dots}${step(next, 'next')}</nav>`,
+    arrows: arrow(prev, 'prev') + arrow(next, 'next')
+  };
+}
+
+function panel(topic, m, list) {
   const id = 'mod-' + m.id;
-  return `<section class="bt-panel" id="${id}" aria-labelledby="${id}-title" data-module-panel="${m.id}"><div class="bt-dialog"><header class="bt-dh"><span class="bt-mi">${icon(m.id)}</span><h2 id="${id}-title"><span class="bt-label">Module ${m.num} · ${E(m.name)}</span>${E(m.content.title)}</h2><button type="button" class="bt-close" data-close="${id}">Close</button></header><div class="bt-db">${BODIES[m.id](topic, m)}</div></div></section>`;
+  const nav = moduleNav(m, list);
+  const callout = m.content.summary
+    ? `<div class="bt-callout"><span class="bt-label">${E(m.kind)}</span><p>${E(m.content.summary)}</p></div>` : '';
+  return `<section class="bt-panel" id="${id}" aria-labelledby="${id}-title" data-module-panel="${m.id}"><div class="bt-dialog">`
+    + `<header class="bt-dh"><span class="bt-mi">${icon(m.id)}</span><h2 id="${id}-title"><span class="bt-label">Module ${m.num} · ${E(m.name)}</span>${E(m.content.title)}</h2><span class="bt-no" aria-hidden="true">No. ${m.num}</span><button type="button" class="bt-close" data-close="${id}">Close</button><span class="bt-readbar" aria-hidden="true"><i data-readbar></i></span></header>`
+    + `<div class="bt-db">${callout}${BODIES[m.id](topic, m)}</div>${nav.bar}</div>${nav.arrows}</section>`;
 }
 
 function moduleCard(m) {
   if (!m.used) {
-    return `<div class="bt-mod bt-off" aria-disabled="true" data-module="${m.id}"><div class="bt-mh"><span class="bt-mi">${icon(m.id)}</span><span class="bt-label">Module ${m.num}</span></div><h3>${E(m.name)}</h3><p>Not used today.</p></div>`;
+    return `<div class="bt-mod bt-off" aria-disabled="true" data-module="${m.id}">${art(m.id)}<span class="bt-label">Module ${m.num}</span><h3>${E(m.name)}</h3><p>Not used today.</p></div>`;
   }
   const count = (m.questions || []).length;
   const status = count ? `<span class="bt-mstat" data-module-status="${m.id}">${count} question${count === 1 ? '' : 's'}</span>` : '';
-  const inner = `<div class="bt-mh"><span class="bt-mi">${icon(m.id)}</span><span class="bt-label">Module ${m.num}</span></div><h3>${E(m.name)}</h3><p class="bt-mt">${E(m.content.title)}</p><p>${E(m.content.summary || '')}</p><span class="bt-kind">${E(m.kind)}${status ? ' · ' : ''}${status}</span>`;
+  const meter = count ? `<span class="bt-meter" aria-hidden="true"><i data-module-meter="${m.id}"></i></span>` : '';
+  const inner = `${art(m.id)}<span class="bt-rules" aria-hidden="true"></span><span class="bt-label">Module ${m.num}</span><h3>${E(m.name)}</h3><p class="bt-mt">${E(m.content.title)}</p><p>${E(m.content.summary || '')}</p><span class="bt-kind">${E(m.kind)}${status ? ' · ' : ''}${status}</span>${meter}`;
   if (m.delivery === 'jump') return `<a class="bt-mod" href="#concepts" data-module="${m.id}">${inner}</a>`;
   return `<button type="button" class="bt-mod" data-open="mod-${m.id}" data-module="${m.id}">${inner}</button>`;
 }
 
-function conceptSection(m) {
+// Key terms from The Read are picked out where a concept card uses them, the way
+// BeHistorical sets its terms in the accent. Escape first, then mark, so a term
+// can never inject markup. One mark per term per card.
+function markTerms(text, terms) {
+  let out = E(text);
+  terms.forEach(t => {
+    const re = new RegExp(`\\b(${E(t).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')})\\b`, 'i');
+    // Only text between tags is searched, so an earlier mark is never re-marked.
+    let done = false;
+    out = out.split(/(<[^>]+>[^<]*<\/mark>)/).map(part => {
+      if (done || part.startsWith('<mark') || !re.test(part)) return part;
+      done = true;
+      return part.replace(re, '<mark class="bt-key">$1</mark>');
+    }).join('');
+  });
+  return out;
+}
+
+function conceptSection(m, terms) {
   if (!m.used) return '';
   const cards = m.content.cards;
   const figure = c => c.image && c.image.src
     ? `<figure><img src="${E(c.image.src)}" alt="${E(c.image.alt || '')}" width="${E(c.image.width)}" height="${E(c.image.height)}" loading="lazy"><figcaption>${E(c.image.credit || '')}</figcaption></figure>` : '';
-  return `<section class="bt-band" id="concepts" aria-labelledby="concepts-title"><div class="bt-wrap"><span class="bt-label">Module ${m.num} · ${E(m.name)}</span><h2 class="bt-h2" id="concepts-title">${E(m.content.title)}</h2><p class="bt-intro">${E(m.content.summary || '')}</p><div class="bt-concepts">${cards.map((c, i) => `<button type="button" class="bt-cc" data-card="${i}"><span class="bt-label">Card ${i + 1} of ${cards.length}</span><h3>${E(c.title)}</h3><ul>${c.bullets.map(b => `<li>${E(b)}</li>`).join('')}</ul><span class="bt-open">Open large ↗</span></button>`).join('')}</div></div></section>`
-    + `<section class="bt-panel bt-proj" id="proj" aria-labelledby="proj-title" hidden><div class="bt-dialog"><header class="bt-dh"><h2 id="proj-title"><span class="bt-label">Module ${m.num} · ${E(m.name)}</span>${E(m.content.title)}</h2><button type="button" class="bt-close" data-close="proj">Close</button></header><div class="bt-pj-stage">${cards.map((c, i) => `<article class="bt-pj" data-slide="${i}"${i ? ' hidden' : ''}><span class="bt-label">Card ${i + 1} of ${cards.length}</span><h3>${E(c.title)}</h3><ul>${c.bullets.map(b => `<li>${E(b)}</li>`).join('')}</ul>${figure(c)}</article>`).join('')}</div><div class="bt-pjbar"><button type="button" id="proj-prev">← Previous</button><span id="proj-count" aria-live="polite">Card 1 of ${cards.length}</span><button type="button" id="proj-next">Next →</button></div></div></section>`;
+  const bullets = c => `<ul>${c.bullets.map(b => `<li>${markTerms(b, terms)}</li>`).join('')}</ul>`;
+  return `<section class="bt-band bt-concept-band" id="concepts" aria-labelledby="concepts-title"><div class="bt-wrap"><div class="bt-bannerhead"><span class="bt-label">Module ${m.num} · ${E(m.name)}</span><h2 class="bt-h2" id="concepts-title">${E(m.content.title)}</h2><p class="bt-intro">${E(m.content.summary || '')}</p></div><div class="bt-concepts">${cards.map((c, i) => `<button type="button" class="bt-cc" data-card="${i}"><span class="bt-ccn" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span class="bt-label">Card ${i + 1} of ${cards.length}</span><h3>${E(c.title)}</h3>${bullets(c)}<span class="bt-open">Open large ↗</span></button>`).join('')}</div></div></section>`
+    + `<section class="bt-panel bt-proj" id="proj" aria-labelledby="proj-title" hidden><div class="bt-dialog"><header class="bt-dh"><h2 id="proj-title"><span class="bt-label">Module ${m.num} · ${E(m.name)}</span>${E(m.content.title)}</h2><button type="button" class="bt-close" data-close="proj">Close</button></header><div class="bt-pj-stage">${cards.map((c, i) => `<article class="bt-pj" data-slide="${i}"${i ? ' hidden' : ''}><span class="bt-label">Card ${i + 1} of ${cards.length}</span><h3>${E(c.title)}</h3>${bullets(c)}${figure(c)}</article>`).join('')}</div><div class="bt-pjbar"><button type="button" id="proj-prev">← Previous</button><span id="proj-count" aria-live="polite">Card 1 of ${cards.length}</span><button type="button" id="proj-next">Next →</button></div></div></section>`;
 }
+
+// A dark banner that opens a section, as BeHistorical opens each of its own.
+const banner = (eyebrow, id, title, text, extra) =>
+  `<div class="bt-banner"><div><span class="bt-label">${E(eyebrow)}</span><h2 class="bt-h2" id="${id}">${E(title)}</h2>${text ? `<p>${E(text)}</p>` : ''}</div>${extra || ''}</div>`;
 
 /**
  * The whole page. `opts`:
@@ -379,32 +453,61 @@ function renderTopicPage(unit, topic, opts) {
   const { modules, questions } = resolveTopic(unit, topic);
   const cap = topic.capture;
   const delivery = modules.find(m => m.id === 'delivery');
-  const pageTopic = Object.assign({}, topic, { privacy: unit.meta.privacy, _questions: questions });
-  const used = modules.filter(m => m.used && m.delivery === 'modal');
+  const watch = modules.find(m => m.id === 'watch');
+  const read = modules.find(m => m.id === 'read');
+  const pageTopic = Object.assign({}, topic, { privacy: unit.meta.privacy, _questions: questions, _up: up });
+  const list = steppable(modules);
   const sortPrompt = topic.sort ? topic.sort.prompt : '';
-  const targets = (topic.learningTargets || []).map((t, i) => {
-    const sc = (topic.successCriteria || [])[i];
-    return `<div class="bt-tg"><span class="bt-label">${E(t.skill || 'Target')}</span><p>${E(t.target)}</p>${sc ? `<p class="bt-meta">${E(sc.criteria)}</p>` : ''}</div>`;
-  }).join('');
   const dateline = longDate(topic.date);
+  const num = String(topic.n).padStart(2, '0');
+  const terms = read.used ? (typeof read.content.terms === 'string' ? field(topic, read.content.terms) : (read.content.terms || [])).map(t => t[0]) : [];
+
+  const targets = (topic.learningTargets || []).map((t, i) =>
+    `<li><span class="bt-num" aria-hidden="true">${i + 1}</span><div><p>${E(t.target)}</p>${t.skill ? `<span class="bt-chip">${E(t.skill)}</span>` : ''}</div></li>`).join('');
+  const criteria = (topic.successCriteria || []).map((c, i) =>
+    `<li><span class="bt-num" aria-hidden="true">${i + 1}</span><div><p>${E(c.criteria)}</p></div></li>`).join('');
+
+  // Quick buttons. "Start" opens the first module; the rest jump or open. They use
+  // data-go, not data-open, so each module card stays the one control that names it.
+  const quick = [
+    list.length ? `<button type="button" class="bt-pillbtn bt-pill-solid" data-go="mod-${list[0].id}">Start the lesson</button>` : '',
+    '<a class="bt-pillbtn" href="#modules">Modules</a>',
+    delivery.used ? '<a class="bt-pillbtn" href="#concepts">Concept cards</a>' : '',
+    watch.used ? '<button type="button" class="bt-pillbtn" data-go="mod-watch">Videos</button>' : '',
+    '<a class="bt-pillbtn" href="#save-work">File my work</a>'
+  ].join('');
+
+  const flow = [
+    ['Read in', `Start with Module ${list.length ? list[0].num : '01'} and open the modules in order. Every answer saves on this device as you type.`],
+    ['Work the story', delivery.used ? 'Use the concept cards and the sources inside each module. The questions sit where you need them.' : 'Use the reading and the sources inside each module. The questions sit where you need them.'],
+    ['File it', 'Gather All My Work, then paste it into today\u2019s Canvas Text Entry assignment and submit there.']
+  ];
 
   return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${o.preview ? '<meta name="robots" content="noindex,nofollow">' : ''}<title>${E(topic.title)} | ${E(unit.meta.unit)} | BeCurrent</title><link rel="icon" href="${up}assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="${up}assets/css/becurrent-brand.css"><link rel="stylesheet" href="${up}assets/css/becurrent-topic.css"></head>
-<body class="bt" data-lesson="${E(topic.key)}" data-prefix="${E(cap.prefix)}" data-text-key="${E(cap.textKey)}" data-sort-key="${E(cap.sortKey || 'sort-{n}')}" data-gather-heading="${E(cap.heading || unit.meta.unit)}" data-topic-title="${E(topic.title)}"${topic.sort ? ` data-sort-slot="${E(cap.sortSlot)}" data-sort-label="${E(cap.sortLabel)}" data-sort-prompt="${E(sortPrompt)}"` : ''}>
+<body class="bt bt-topic" data-lesson="${E(topic.key)}" data-prefix="${E(cap.prefix)}" data-text-key="${E(cap.textKey)}" data-sort-key="${E(cap.sortKey || 'sort-{n}')}" data-gather-heading="${E(cap.heading || unit.meta.unit)}" data-topic-title="${E(topic.title)}"${topic.sort ? ` data-sort-slot="${E(cap.sortSlot)}" data-sort-label="${E(cap.sortLabel)}" data-sort-prompt="${E(sortPrompt)}"` : ''}>
 <a class="bt-skip" href="#main">Skip to the lesson</a>
-${o.preview ? '<p class="bt-ribbon">Preview of the new layout. Not live: students still use the current page.</p>' : ''}<header class="bt-site"><div class="bt-wrap"><a class="bt-logo" href="${up}index.html"><img src="${up}assets/images/brand/becurrent-wordmark-ink.svg" alt="BeCurrent" width="1786" height="266"></a><nav aria-label="Course"><a href="${E(o.unitHref)}">${E(unit.meta.unit)}</a><a href="${up}announcements.html">Today</a><a href="${up}daily/index.html">The Desk</a></nav></div></header>
+${o.preview ? '<p class="bt-ribbon">Preview of the new layout. Not live: students still use the current page.</p>' : ''}<header class="bt-site"><div class="bt-wrap"><a class="bt-logo" href="${up}index.html"><img src="${up}assets/images/brand/becurrent-wordmark-ink.svg" alt="BeCurrent" width="1786" height="266"></a><nav aria-label="Course"><a href="${E(o.unitHref)}">${E(unit.meta.unit)}</a><a href="${up}announcements.html">Today</a><a href="${up}daily/index.html">The Desk</a></nav><p class="bt-sitepro" data-work-progress aria-live="polite"></p></div></header>
 <main id="main">
-<header class="bt-head"><div class="bt-wrap bt-head-grid"><div><p class="bt-crumbs"><a href="${up}index.html">BeCurrent</a> / <a href="${E(o.unitHref)}">${E(unit.meta.unit)}</a> / Topic ${E(topic.n)}</p><span class="bt-label">Topic ${E(topic.n)}${dateline ? ' · ' + E(dateline) : ''}</span><h1>${E(topic.title)}</h1>${topic.subtitle ? `<p class="bt-sub">${E(topic.subtitle)}</p>` : ''}<p class="bt-skill"><span class="bt-label">Skill focus</span> ${E(topic.skill || '')}</p></div><div class="bt-tq"><span class="bt-label">Today's question</span><h2>${E(topic.question)}</h2><p><a href="#modules">Start with the modules ↓</a></p></div></div></header>
-${targets ? `<section class="bt-band" aria-labelledby="targets-title"><div class="bt-wrap"><span class="bt-label" id="targets-title">What you will learn</span><div class="bt-targets">${targets}</div></div></section>` : ''}
-<section class="bt-band bt-modules" id="modules" aria-labelledby="modules-title"><div class="bt-wrap"><div class="bt-sechead"><div><span class="bt-label">Today in class</span><h2 class="bt-h2" id="modules-title">Seven modules</h2></div><p class="bt-progress" data-work-progress aria-live="polite"></p></div><p class="bt-intro">Open each module in order. Your answers save on this device as you type. When you finish, use Save Your Work below and paste into Canvas.</p><div class="bt-mods">${modules.map(moduleCard).join('')}</div></div></section>
-${conceptSection(delivery)}
-<div class="bt-panels">${used.map(m => panel(pageTopic, m)).join('')}</div>
-<section class="bt-band" id="save-work" aria-labelledby="save-title"><div class="bt-wrap"><div class="bt-save"><span class="bt-label">Save your work</span><h2 class="bt-h2" id="save-title">Gather All My Work</h2><p>${questions.length} question${questions.length === 1 ? '' : 's'}${topic.sort ? ' and the practice sort' : ''}. Gather, then paste into today's Canvas Text Entry assignment and submit there. If you change an answer, gather again.</p><ul class="bt-checklist" id="work-checklist" aria-label="Your answer progress"></ul><div class="bt-row"><button type="button" class="bt-btn bt-solid" id="gather-work">Gather All My Work</button><button type="button" class="bt-btn" id="select-work">Select all for manual copy</button></div><div id="copy-status" class="bt-status" role="status" aria-live="polite"></div><label class="bt-label" for="copy-preview" id="copy-preview-label" hidden>Your gathered work</label><textarea class="bt-out-box" id="copy-preview" readonly hidden></textarea><p class="bt-meta">BeCurrent sends nothing to your teacher. Only your Canvas submission does.</p></div></div></section>
+<section class="bt-hero" aria-labelledby="topic-title"><div class="bt-wrap"><div class="bt-herocard">
+<p class="bt-nameplate"><span>${E(unit.meta.unit)}</span><span class="bt-np-mid">Topic ${num}</span><span>${E(dateline || 'Undated')}</span></p>
+<p class="bt-crumbs"><a href="${up}index.html">BeCurrent</a> / <a href="${E(o.unitHref)}">${E(unit.meta.unit)}</a> / Topic ${E(topic.n)}</p>
+<h1 id="topic-title">${E(topic.title)}</h1>${topic.subtitle ? `<p class="bt-sub">${E(topic.subtitle)}</p>` : ''}
+${topic.skill ? `<p class="bt-skill"><span class="bt-label">Skill focus</span> ${E(topic.skill)}</p>` : ''}
+<blockquote class="bt-tq"><span class="bt-label">Today's question</span><p>${E(topic.question)}</p></blockquote>
+<div class="bt-quick">${quick}</div>
+</div></div></section>
+<section class="bt-band" aria-labelledby="flow-title"><div class="bt-wrap">${banner('Lesson command center', 'flow-title', 'Today\u2019s path', 'Three moves, every class: read in, work the story, file it. BeCurrent sends nothing: your work leaves this device only when you paste it.')}<ol class="bt-flow">${flow.map(([h, p], i) => `<li><span class="bt-label">${i + 1}. ${E(h)}</span><p>${E(p)}</p></li>`).join('')}</ol></div></section>
+${targets ? `<section class="bt-band" aria-labelledby="targets-title"><div class="bt-wrap">${banner('Learning focus', 'targets-title', 'Targets and criteria', 'These stay on the page so you always know what you are learning and how you will know you have it.')}<div class="bt-goals"><div class="bt-goal"><h3>Learning targets</h3><ol>${targets}</ol></div>${criteria ? `<div class="bt-goal"><h3>Success criteria</h3><ol>${criteria}</ol></div>` : ''}</div></div></section>` : ''}
+<section class="bt-band bt-modules" id="modules" aria-labelledby="modules-title"><div class="bt-wrap">${banner('The lineup', 'modules-title', 'Seven modules', 'Each one opens in its own window. Use the arrows inside to move to the next, and your answers save as you type.', '<p class="bt-progress" data-work-progress aria-live="polite"></p>')}<div class="bt-mods">${modules.map(moduleCard).join('')}</div></div></section>
+${conceptSection(delivery, terms)}
+<div class="bt-panels">${list.map(m => panel(pageTopic, m, list)).join('')}</div>
+<section class="bt-band" id="save-work" aria-labelledby="save-title"><div class="bt-wrap"><div class="bt-save"><span class="bt-label">The filing desk</span><h2 class="bt-h2" id="save-title">Gather All My Work</h2><p>${questions.length} question${questions.length === 1 ? '' : 's'}${topic.sort ? (topic.sort.optional ? ' and the optional practice sort' : ' and the practice sort') : ''}. Gather, then paste into today's Canvas Text Entry assignment and submit there. If you change an answer, gather again.</p><ul class="bt-checklist" id="work-checklist" aria-label="Your answer progress"></ul><div class="bt-row"><button type="button" class="bt-btn bt-solid" id="gather-work">Gather All My Work</button><button type="button" class="bt-btn" id="select-work">Select all for manual copy</button></div><div id="copy-status" class="bt-status" role="status" aria-live="polite"></div><label class="bt-label" for="copy-preview" id="copy-preview-label" hidden>Your gathered work</label><textarea class="bt-out-box" id="copy-preview" readonly hidden></textarea><p class="bt-meta">BeCurrent sends nothing to your teacher. Only your Canvas submission does.</p></div></div></section>
 </main>
-<footer class="bt-foot"><div class="bt-wrap">BeCurrent · ${E(unit.meta.unit)} · Topic ${E(topic.n)}${topic.reviewed || unit.meta.reviewed ? ` · Sources reviewed ${E(topic.reviewed || unit.meta.reviewed)}` : ''}</div></footer>
+<footer class="bt-foot"><div class="bt-wrap"><img src="${up}assets/images/brand/becurrent-wordmark.svg" alt="BeCurrent" width="1786" height="266"><p>${E(unit.meta.unit)} · Topic ${E(topic.n)} · ${E(topic.title)}</p>${topic.reviewed || unit.meta.reviewed ? `<p class="bt-meta">Sources reviewed ${E(topic.reviewed || unit.meta.reviewed)}</p>` : ''}</div></footer>
 <script src="${up}assets/js/video-first-record.js"></script><script src="${up}assets/js/becurrent-topic.js"></script>
 </body></html>
 `;
 }
 
-module.exports = { MODULES, resolveTopic, renderTopicPage, longDate };
+module.exports = { MODULES, ICONS, resolveTopic, renderTopicPage, longDate };

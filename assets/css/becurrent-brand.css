@@ -201,6 +201,35 @@
   --soft-shadow:0 10px 26px rgba(0,0,0,.10);
   --radius:14px;
 
+  /* Depth, for the topic layout (Jeff, 2026-12-18: "blend in gradients to make it
+     richer"). Still two colours and paper: every stop below is the red, a black
+     or a paper, so a gradient adds depth and never a third hue. Measured, not
+     eyeballed (each pair is the worst stop of its gradient):
+       --ink on --paper-deep            14.79:1
+       --signal-deep on --paper-deep     6.41:1
+       --ink-soft on --paper-deep        7.70:1
+       --newsprint on --black-700       12.48:1   lightest stop of --grad-ink
+       --signal-pale on --black-700      6.08:1
+       --newsprint-muted on --black-700  6.83:1   secondary words on dark
+       --clean-paper on --signal         5.59:1   lightest stop of --grad-signal
+     --signal on --black-700 is 2.48:1: on the dark gradients red is a rule, a
+     bar or a glow, never words. */
+  --paper-deep:#EAE6DD;
+  --black-950:#0B0B0B;
+  --newsprint-muted:#B9B5AD;
+  --grad-page:radial-gradient(1100px 520px at 50% -8%,#FFFEFB 0%,rgba(255,254,251,0) 72%),linear-gradient(180deg,#F4F2ED 0%,#EAE6DD 100%);
+  --grad-paper:linear-gradient(180deg,#FFFEFB 0%,#F4F2ED 100%);
+  --grad-ink:linear-gradient(158deg,#2C2C2C 0%,#1D1D1D 46%,#111111 100%);
+  --grad-ink-deep:linear-gradient(180deg,#1D1D1D 0%,#111111 55%,#0B0B0B 100%);
+  --grad-signal:linear-gradient(135deg,#CE1400 0%,#A31000 100%);
+  --glow-signal:radial-gradient(closest-side,rgba(206,20,0,.34),rgba(206,20,0,0));
+  /* Newsprint halftone, drawn in CSS: a dot screen for the dark bands and one
+     for paper. Used with background-size, never as an image file. */
+  --halftone:radial-gradient(rgba(255,254,251,.075) 1px,rgba(255,254,251,0) 1.6px);
+  --halftone-ink:radial-gradient(rgba(20,20,20,.055) 1px,rgba(20,20,20,0) 1.6px);
+  --shadow-card:inset 0 1px 0 rgba(255,255,255,.85),0 24px 48px -26px rgba(17,17,17,.38),0 3px 10px rgba(17,17,17,.06);
+  --shadow-tile:0 28px 54px -26px rgba(0,0,0,.62),0 2px 6px rgba(0,0,0,.18);
+
   /* Three roles, three faces, matching BeHistorical. --display is caps-only and
      has a size floor; see the note above before setting a small heading in it. */
   --display:"Cinzel","Trajan Pro","Times New Roman",Georgia,serif;

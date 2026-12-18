@@ -356,6 +356,7 @@ module.exports = {
         "source": "PBS NOVA",
         "date": "2024-03-27",
         "url": "https://www.youtube.com/watch?v=-sB12gk9ESA",
+        "thumb": "assets/images/clips/yt--sB12gk9ESA.jpg",
         "alt": "https://www.pbs.org/video/ai-revolution-umwwlt/",
         "assigned": "Optional review of the complete film shown on AI1 November 17. No replay required during AI2.",
         "prompt": "Where does AI learn patterns? What can it help people do? What can go wrong? Who should remain responsible?",
@@ -930,6 +931,7 @@ module.exports = {
           "source": "CTRL-F: Digital Media Literacy / CIVIX",
           "date": "2025-08-12",
           "url": "https://www.youtube.com/watch?v=mkbKUJRmnK4",
+          "thumb": "assets/images/clips/yt-mkbKUJRmnK4.jpg",
           "duration": "4:06",
           "prompt": "How do hallucinations differ from deepfakes, and what can you do to check a convincing claim?",
           "note": "Begin with this explanation of hallucinations, deepfakes, and verification, then watch the five reporting examples below."
@@ -939,6 +941,7 @@ module.exports = {
           "source": "NBC News",
           "date": "2025-11-19",
           "url": "https://www.youtube.com/watch?v=7KqrfwGeCko",
+          "thumb": "assets/images/clips/yt-7KqrfwGeCko.jpg",
           "prompt": "Who should check AI-generated evidence before it is used in court?",
           "note": "This report gives wider courtroom context. The lesson's 2023 invented-citation case is checked separately in the original court order."
         },
@@ -947,6 +950,7 @@ module.exports = {
           "source": "CBS News",
           "date": "2024-01-22",
           "url": "https://www.youtube.com/watch?v=5VVgDQRIuBo",
+          "thumb": "assets/images/clips/yt-5VVgDQRIuBo.jpg",
           "prompt": "Why could a familiar-sounding voice influence someone before they check the source?",
           "note": "This January 2024 report predates the later fine and separate verdict discussed in the lesson."
         },
@@ -955,6 +959,7 @@ module.exports = {
           "source": "Canadian HR Reporter",
           "date": "2018-10-29",
           "url": "https://www.youtube.com/watch?v=QvRZuHQBTps",
+          "thumb": "assets/images/clips/yt-QvRZuHQBTps.jpg",
           "prompt": "How might training examples lead a recruiting system toward an unfair pattern?",
           "note": "Historical example: an abandoned experimental recruiting tool, not a description of Amazon's current hiring system."
         },
@@ -963,6 +968,7 @@ module.exports = {
           "source": "BBC News",
           "date": "2024-03-16",
           "url": "https://www.youtube.com/watch?v=wxEpPin8MWw",
+          "thumb": "assets/images/clips/yt-wxEpPin8MWw.jpg",
           "prompt": "What would you need to know before trusting a political recording?",
           "note": "Distinguish deceptive impersonation from disclosed uses of synthetic media."
         },
@@ -970,6 +976,7 @@ module.exports = {
           "title": "How to Tell What's Real and What's AI-Generated on Social Media",
           "source": "TODAY",
           "url": "https://www.youtube.com/watch?v=MtEe3NJnqQs",
+          "thumb": "assets/images/clips/yt-MtEe3NJnqQs.jpg",
           "duration": "8:38",
           "prompt": "Which verification step would you use before sharing a convincing social-media video?",
           "note": "Treat visual clues as reasons to investigate; check provenance and independent evidence before reaching a conclusion."
@@ -1625,6 +1632,7 @@ module.exports = {
           "date": "2026-10-22",
           "duration": "40+ minutes / full video",
           "url": "https://www.youtube.com/watch?v=YgoiujmwLKI",
+          "thumb": "assets/images/clips/yt-YgoiujmwLKI.jpg",
           "prompt": "How do electricity, cooling water, land, jobs, and community decisions connect to AI? Notice who benefits, who may pay, and which claims need checking.",
           "note": "Watch from 00:00 to the end. These are viewing cues, not extra written questions. Use YouTube captions as needed. The eight-question investigation follows the video.",
           "chapters": [
@@ -2094,6 +2102,7 @@ module.exports = {
           "source": "ABC Behind the News",
           "duration": "5:45",
           "url": "https://www.abc.net.au/btn/high/ai-regulations/103636484?utm_campaign=abc_btn&utm_content=link&utm_medium=content_shared&utm_source=abc_btn",
+          "thumb": "assets/images/clips/abc-btn.jpg",
           "prompt": "What’s one thing AI can do that might need a rule?",
           "note": "The transcript is below the video on the ABC page."
         }
