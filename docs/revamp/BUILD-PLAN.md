@@ -284,8 +284,10 @@ Jeff: "Start on the AI unit conversion next." Still preview only, at `preview/ai
   folded under the steps, and `port: []` for a bot that needs no answers pasted in.
 - **Not done yet, and why:**
   - **AI1 (film day) and AI6 (study guide)** are `days`, not topics: they have no eight
-    questions to map. The plan is to keep them as their own pages, linked from the AI
-    hub. Waiting on Jeff.
+    questions to map. They stay as their own pages, linked from the AI hub (Jeff,
+    2026-12-18: yes).
+  - **The AI previews and the redesign reached `main` on 2026-12-18** (Jeff: yes). The
+    AI pages students use are still the live `ai/` pages; `preview/ai/` is a preview.
   - **Spring dates.** The previews still show the fall dates, and AI2's text says the
     film was "November 17". Those change when the spring dates arrive, along with the new
     saved-answer keys.
