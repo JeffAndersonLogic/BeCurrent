@@ -14,20 +14,20 @@ window.BECURRENT_DAILY_NEWS = {
   },
   wire: [
     {
-      category: "World / Security",
-      headline: "Ukraine strikes bridge linking Russia to Crimea, Moscow says",
-      dek: "Ukraine strikes 12-mile bridge linking Russia to Crimea, Moscow says. The bridge, a symbol of Russia",
+      category: "World / International",
+      headline: "16 migrants, including 8 children, dead in shipwreck off Italian island",
+      dek: "Lampedusa sits just 90 miles off the coast of Tunisia and is an entry point for migrants hoping to reach Europe.",
       source: "CBS News",
       published: "December 18, 2026",
-      url: "https://www.cbsnews.com/news/ukraine-russia-crimea-kerch-bridge-moscow-strike/"
+      url: "https://www.cbsnews.com/news/migrants-dead-shipwreck-italy-lampedusa-island/"
     },
     {
-      category: "Climate / Environment",
-      headline: "As data centers boom in Brazil, some Brazilians worry about climate impacts",
-      dek: "Brazil is a hot spot for U.S. tech companies building data centers. As the government considers tax breaks for data centers powered by fossil fuels, Brazilians worry this could drag the country backwards.",
-      source: "NPR",
+      category: "Technology",
+      headline: "Retailers pull AI toys after tests find talk of sex and knives",
+      dek: "Some AI-powered talking toys have landed on the naughty lists of major U.S. retailers this holiday season.",
+      source: "CBS News",
       published: "December 18, 2026",
-      url: "https://www.npr.org/2026/12/18/nx-s1-6071035/brazil-us-tech-data-centers-natural-gas"
+      url: "https://www.cbsnews.com/news/amazon-walmart-macys-pull-ai-chatbot-toys/"
     },
     {
       category: "U.S. / Democracy",
@@ -39,11 +39,11 @@ window.BECURRENT_DAILY_NEWS = {
     },
     {
       category: "U.S. / National",
-      headline: "Ethics panel refers Rep. Cory Mills to DOJ over unexplained $450,000",
-      dek: "The House Ethics Committee said GOP Rep. Cory Mills of Florida engaged in a",
+      headline: "Jobless benefits came \"like clockwork\" until cyberattacks hit",
+      dek: "A laid-off Connecticut carpenter who didn",
       source: "CBS News",
       published: "December 18, 2026",
-      url: "https://www.cbsnews.com/news/cory-mills-house-ethics-committee-justice-department-criminal-investigation/"
+      url: "https://www.cbsnews.com/news/cyberattacks-shut-state-unemployment-systems-benefits/"
     }
   ]
 };
