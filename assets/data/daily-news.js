@@ -1,46 +1,49 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  "reviewed": "2026-12-21",
-  "lead": {
-    "category": "U.S. / Democracy",
-    "headline": "Senate confirms more than 100 executive branch nominees",
-    "dek": "The group includes a new consumer protection bureau chief and about two dozen ambassadors. Senate rules now allow groups of eligible nominees to be confirmed in one vote.",
-    "source": "Associated Press",
-    "published": "December 20, 2026",
-    "url": "https://apnews.com/article/3c43dd84ffb4c0ce7cc5305f3f347cad"
+  reviewed: "2026-12-21",
+  lead: {
+    category: "U.S. / Democracy",
+    headline: "'Monumental' midterm leaves lessons, questions heading into presidential election",
+    dek: "Look a little deeper at the 2026 midterm election results and there are even more lessons — and questions — for Democrats and Republicans moving into the wide open 2028 presidential contest.",
+    source: "NPR",
+    published: "December 21, 2026",
+    url: "https://www.npr.org/2026/12/21/nx-s1-6053024/election-results-lessons-democrats-republicans",
+    image: "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/4957x2788+0+258/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fab%2F15%2F094a4aeb4661b2dc954333134865%2Fgettyimages-2304497204.jpg",
+    imageCredit: "Image: NPR",
+    imageCreditUrl: "https://www.npr.org/2026/12/21/nx-s1-6053024/election-results-lessons-democrats-republicans"
   },
-  "wire": [
+  wire: [
     {
-      "category": "Local / Indiana",
-      "headline": "Indianapolis prepares to rebuild part of Girls School Road",
-      "dek": "The city plans to begin work in early 2027. The first phase calls for resurfacing, new turn lanes and more space for walking and biking.",
-      "source": "Axios Indianapolis",
-      "published": "December 21, 2026",
-      "url": "https://www.axios.com/newsletters/axios-indianapolis-8daf84de-0698-4ea6-ac70-45796638c5a0"
+      category: "World / Security",
+      headline: "Eisenkot discusses Gaza peace plan before U.S. trip to meet with Trump",
+      dek: "Eisenkot plans to discuss the Gaza peace plan with Trump and aims to restore bipartisan U.S. support for Israel. He also emphasized the importance of dismantling Hamas.",
+      source: "PBS News",
+      published: "December 21, 2026",
+      url: "https://www.pbs.org/newshour/world/eisenkot-discusses-gaza-peace-plan-before-u-s-trip-to-meet-with-trump"
     },
     {
-      "category": "World / Economy",
-      "headline": "Global markets rise after a rally in U.S. stocks",
-      "dek": "Stock indexes in Japan and Hong Kong rose Monday. Investors are waiting for new U.S. reports on consumer confidence and inflation later this week.",
-      "source": "Associated Press",
-      "published": "December 21, 2026",
-      "url": "https://apnews.com/article/b38ea75d49b6660d3d5aabbbf79791b2"
+      category: "Technology",
+      headline: "John McEntee used to carry Trump's bags. Can he ride a social media wave into a campaign of his own?",
+      dek: "Fifteen years ago, John McEntee was a college football player going viral online by throwing trick shots. Now he's trying to find out how far social media buzz can take him in Republican politics at a moment when the party is struggling to figure out its future.",
+      source: "PBS News",
+      published: "December 21, 2026",
+      url: "https://www.pbs.org/newshour/politics/john-mcentee-used-to-carry-trumps-bags-can-he-ride-a-social-media-wave-into-a-campaign-of-his-own"
     },
     {
-      "category": "Science / Space",
-      "headline": "Europe reschedules the launch of a weather satellite",
-      "dek": "The European Space Agency delayed the launch because of unfavorable winds. The satellite is designed to improve observations of clouds, precipitation and other weather conditions.",
-      "source": "European Space Agency",
-      "published": "December 20, 2026",
-      "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6"
+      category: "U.S. / Government",
+      headline: "Minnesota Gov.-elect Klobuchar names Rep. Kelly Morrison to replace her in the Senate",
+      dek: "Morrison would hold the post until a November special election determines who'll finish the remaining three years of Klobuchar’s term.",
+      source: "PBS News",
+      published: "December 21, 2026",
+      url: "https://www.pbs.org/newshour/politics/minnesota-gov-elect-klobuchar-names-rep-kelly-morrison-to-replace-her-in-the-senate"
     },
     {
-      "category": "World / International",
-      "headline": "Sydney will host the 2027 Earthshot Prize",
-      "dek": "The awards recognize projects that address environmental problems. Organizers say the event will highlight work from Australia, New Zealand and the Pacific Islands.",
-      "source": "The Earthshot Prize",
-      "published": "December 19, 2026",
-      "url": "https://earthshotprize.org/news/the-earthshot-prize-announces-sydney-australia-as-host-city-for-2027/"
+      category: "U.S. / National",
+      headline: "Feds shut down New York adult daycare program, citing fraud",
+      dek: "Social adult daycares offer meals, personal care, social activities and other assistance. A CBS News investigation found dozens packed into one neighborhood in Queens, leading to questions. Now, a federal agency is ending the program.",
+      source: "CBS News",
+      published: "December 21, 2026",
+      url: "https://www.cbsnews.com/news/new-york-social-adult-daycare-shut-down-fraud/"
     }
   ]
 };
