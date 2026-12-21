@@ -2,24 +2,24 @@
 window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-12-21",
   lead: {
-    category: "U.S. / Democracy",
-    headline: "'Monumental' midterm leaves lessons, questions heading into presidential election",
-    dek: "Look a little deeper at the 2026 midterm election results and there are even more lessons — and questions — for Democrats and Republicans moving into the wide open 2028 presidential contest.",
-    source: "NPR",
+    category: "U.S. / National",
+    headline: "Buffalo mass shooter convicted of hate crimes, could get death sentence",
+    dek: "The white supremacist who killed 10 people and wounded three others in a Buffalo, New York, mass shooting has been found guilty of federal hate crimes and firearms violations.",
+    source: "CBS News",
     published: "December 21, 2026",
-    url: "https://www.npr.org/2026/12/21/nx-s1-6053024/election-results-lessons-democrats-republicans",
-    image: "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/4957x2788+0+258/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fab%2F15%2F094a4aeb4661b2dc954333134865%2Fgettyimages-2304497204.jpg",
-    imageCredit: "Image: NPR",
-    imageCreditUrl: "https://www.npr.org/2026/12/21/nx-s1-6053024/election-results-lessons-democrats-republicans"
+    url: "https://www.cbsnews.com/news/buffalo-hate-crime-trial-veridct-could-lead-to-death-penalty/",
+    image: "https://assets3.cbsnewsstatic.com/hub/i/r/2023/05/14/42469dbf-e580-47af-a3a3-e4f43d875ad1/thumbnail/1200x630/f5d2d95fe7911e1a1b4d812e510c67f4/gettyimages-1241898503.jpg",
+    imageCredit: "Image: CBS News",
+    imageCreditUrl: "https://www.cbsnews.com/news/buffalo-hate-crime-trial-veridct-could-lead-to-death-penalty/"
   },
   wire: [
     {
       category: "World / Security",
-      headline: "Eisenkot discusses Gaza peace plan before U.S. trip to meet with Trump",
-      dek: "Eisenkot plans to discuss the Gaza peace plan with Trump and aims to restore bipartisan U.S. support for Israel. He also emphasized the importance of dismantling Hamas.",
+      headline: "Pakistan says investigation links India and Afghanistan to mining camp attack that killed 8 hostages",
+      dek: "Pakistani officials shared transcripts of WhatsApp messages at a televised news conference and played recordings of what they said were conversations between the attackers and their handlers in Afghanistan’s southwestern Nimroz province.",
       source: "PBS News",
       published: "December 21, 2026",
-      url: "https://www.pbs.org/newshour/world/eisenkot-discusses-gaza-peace-plan-before-u-s-trip-to-meet-with-trump"
+      url: "https://www.pbs.org/newshour/world/pakistan-says-investigation-links-india-and-afghanistan-to-mining-camp-attack-that-killed-8-hostages"
     },
     {
       category: "Technology",
@@ -30,20 +30,20 @@ window.BECURRENT_DAILY_NEWS = {
       url: "https://www.pbs.org/newshour/politics/john-mcentee-used-to-carry-trumps-bags-can-he-ride-a-social-media-wave-into-a-campaign-of-his-own"
     },
     {
-      category: "U.S. / Government",
-      headline: "Minnesota Gov.-elect Klobuchar names Rep. Kelly Morrison to replace her in the Senate",
-      dek: "Morrison would hold the post until a November special election determines who'll finish the remaining three years of Klobuchar’s term.",
-      source: "PBS News",
+      category: "U.S. / National",
+      headline: "2026: The images that stayed with us",
+      dek: "From national headlines to intimate moments of everyday life, NPR member station photojournalists share their most meaningful images of 2026 and the stories behind them.",
+      source: "NPR",
       published: "December 21, 2026",
-      url: "https://www.pbs.org/newshour/politics/minnesota-gov-elect-klobuchar-names-rep-kelly-morrison-to-replace-her-in-the-senate"
+      url: "https://www.npr.org/sections/the-picture-show/2026/12/21/g-s1-159407/2026-the-images-that-stayed-with-us"
     },
     {
-      category: "U.S. / National",
-      headline: "Feds shut down New York adult daycare program, citing fraud",
-      dek: "Social adult daycares offer meals, personal care, social activities and other assistance. A CBS News investigation found dozens packed into one neighborhood in Queens, leading to questions. Now, a federal agency is ending the program.",
+      category: "World / Security",
+      headline: "Social Security may become insolvent sooner, researchers warn",
+      dek: "The Penn Wharton Budget Model says retirees could face an automatic benefit cut as soon as June 2032, with the typical check slashed by $521 a month.",
       source: "CBS News",
       published: "December 21, 2026",
-      url: "https://www.cbsnews.com/news/new-york-social-adult-daycare-shut-down-fraud/"
+      url: "https://www.cbsnews.com/news/social-security-insolvency-2032-penn-wharton-forecast/"
     }
   ]
 };
