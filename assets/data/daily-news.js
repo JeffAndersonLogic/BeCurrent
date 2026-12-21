@@ -1,38 +1,38 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  "reviewed": "2026-12-20",
+  "reviewed": "2026-12-21",
   "lead": {
-    "category": "U.S. / Economy",
-    "headline": "Why Nvidia’s fortunes matter beyond the AI industry",
-    "dek": "Nvidia supplies chips used to train and run AI systems. It is also one of the largest companies in the S&P 500, so its stock can affect funds held in many retirement accounts.",
+    "category": "U.S. / Democracy",
+    "headline": "Senate confirms more than 100 executive branch nominees",
+    "dek": "The group includes a new consumer protection bureau chief and about two dozen ambassadors. Senate rules now allow groups of eligible nominees to be confirmed in one vote.",
     "source": "Associated Press",
-    "published": "December 18, 2026",
-    "url": "https://apnews.com/article/nvidia-wall-street-ai-chips-economy-china-68622370e9d2b3d9fe4c260a390e2d9f"
+    "published": "December 20, 2026",
+    "url": "https://apnews.com/article/3c43dd84ffb4c0ce7cc5305f3f347cad"
   },
   "wire": [
     {
       "category": "Local / Indiana",
-      "headline": "Colts training camp move raises questions about a city-owned field",
-      "dek": "The team plans to move its 2027 camp from Westfield to Indianapolis. The city and team are still working out how a nearby public field would be used.",
-      "source": "Mirror Indy",
-      "published": "December 18, 2026",
-      "url": "https://mirrorindy.org/indianapolis-colts-practice-field-eagle-creek-geisse-soccer-comp/"
+      "headline": "Indianapolis prepares to rebuild part of Girls School Road",
+      "dek": "The city plans to begin work in early 2027. The first phase calls for resurfacing, new turn lanes and more space for walking and biking.",
+      "source": "Axios Indianapolis",
+      "published": "December 21, 2026",
+      "url": "https://www.axios.com/newsletters/axios-indianapolis-8daf84de-0698-4ea6-ac70-45796638c5a0"
     },
     {
-      "category": "World / International",
-      "headline": "Chile temporarily halts operations at a copper mine after river pollution",
-      "dek": "An environmental court authorized a 10-day halt at Los Bronces after Chile’s environmental regulator said discharges from the mine damaged water quality in a nearby river.",
-      "source": "Deutsche Welle",
-      "published": "December 19, 2026",
-      "url": "https://amp.dw.com/en/chile-suspends-anglo-american-copper-mine-after-pollution-spill/a-80267091"
+      "category": "World / Economy",
+      "headline": "Global markets rise after a rally in U.S. stocks",
+      "dek": "Stock indexes in Japan and Hong Kong rose Monday. Investors are waiting for new U.S. reports on consumer confidence and inflation later this week.",
+      "source": "Associated Press",
+      "published": "December 21, 2026",
+      "url": "https://apnews.com/article/b38ea75d49b6660d3d5aabbbf79791b2"
     },
     {
-      "category": "Sports / Media",
-      "headline": "Netflix gets U.S. rights to two men’s World Cups",
-      "dek": "FIFA says Netflix will stream every match of the 2030 and 2034 tournaments in English and Spanish in the United States and Puerto Rico.",
-      "source": "FIFA",
-      "published": "December 17, 2026",
-      "url": "https://inside.fifa.com/tournament-organisation/commercial/media-releases/netflix-2030-and-2034-editions-of-the-fifa-world-cup?requester=MediaHub"
+      "category": "Science / Space",
+      "headline": "Europe reschedules the launch of a weather satellite",
+      "dek": "The European Space Agency delayed the launch because of unfavorable winds. The satellite is designed to improve observations of clouds, precipitation and other weather conditions.",
+      "source": "European Space Agency",
+      "published": "December 20, 2026",
+      "url": "https://www.esa.int/articles/about-us/directorates/earth-observation-programmes/meteorological-missions/metop-second-generation/watch-live-metop-sg-b1-launch-on-ariane-6"
     },
     {
       "category": "World / International",
