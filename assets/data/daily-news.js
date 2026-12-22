@@ -2,24 +2,24 @@
 window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-12-22",
   lead: {
-    category: "U.S. / National",
-    headline: "Ford sued by families of students who died due to carbon monoxide leak",
-    dek: "The lawsuits follow a major recall Ford announced earlier this month of more than 700,000 vehicles due to the risk of a carbon monoxide leak.",
-    source: "CBS News",
+    category: "World / International",
+    headline: "Diego Maradona's doctors and caregivers receive prison sentences for soccer icon's death",
+    dek: "An Argentine court has sentenced six healthcare professionals to prison for their roles in Diego Maradona's 2020 death. Maradona died of heart failure at 60 while recovering from surgery.",
+    source: "PBS News",
     published: "December 22, 2026",
-    url: "https://www.cbsnews.com/news/ford-bronco-carbon-monoxide-lawsuits-recall/",
-    image: "https://assets2.cbsnewsstatic.com/hub/i/r/2026/12/22/9dad0538-e825-4fa1-8b7e-c14f92c7b5c9/thumbnail/1200x630/2528ae4417d07e90cbb92e3b278d5a89/gettyimages-2298707728.jpg",
-    imageCredit: "Image: CBS News",
-    imageCreditUrl: "https://www.cbsnews.com/news/ford-bronco-carbon-monoxide-lawsuits-recall/"
+    url: "https://www.pbs.org/newshour/world/diego-maradonas-doctors-and-caregivers-receive-prison-sentences-for-soccer-icons-death",
+    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-08-04T120657Z_493394867_RC239O35PEBZ_RTRMADP_3_REUTERS-ARCHIVE-ARGENTINA-SOCCER-POLITICS-1024x660.jpg",
+    imageCredit: "Image: PBS News",
+    imageCreditUrl: "https://www.pbs.org/newshour/world/diego-maradonas-doctors-and-caregivers-receive-prison-sentences-for-soccer-icons-death"
   },
   wire: [
     {
-      category: "World / International",
-      headline: "PHOTOS: Crowds cheer sunrise at Stonehenge, marking return of longer daylight hours",
-      dek: "Stonehenge has been at the heart of solstice celebrations for thousands of years.",
-      source: "PBS News",
+      category: "U.S. / National",
+      headline: "Xbox says sign-in and online services have been restored",
+      dek: "The issue was caused by a \"syncing error\" in its servers, Microsoft",
+      source: "CBS News",
       published: "December 22, 2026",
-      url: "https://www.pbs.org/newshour/world/photos-crowds-cheer-sunrise-at-stonehenge-marking-return-of-longer-daylight-hours"
+      url: "https://www.cbsnews.com/news/xbox-outage-is-xbox-down-live-server-status-microsoft/"
     },
     {
       category: "Technology",
@@ -38,12 +38,12 @@ window.BECURRENT_DAILY_NEWS = {
       url: "https://www.cbsnews.com/news/ai-export-controls-nvidia-congress/"
     },
     {
-      category: "U.S. / Government",
-      headline: "Trump says his library foundation is buying Red Cross headquarters for White House expansion project",
-      dek: "Trump said in a social media post that the “main purpose” of the purchase is to make the Red Cross building “a part of” the adjoining White House complex. He said the physical structure of the White House wouldn’t have to be altered “in any way, shape, or form.”",
+      category: "U.S. / National",
+      headline: "Judge orders release of woman arrested by ICE on Seattle airport jet bridge",
+      dek: "The chaotic scene was captured on cellphone video and shared widely on social media.",
       source: "PBS News",
       published: "December 22, 2026",
-      url: "https://www.pbs.org/newshour/politics/trump-says-his-library-foundation-is-buying-red-cross-headquarters-for-white-house-expansion-project"
+      url: "https://www.pbs.org/newshour/politics/judge-orders-release-of-woman-arrested-by-ice-on-seattle-airport-jet-bridge"
     }
   ]
 };
