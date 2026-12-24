@@ -3,47 +3,47 @@ window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-12-24",
   lead: {
     category: "World / Security",
-    headline: "Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire",
-    dek: "It is the first of three 48-hour pauses planned over the holidays, with others set for New Year's and Orthodox Christmas.",
-    source: "PBS News",
+    headline: "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia",
+    dek: "Thousands of flights have been delayed after a powerful winter storm arrived on the East Coast. And, the temporary ceasefire between Ukraine and Russia comes a day after Russia launched deadly attacks.",
+    source: "NPR",
     published: "December 24, 2026",
-    url: "https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire",
-    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-24T151500Z_1107498336_RC2AEPAJTV35_RTRMADP_3_UKRAINE-CRISIS-CEASEFIRE-1024x667.jpg",
-    imageCredit: "Image: PBS News",
-    imageCreditUrl: "https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire"
+    url: "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires",
+    image: "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/5217x2935+0+272/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fc5%2F04%2F2f90f8484854856f500072897a6c%2Fgettyimages-2310594876.jpg",
+    imageCredit: "Image: NPR",
+    imageCreditUrl: "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires"
   },
   wire: [
     {
       category: "U.S. / National",
-      headline: "Investors feel holiday cheer, but how long will the good times last?",
-      dek: "Stocks are gaining ground heading into 2027 after months of turbulence. Yet a range of risks could dampen investor sentiment next year, according to Wall Street analysts.",
+      headline: "Trump says he will sign export controls bill into law",
+      dek: "President Trump told NBC News that he would sign the export controls bill into law",
       source: "CBS News",
       published: "December 24, 2026",
-      url: "https://www.cbsnews.com/news/2027-stock-market-forecast-ai-risks/"
+      url: "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"
     },
     {
-      category: "Climate / Environment",
-      headline: "Cross-country storm threatens holiday travel with snow, heavy rain",
-      dek: "Forecasters are warning travelers to monitor weather hazards as a massive storm system brings rain and snow to much of the country.",
-      source: "CBS News",
-      published: "December 24, 2026",
-      url: "https://www.cbsnews.com/news/holiday-travel-maps-storm-latest-forecast/"
-    },
-    {
-      category: "World / Security",
-      headline: "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia",
-      dek: "Thousands of flights have been delayed after a powerful winter storm arrived on the East Coast. And, the temporary ceasefire between Ukraine and Russia comes a day after Russia launched deadly attacks.",
+      category: "Technology",
+      headline: "The night sky will change dramatically if SpaceX launches 1 million AI data centers",
+      dek: "With 17,000 satellites already in orbit, the streaks they leave in photographs from ground-based telescopes are already having an impact on astronomy. An exponential jump from data centers in space could make the situation much worse.",
       source: "NPR",
       published: "December 24, 2026",
-      url: "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires"
+      url: "https://www.npr.org/2026/12/24/nx-s1-6079809/astronomy-night-sky-ai-data-centers"
     },
     {
       category: "U.S. / National",
-      headline: "A Deaf Santa helps Deaf children feel like part of their families' Christmas traditions",
-      dek: "Children who are Deaf or hard of hearing are unlikely to go to a mall or any other place to meet Santa. But there are Deaf professional Santas who make sure they get a dose of Christmas magic.",
-      source: "NPR",
+      headline: "Officer who used Taser on 70-year-old woman wasn't fully certified",
+      dek: "An officer who used a Taser on a 70-year-old woman during a traffic stop in Oklahoma was not certified by the state",
+      source: "CBS News",
       published: "December 24, 2026",
-      url: "https://www.npr.org/2026/12/24/nx-s1-6064016/a-deaf-santa-helps-deaf-children-feel-like-part-of-their-families-christmas-traditions"
+      url: "https://www.cbsnews.com/news/oklahoma-officer-taser-woman-not-certified/"
+    },
+    {
+      category: "World / Diplomacy",
+      headline: "United Nations approves caretaker secretary-general after failing to pick a leader for the first time since 1961",
+      dek: "Catherine Pollard, a Guyanese diplomat, will be the first woman to lead the U.N. in its 81-year history, however briefly.",
+      source: "PBS News",
+      published: "December 24, 2026",
+      url: "https://www.pbs.org/newshour/world/united-nations-approves-caretaker-secretary-general-after-failing-to-pick-a-leader-for-the-first-time-since-1961"
     }
   ]
 };
