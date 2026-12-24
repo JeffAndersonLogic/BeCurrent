@@ -1,46 +1,49 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  "reviewed": "2026-12-24",
-  "lead": {
-    "category": "World / Economy",
-    "headline": "U.S. and China extend their trade truce through July",
-    "dek": "The countries agreed to keep their trade truce in place for another six months, avoiding a new round of tariff increases for now.",
-    "source": "CBS News",
-    "published": "December 23, 2026",
-    "url": "https://www.cbsnews.com/news/trump-u-s-china-trade-truce-6-month-extension/"
+  reviewed: "2026-12-24",
+  lead: {
+    category: "World / Security",
+    headline: "Russia and Ukraine accuse each other of violating 2-day Christmas ceasefire",
+    dek: "It is the first of three 48-hour pauses planned over the holidays, with others set for New Year's and Orthodox Christmas.",
+    source: "PBS News",
+    published: "December 24, 2026",
+    url: "https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire",
+    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-24T151500Z_1107498336_RC2AEPAJTV35_RTRMADP_3_UKRAINE-CRISIS-CEASEFIRE-1024x667.jpg",
+    imageCredit: "Image: PBS News",
+    imageCreditUrl: "https://www.pbs.org/newshour/world/russia-and-ukraine-accuse-each-other-of-violating-2-day-christmas-ceasefire"
   },
-  "wire": [
+  wire: [
     {
-      "category": "U.S. / National",
-      "headline": "Storms disrupt Christmas travel across the U.S.",
-      "dek": "Snow shut down roads in parts of the Midwest, and airlines reported widespread delays. Forecasters expected rain and strong winds to complicate travel farther east.",
-      "source": "Associated Press via ABC News",
-      "published": "December 23, 2026",
-      "url": "https://abcnews.com/US/wireStory/blizzard-conditions-snarl-midwest-holiday-travel-texas-tornado-139145056"
+      category: "U.S. / National",
+      headline: "Investors feel holiday cheer, but how long will the good times last?",
+      dek: "Stocks are gaining ground heading into 2027 after months of turbulence. Yet a range of risks could dampen investor sentiment next year, according to Wall Street analysts.",
+      source: "CBS News",
+      published: "December 24, 2026",
+      url: "https://www.cbsnews.com/news/2027-stock-market-forecast-ai-risks/"
     },
     {
-      "category": "Indiana / Local",
-      "headline": "Indianapolis shelter marks 40 years of helping families",
-      "dek": "Dayspring Center is marking four decades of serving Indianapolis families experiencing homelessness.",
-      "source": "Mirror Indy",
-      "published": "December 23, 2026",
-      "url": "https://mirrorindy.org/indianapolis-homeless-nonprofit-celebrates-40th-anniversary-dayspring-center/"
+      category: "Climate / Environment",
+      headline: "Cross-country storm threatens holiday travel with snow, heavy rain",
+      dek: "Forecasters are warning travelers to monitor weather hazards as a massive storm system brings rain and snow to much of the country.",
+      source: "CBS News",
+      published: "December 24, 2026",
+      url: "https://www.cbsnews.com/news/holiday-travel-maps-storm-latest-forecast/"
     },
     {
-      "category": "Science / Space",
-      "headline": "Space station crew prepares to repair a cooling system",
-      "dek": "NASA scheduled a Christmas Eve spacewalk to begin replacing a failed pump that helps cool the International Space Station.",
-      "source": "NASA",
-      "published": "December 23, 2026",
-      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/23/expedition-75-crew-prepares-for-christmas-eve-spacewalk/"
+      category: "World / Security",
+      headline: "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia",
+      dek: "Thousands of flights have been delayed after a powerful winter storm arrived on the East Coast. And, the temporary ceasefire between Ukraine and Russia comes a day after Russia launched deadly attacks.",
+      source: "NPR",
+      published: "December 24, 2026",
+      url: "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires"
     },
     {
-      "category": "Arts / Culture",
-      "headline": "Clint Eastwood, actor and filmmaker, dies at 96",
-      "dek": "Eastwood became known for Westerns before directing films including Unforgiven and Million Dollar Baby, both Academy Award winners for best picture.",
-      "source": "CBS News",
-      "published": "December 23, 2026",
-      "url": "https://www.cbsnews.com/news/clint-eastwood-dies-age-96-oscar-winning-icon-cinema/"
+      category: "U.S. / National",
+      headline: "A Deaf Santa helps Deaf children feel like part of their families' Christmas traditions",
+      dek: "Children who are Deaf or hard of hearing are unlikely to go to a mall or any other place to meet Santa. But there are Deaf professional Santas who make sure they get a dose of Christmas magic.",
+      source: "NPR",
+      published: "December 24, 2026",
+      url: "https://www.npr.org/2026/12/24/nx-s1-6064016/a-deaf-santa-helps-deaf-children-feel-like-part-of-their-families-christmas-traditions"
     }
   ]
 };
