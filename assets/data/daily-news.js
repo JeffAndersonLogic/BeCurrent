@@ -4,10 +4,10 @@ window.BECURRENT_DAILY_NEWS = {
   "lead": {
     "category": "World / Economy",
     "headline": "U.S. and China extend their trade truce through July",
-    "dek": "The six-month extension keeps existing tariff rates in place. The countries also agreed to ease some export restrictions.",
-    "source": "Associated Press via ABC News",
+    "dek": "The countries agreed to keep their trade truce in place for another six months, avoiding a new round of tariff increases for now.",
+    "source": "CBS News",
     "published": "December 23, 2026",
-    "url": "https://abcnews.com/US/wireStory/trump-administration-us-china-agreed-extend-trade-truce-139154848"
+    "url": "https://www.cbsnews.com/news/trump-u-s-china-trade-truce-6-month-extension/"
   },
   "wire": [
     {
