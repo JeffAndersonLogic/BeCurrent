@@ -2,17 +2,41 @@
 window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-12-25",
   lead: {
-    category: "World / Security",
-    headline: "As Christmas ceasefire holds, a look at where the Ukraine war stands",
-    dek: "Officials in Kyiv and Moscow say a two-day Christmas ceasefire is largely holding. But Russian President Putin and Ukrainian President Zelenskyy have also accused each other of violating the truce. To discuss the fragile ceasefire, William Brangham spoke with retired Rear Adm. Mark Montgomery. He ha",
-    source: "PBS News",
-    published: "December 24, 2026",
-    url: "https://www.pbs.org/newshour/show/as-christmas-ceasefire-holds-a-look-at-where-the-ukraine-war-stands",
-    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/russia-1-1024x683.jpg",
-    imageCredit: "Image: PBS News",
-    imageCreditUrl: "https://www.pbs.org/newshour/show/as-christmas-ceasefire-holds-a-look-at-where-the-ukraine-war-stands"
+    category: "U.S. / National",
+    headline: "Gravity isn't enough. The spotted lanternfly's waste disposal system needs a catapult",
+    dek: "New research uncovers spotted lanternflies' innovative solution to expelling its sticky waste.",
+    source: "NPR",
+    published: "December 25, 2026",
+    url: "https://www.npr.org/2026/12/25/nx-s1-6081562/gravity-isnt-enough-the-spotted-lanternflys-waste-disposal-system-needs-a-catapult",
+    image: "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/2121x1193+0+110/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F9e%2F51%2F2f54115e43aab8f43fe2407bedfa%2Fgettyimages-1334543280.jpg",
+    imageCredit: "Image: NPR",
+    imageCreditUrl: "https://www.npr.org/2026/12/25/nx-s1-6081562/gravity-isnt-enough-the-spotted-lanternflys-waste-disposal-system-needs-a-catapult"
   },
   wire: [
+    {
+      category: "World / Security",
+      headline: "Pope Leo XIV laments suffering of children in Ukraine, Gaza and Sudan in Christmas message",
+      dek: "Pope Leo XIV called for an awakening of the world's conscience in his traditional Christmas Day message, lamenting \"the darkness and cold\" suffered by children in Ukraine, Gaza and Sudan.",
+      source: "NPR",
+      published: "December 25, 2026",
+      url: "https://www.npr.org/2026/12/25/g-s1-161114/pope-leo-christmas-message"
+    },
+    {
+      category: "Technology",
+      headline: "King Charles III's Christmas speech calls for compassion in age of rapid tech advances",
+      dek: "While he did not directly refer to artificial intelligence in his speech, Charles has made regulating AI one of his priority interests this year.",
+      source: "PBS News",
+      published: "December 25, 2026",
+      url: "https://www.pbs.org/newshour/world/king-charles-iiis-christmas-speech-calls-for-compassion-in-age-of-rapid-tech-advances"
+    },
+    {
+      category: "U.S. / Government",
+      headline: "Khanna plans to pitch a 21st-century 'New Deal' as he eyes a White House bid",
+      dek: "The California representative's proposals include taxing billionaire fortunes, boosting workers’ organizing rights and more than tripling the minimum wage.",
+      source: "PBS News",
+      published: "December 25, 2026",
+      url: "https://www.pbs.org/newshour/politics/khanna-plans-to-pitch-a-21st-century-new-deal-as-he-eyes-a-white-house-bid"
+    },
     {
       category: "U.S. / National",
       headline: "WATCH: Trump takes calls from kids and service members on Christmas Eve",
@@ -20,30 +44,6 @@ window.BECURRENT_DAILY_NEWS = {
       source: "PBS News",
       published: "December 25, 2026",
       url: "https://www.pbs.org/newshour/politics/watch-trump-takes-calls-from-kids-and-service-members-on-christmas-eve"
-    },
-    {
-      category: "Climate / Environment",
-      headline: "Winter storm leaves damage, floods and a \"bumpy ride\" for travelers",
-      dek: "The storm​ that snarled holiday travel plans for millions of Americans left behind a mess of snow-covered or flooded roadways, downed trees and power outages across the U.S.",
-      source: "CBS News",
-      published: "December 25, 2026",
-      url: "https://www.cbsnews.com/news/winter-storm-damage-flooding-holiday-travel/"
-    },
-    {
-      category: "World / International",
-      headline: "At least 115 people killed in Congo during days of flooding in Kinshasa",
-      dek: "The flooding caused by heavy rainfall began on Monday and continued throughout Thursday.",
-      source: "PBS News",
-      published: "December 25, 2026",
-      url: "https://www.pbs.org/newshour/world/at-least-115-people-killed-in-congo-during-days-of-flooding-in-kinshasa"
-    },
-    {
-      category: "U.S. / National",
-      headline: "Chevy Chase recovering from \"a small heart issue,\" wife says",
-      dek: "Actor and comedian Chevy Chase is",
-      source: "CBS News",
-      published: "December 25, 2026",
-      url: "https://www.cbsnews.com/news/chevy-chase-recovering-heart-health/"
     }
   ]
 };
