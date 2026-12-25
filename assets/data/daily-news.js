@@ -1,49 +1,46 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-12-24",
-  lead: {
-    category: "World / Security",
-    headline: "Holiday travel faces major chaos. And, temporary ceasefire begins in Ukraine, Russia",
-    dek: "Thousands of flights have been delayed after a powerful winter storm arrived on the East Coast. And, the temporary ceasefire between Ukraine and Russia comes a day after Russia launched deadly attacks.",
-    source: "NPR",
-    published: "December 24, 2026",
-    url: "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires",
-    image: "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/5217x2935+0+272/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2Fc5%2F04%2F2f90f8484854856f500072897a6c%2Fgettyimages-2310594876.jpg",
-    imageCredit: "Image: NPR",
-    imageCreditUrl: "https://www.npr.org/2026/12/24/g-s1-161032/up-first-newsletter-holiday-travel-disruptions-economy-ukraine-russia-ceasefires"
+  "reviewed": "2026-12-25",
+  "lead": {
+    "category": "U.S. / National",
+    "headline": "Winter storms disrupt Christmas travel",
+    "dek": "Snow, heavy rain and strong winds disrupted holiday trips. CBS News maps where the storms hit and what forecasters expect next.",
+    "source": "CBS News",
+    "published": "December 25, 2026",
+    "url": "https://www.cbsnews.com/news/holiday-travel-maps-storm-latest-forecast/"
   },
-  wire: [
+  "wire": [
     {
-      category: "U.S. / National",
-      headline: "Trump says he will sign export controls bill into law",
-      dek: "President Trump told NBC News that he would sign the export controls bill into law",
-      source: "CBS News",
-      published: "December 24, 2026",
-      url: "https://www.cbsnews.com/news/trump-says-he-will-sign-export-controls-bill-into-law/"
+      "category": "World / Security",
+      "headline": "Ukraine and Russia accuse each other of breaking Christmas truce",
+      "dek": "Both governments reported violations of the temporary ceasefire. The claims are difficult to verify independently.",
+      "source": "Anadolu",
+      "published": "December 24, 2026",
+      "url": "https://u.aa.com.tr/en/russia-ukraine-war/russia-ukraine-trade-accusations-of-violating-christmas-ceasefire/4169745"
     },
     {
-      category: "Technology",
-      headline: "The night sky will change dramatically if SpaceX launches 1 million AI data centers",
-      dek: "With 17,000 satellites already in orbit, the streaks they leave in photographs from ground-based telescopes are already having an impact on astronomy. An exponential jump from data centers in space could make the situation much worse.",
-      source: "NPR",
-      published: "December 24, 2026",
-      url: "https://www.npr.org/2026/12/24/nx-s1-6079809/astronomy-night-sky-ai-data-centers"
+      "category": "Science / Space",
+      "headline": "Hubble spots a star drawing gas from a nearby planet",
+      "dek": "Astronomers used Hubble to study hydrogen escaping from a young planet. They say the star’s magnetic field is pulling some of that gas toward the star.",
+      "source": "NASA Science",
+      "published": "December 24, 2026",
+      "url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/"
     },
     {
-      category: "U.S. / National",
-      headline: "Officer who used Taser on 70-year-old woman wasn't fully certified",
-      dek: "An officer who used a Taser on a 70-year-old woman during a traffic stop in Oklahoma was not certified by the state",
-      source: "CBS News",
-      published: "December 24, 2026",
-      url: "https://www.cbsnews.com/news/oklahoma-officer-taser-woman-not-certified/"
+      "category": "Local / Sports",
+      "headline": "Colts return home to face Cincinnati on Saturday",
+      "dek": "Indianapolis hosts the Bengals at Lucas Oil Stadium at 4:30 p.m. Eastern. The team’s preview looks at quarterback Anthony Richardson Sr. and the matchup.",
+      "source": "Indianapolis Colts",
+      "published": "December 24, 2026",
+      "url": "https://www.colts.com/news/colts-vs-bengals-preview-how-anthony-richardson-sr-s-steady-demeanor-can-help-qb-bounce-back-in-week-16"
     },
     {
-      category: "World / Diplomacy",
-      headline: "United Nations approves caretaker secretary-general after failing to pick a leader for the first time since 1961",
-      dek: "Catherine Pollard, a Guyanese diplomat, will be the first woman to lead the U.N. in its 81-year history, however briefly.",
-      source: "PBS News",
-      published: "December 24, 2026",
-      url: "https://www.pbs.org/newshour/world/united-nations-approves-caretaker-secretary-general-after-failing-to-pick-a-leader-for-the-first-time-since-1961"
+      "category": "World / Diplomacy",
+      "headline": "Catherine Pollard will lead the U.N. for two months",
+      "dek": "The General Assembly appointed the Guyanese diplomat as caretaker secretary-general starting January 1 while the search for a permanent successor continues. She will be the first woman to lead the organization.",
+      "source": "United Nations",
+      "published": "December 23, 2026",
+      "url": "https://caribbean.un.org/en/328080-un-general-assembly-appoints-catherine-pollard-caretaker-secretary-general"
     }
   ]
 };
