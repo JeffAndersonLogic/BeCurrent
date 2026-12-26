@@ -1,49 +1,46 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-12-25",
-  lead: {
-    category: "U.S. / National",
-    headline: "Gravity isn't enough. The spotted lanternfly's waste disposal system needs a catapult",
-    dek: "New research uncovers spotted lanternflies' innovative solution to expelling its sticky waste.",
-    source: "NPR",
-    published: "December 25, 2026",
-    url: "https://www.npr.org/2026/12/25/nx-s1-6081562/gravity-isnt-enough-the-spotted-lanternflys-waste-disposal-system-needs-a-catapult",
-    image: "https://npr.brightspotcdn.com/dims3/default/strip/false/crop/2121x1193+0+110/resize/1400/quality/85/format/webp/?url=https%3A%2F%2Fnpr-production-npr.s3.us-east-1.amazonaws.com%2Fbrightspot%2F9e%2F51%2F2f54115e43aab8f43fe2407bedfa%2Fgettyimages-1334543280.jpg",
-    imageCredit: "Image: NPR",
-    imageCreditUrl: "https://www.npr.org/2026/12/25/nx-s1-6081562/gravity-isnt-enough-the-spotted-lanternflys-waste-disposal-system-needs-a-catapult"
+  "reviewed": "2026-12-26",
+  "lead": {
+    "category": "World / Security",
+    "headline": "Parts of Kyiv lose water after Christmas truce ends",
+    "dek": "Kyiv’s mayor said Russian strikes damaged infrastructure and cut water service in parts of the city after a two-day ceasefire expired. Two more holiday pauses are planned.",
+    "source": "CBS News",
+    "published": "December 26, 2026",
+    "url": "https://www.cbsnews.com/news/russia-ukraine-christmas-ceasefire-ends-attacks/"
   },
-  wire: [
+  "wire": [
     {
-      category: "World / Security",
-      headline: "Pope Leo XIV laments suffering of children in Ukraine, Gaza and Sudan in Christmas message",
-      dek: "Pope Leo XIV called for an awakening of the world's conscience in his traditional Christmas Day message, lamenting \"the darkness and cold\" suffered by children in Ukraine, Gaza and Sudan.",
-      source: "NPR",
-      published: "December 25, 2026",
-      url: "https://www.npr.org/2026/12/25/g-s1-161114/pope-leo-christmas-message"
+      "category": "Local / Indiana",
+      "headline": "Indiana’s incoming secretary of state plans an audit",
+      "dek": "Beau Bayh’s transition team says it expects to seek bids from auditors in early January. Bayh also plans to review contracts when he takes office.",
+      "source": "Indiana Capital Chronicle via WFYI",
+      "published": "December 25, 2026",
+      "url": "https://www.wfyi.org/statewide/2026-12-25/bayh-plans-launching-audit-process-contract-review-once-in-secretary-of-states-office"
     },
     {
-      category: "Technology",
-      headline: "King Charles III's Christmas speech calls for compassion in age of rapid tech advances",
-      dek: "While he did not directly refer to artificial intelligence in his speech, Charles has made regulating AI one of his priority interests this year.",
-      source: "PBS News",
-      published: "December 25, 2026",
-      url: "https://www.pbs.org/newshour/world/king-charles-iiis-christmas-speech-calls-for-compassion-in-age-of-rapid-tech-advances"
+      "category": "U.S. / National",
+      "headline": "Parts of the U.S. recover from the holiday storm",
+      "dek": "Crews and travelers are dealing with flooding, fallen trees and power outages. Flight cancellations eased on Christmas Day, but delays continued.",
+      "source": "CBS News / AP",
+      "published": "December 26, 2026",
+      "url": "https://www.cbsnews.com/news/winter-storm-damage-flooding-holiday-travel/"
     },
     {
-      category: "U.S. / Government",
-      headline: "Khanna plans to pitch a 21st-century 'New Deal' as he eyes a White House bid",
-      dek: "The California representative's proposals include taxing billionaire fortunes, boosting workers’ organizing rights and more than tripling the minimum wage.",
-      source: "PBS News",
-      published: "December 25, 2026",
-      url: "https://www.pbs.org/newshour/politics/khanna-plans-to-pitch-a-21st-century-new-deal-as-he-eyes-a-white-house-bid"
+      "category": "Science / Space",
+      "headline": "NASA plans another spacewalk to repair station cooling",
+      "dek": "Astronauts began work on a failed cooling pump on Christmas Eve. NASA says the next spacewalk to continue the repair is planned no earlier than Sunday.",
+      "source": "NASA",
+      "published": "December 24, 2026",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/"
     },
     {
-      category: "U.S. / National",
-      headline: "WATCH: Trump takes calls from kids and service members on Christmas Eve",
-      dek: "President Donald Trump assured the little ones that Santa was on his way and would soon hit their chimneys, while sneaking in plugs for his own brand of watches and his cameo in “Home Alone 2.”",
-      source: "PBS News",
-      published: "December 25, 2026",
-      url: "https://www.pbs.org/newshour/politics/watch-trump-takes-calls-from-kids-and-service-members-on-christmas-eve"
+      "category": "Sports",
+      "headline": "Spurs edge Knicks in a rematch of the NBA Finals",
+      "dek": "Victor Wembanyama scored 41 points and grabbed 13 rebounds as San Antonio won 93–91 at Madison Square Garden on Christmas Day.",
+      "source": "Associated Press via NBA",
+      "published": "December 25, 2026",
+      "url": "https://www.nba.com/game/sas-vs-nyk-0022600010"
     }
   ]
 };
