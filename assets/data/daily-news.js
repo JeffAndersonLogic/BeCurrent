@@ -1,46 +1,46 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  "reviewed": "2026-12-26",
+  "reviewed": "2026-12-27",
   "lead": {
-    "category": "World / Security",
-    "headline": "Parts of Kyiv lose water after Christmas truce ends",
-    "dek": "Kyiv’s mayor said Russian strikes damaged infrastructure and cut water service in parts of the city after a two-day ceasefire expired. Two more holiday pauses are planned.",
+    "category": "U.S. / Government",
+    "headline": "Lawmakers urge restraint as White House weighs action on Cuba",
+    "dek": "Members of both parties warned against military action without congressional approval. The debate centers on who gets to decide when the U.S. uses force abroad.",
     "source": "CBS News",
     "published": "December 26, 2026",
-    "url": "https://www.cbsnews.com/news/russia-ukraine-christmas-ceasefire-ends-attacks/"
+    "url": "https://www.cbsnews.com/news/lawmakers-warn-trump-cuba-military-operation/"
   },
   "wire": [
     {
-      "category": "Local / Indiana",
-      "headline": "Indiana’s incoming secretary of state plans an audit",
-      "dek": "Beau Bayh’s transition team says it expects to seek bids from auditors in early January. Bayh also plans to review contracts when he takes office.",
-      "source": "Indiana Capital Chronicle via WFYI",
-      "published": "December 25, 2026",
-      "url": "https://www.wfyi.org/statewide/2026-12-25/bayh-plans-launching-audit-process-contract-review-once-in-secretary-of-states-office"
+      "category": "World / Diplomacy",
+      "headline": "Myanmar’s leader is due in China ahead of peace talks",
+      "dek": "Myanmar’s government says Min Aung Hlaing will attend a regional summit and meet Chinese officials as his country prepares for talks aimed at ending its civil war.",
+      "source": "Reuters via ThePrint",
+      "published": "December 26, 2026",
+      "url": "https://theprint.in/world/myanmars-military-backed-leader-to-visit-china-ahead-of-peace-conference/3136738/"
     },
     {
       "category": "U.S. / National",
-      "headline": "Parts of the U.S. recover from the holiday storm",
-      "dek": "Crews and travelers are dealing with flooding, fallen trees and power outages. Flight cancellations eased on Christmas Day, but delays continued.",
-      "source": "CBS News / AP",
+      "headline": "A new coastal storm could disrupt post-Christmas travel",
+      "dek": "Forecasters are watching a storm that could bring heavy rain and strong winds to parts of the Northeast, with snow possible farther inland.",
+      "source": "CBS News",
       "published": "December 26, 2026",
-      "url": "https://www.cbsnews.com/news/winter-storm-damage-flooding-holiday-travel/"
+      "url": "https://www.cbsnews.com/news/potential-noreaster-holiday-travel-atmospheric-river-storms/"
     },
     {
       "category": "Science / Space",
-      "headline": "NASA plans another spacewalk to repair station cooling",
-      "dek": "Astronauts began work on a failed cooling pump on Christmas Eve. NASA says the next spacewalk to continue the repair is planned no earlier than Sunday.",
+      "headline": "NASA clears Sunday spacewalk to continue cooling repair",
+      "dek": "The crew will return to a failed pump on the International Space Station. A stuck connector prevented astronauts from removing the pump on Christmas Eve.",
       "source": "NASA",
-      "published": "December 24, 2026",
-      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates-spacewalk-dates-to-replace-space-station-pump-module/"
+      "published": "December 26, 2026",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/26/nasa-go-for-us-spacewalk-103-to-replace-pump-module/"
     },
     {
-      "category": "Sports",
-      "headline": "Spurs edge Knicks in a rematch of the NBA Finals",
-      "dek": "Victor Wembanyama scored 41 points and grabbed 13 rebounds as San Antonio won 93–91 at Madison Square Garden on Christmas Day.",
-      "source": "Associated Press via NBA",
-      "published": "December 25, 2026",
-      "url": "https://www.nba.com/game/sas-vs-nyk-0022600010"
+      "category": "Local / Sports",
+      "headline": "Bengals beat the Colts 41–23 in Indianapolis",
+      "dek": "The Colts trailed by four at halftime, but Cincinnati pulled away in the second half at Lucas Oil Stadium.",
+      "source": "Indianapolis Colts",
+      "published": "December 26, 2026",
+      "url": "https://www.colts.com/game-day/2026/reg-week16/bengals-at-colts/"
     }
   ]
 };
