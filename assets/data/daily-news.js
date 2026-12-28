@@ -1,46 +1,46 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  "reviewed": "2026-12-27",
+  "reviewed": "2026-12-28",
   "lead": {
-    "category": "U.S. / Government",
-    "headline": "Lawmakers urge restraint as White House weighs action on Cuba",
-    "dek": "Members of both parties warned against military action without congressional approval. The debate centers on who gets to decide when the U.S. uses force abroad.",
+    "category": "World / Diplomacy",
+    "headline": "U.S. launches strikes in Cuba after weeks of warnings",
+    "dek": "U.S. officials confirmed the strikes to CBS News. The move follows warnings from members of Congress against military action without congressional approval.",
     "source": "CBS News",
-    "published": "December 26, 2026",
-    "url": "https://www.cbsnews.com/news/lawmakers-warn-trump-cuba-military-operation/"
+    "published": "December 28, 2026",
+    "url": "https://www.cbsnews.com/news/cuba-us-military-strikes/"
   },
   "wire": [
     {
-      "category": "World / Diplomacy",
-      "headline": "Myanmar’s leader is due in China ahead of peace talks",
-      "dek": "Myanmar’s government says Min Aung Hlaing will attend a regional summit and meet Chinese officials as his country prepares for talks aimed at ending its civil war.",
-      "source": "Reuters via ThePrint",
-      "published": "December 26, 2026",
-      "url": "https://theprint.in/world/myanmars-military-backed-leader-to-visit-china-ahead-of-peace-conference/3136738/"
+      "category": "World / Elections",
+      "headline": "Early results show student-backed candidate wins in Serbia",
+      "dek": "Election officials’ preliminary count put Radomir Saicic well ahead. The chemistry professor was backed by a student-led movement that won a parliamentary majority in October.",
+      "source": "Associated Press via Audacy",
+      "published": "December 28, 2026",
+      "url": "https://www.audacy.com/kdkaradio/news/world/serbia-election-president-students-vucic-99d4d34c95b6f22140acd264265b77ca"
     },
     {
       "category": "U.S. / National",
-      "headline": "A new coastal storm could disrupt post-Christmas travel",
-      "dek": "Forecasters are watching a storm that could bring heavy rain and strong winds to parts of the Northeast, with snow possible farther inland.",
-      "source": "CBS News",
-      "published": "December 26, 2026",
-      "url": "https://www.cbsnews.com/news/potential-noreaster-holiday-travel-atmospheric-river-storms/"
+      "headline": "East Coast storm threatens post-holiday travel",
+      "dek": "Forecasters warned of strong winds and heavy rain along parts of the coast, with snow possible inland. The storm could disrupt travel as people return from the holiday weekend.",
+      "source": "Associated Press",
+      "published": "December 27, 2026",
+      "url": "https://apnews.com/article/noreaster-storms-weather-flooding-68cb514d05e39a7129d4c4f1a7079e0d"
     },
     {
       "category": "Science / Space",
-      "headline": "NASA clears Sunday spacewalk to continue cooling repair",
-      "dek": "The crew will return to a failed pump on the International Space Station. A stuck connector prevented astronauts from removing the pump on Christmas Eve.",
+      "headline": "Spacewalkers install a spare cooling pump on the space station",
+      "dek": "Two astronauts removed the hardware that blocked the Christmas Eve repair and installed a replacement pump. Ground controllers briefly ran its motors to confirm they worked.",
       "source": "NASA",
-      "published": "December 26, 2026",
-      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/26/nasa-go-for-us-spacewalk-103-to-replace-pump-module/"
+      "published": "December 27, 2026",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/27/spacewalkers-successfully-install-spare-pump-module/"
     },
     {
-      "category": "Local / Sports",
-      "headline": "Bengals beat the Colts 41–23 in Indianapolis",
-      "dek": "The Colts trailed by four at halftime, but Cincinnati pulled away in the second half at Lucas Oil Stadium.",
-      "source": "Indianapolis Colts",
-      "published": "December 26, 2026",
-      "url": "https://www.colts.com/game-day/2026/reg-week16/bengals-at-colts/"
+      "category": "U.S. / Technology",
+      "headline": "Trump says he won’t sign Congress’s chip export bill",
+      "dek": "The bill would tighten oversight of advanced chip exports, including shipments to China. Trump said he would let the bill move forward without signing it.",
+      "source": "CBS News",
+      "published": "December 27, 2026",
+      "url": "https://www.cbsnews.com/news/trump-chip-export-bill-will-not-sign-allow-to-move-forward/"
     }
   ]
 };
