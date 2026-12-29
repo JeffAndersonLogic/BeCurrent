@@ -15,35 +15,35 @@ window.BECURRENT_DAILY_NEWS = {
   wire: [
     {
       category: "World / International",
-      headline: "Lethal drones or a 'garage experiment'? Experts question U.S. claims about Cuban weapons",
-      dek: "Many of the advances in drone warfare have come as much of Cuba's air force and navy is grounded due to a lack of fuel, spare parts and maintenance.",
-      source: "PBS News",
-      published: "December 29, 2026",
-      url: "https://www.pbs.org/newshour/world/lethal-drones-or-a-garage-experiment-experts-question-u-s-claims-about-cuban-weapons"
-    },
-    {
-      category: "Technology",
-      headline: "AI CEOs to testify before Congress in February",
-      dek: "Five CEOs of leading artificial intelligence firms will testify before Congress in February, the House Energy and Commerce Committee announced on Tuesday.",
+      headline: "U.N. chief, U.S. allies condemn Trump strikes at emergency meeting",
+      dek: "President Trump said Cuban weapons presented a",
       source: "CBS News",
       published: "December 29, 2026",
-      url: "https://www.cbsnews.com/news/ai-ceos-to-testify-before-congress-in-february/"
+      url: "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/"
     },
     {
-      category: "U.S. / National",
-      headline: "The U.S. targeted Cuban drones. How sophisticated were the weapons?",
-      dek: "Here",
+      category: "Economy",
+      headline: "Hospitals race to reach patients who could lose Medicaid coverage",
+      dek: "As more patients are unable to pay their medical bills, hospitals are absorbing the costs. They",
       source: "CBS News",
-      published: "December 29, 2026",
-      url: "https://www.cbsnews.com/news/cuba-drone-strike-weapons-destroyed-abilities/"
+      published: "December 28, 2026",
+      url: "https://www.cbsnews.com/news/medicaid-work-requirements-hospitals-health-coverage/"
     },
     {
       category: "World / Security",
-      headline: "Mongolia enthrones 11-year-old boy as new spiritual leader, drawing China's criticism",
-      dek: "The selection of leaders in Tibetan Buddhism is a closely contested political issue, with China on one side and the Dalai Lama on the other.",
-      source: "NPR",
+      headline: "Taiwan pushes back against Trump's suggestions the island is part of China",
+      dek: "Taiwan has pushed back against U.S. President Donald Trump’s repeated suggestions that the self-ruled island is part of China.",
+      source: "PBS News",
       published: "December 29, 2026",
-      url: "https://www.npr.org/2026/12/29/g-s1-161551/mongolia-enthrones-11-year-old-boy-as-new-spiritual-leader-drawing-chinas-criticism"
+      url: "https://www.pbs.org/newshour/world/taiwan-pushes-back-against-trumps-suggestions-the-island-is-part-of-china"
+    },
+    {
+      category: "U.S. / National",
+      headline: "Inside a new defense startup as U.S. engages in its own arms race",
+      dek: "At Mach Industries, employees are working nights and weekends to develop weapons that could fundamentally change how the U.S. wages war.",
+      source: "CBS News",
+      published: "December 29, 2026",
+      url: "https://www.cbsnews.com/news/new-defense-startup-us-weapons-stockpile-questions/"
     }
   ]
 };
