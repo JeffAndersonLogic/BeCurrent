@@ -1,46 +1,49 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  "reviewed": "2026-12-30",
-  "lead": {
-    "category": "World / Diplomacy",
-    "headline": "Trump says U.S. officials are in contact with Cuba after strikes",
-    "dek": "President Trump said Secretary of State Marco Rubio was in contact with Cuban officials. The statement followed an emergency U.N. meeting where the two governments disputed the reasons for the strikes.",
-    "source": "CBS News",
-    "published": "December 30, 2026",
-    "url": "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/"
+  reviewed: "2026-12-30",
+  lead: {
+    category: "U.S. / Democracy",
+    headline: "As Democrats vow to investigate Trump, here's what Congress can and can't do",
+    dek: "Starting in January 2027, the new Democratic majority in Congress will be able to use its oversight powers.",
+    source: "PBS News",
+    published: "December 30, 2026",
+    url: "https://www.pbs.org/newshour/politics/as-democrats-vow-to-investigate-trump-heres-what-congress-can-and-cant-do",
+    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-03T213225Z_686211202_RC29PKAIL29Z_RTRMADP_3_USA-CONGRESS-BUDGET-1-1-1024x683.jpg",
+    imageCredit: "Image: PBS News",
+    imageCreditUrl: "https://www.pbs.org/newshour/politics/as-democrats-vow-to-investigate-trump-heres-what-congress-can-and-cant-do"
   },
-  "wire": [
+  wire: [
     {
-      "category": "Local / Government",
-      "headline": "Indiana Supreme Court says recount panel wrongly rejected ballots",
-      "dek": "The court ruled that six absentee ballots should not have been rejected in the recount of a close state Senate primary. The dispute centered on missing clerk signatures and the absence of evidence of fraud.",
-      "source": "WFYI via Indiana Public Media",
-      "published": "December 29, 2026",
-      "url": "https://www.ipm.org/news/2026-12-29/indiana-recount-commission-abused-its-discretion-supreme-court-rules"
+      category: "World / Security",
+      headline: "Ukraine, Russia swap hundreds more prisoners after deadly strikes",
+      dek: "Ukraine and Russia swap hundreds more prisoners ahead of a holiday truce after airstrikes knock out power and water supplies in Kyiv.",
+      source: "CBS News",
+      published: "December 30, 2026",
+      url: "https://www.cbsnews.com/news/ukraine-russia-prisoner-of-war-exchange-deadly-strikes-ahead-of-truce/"
     },
     {
-      "category": "U.S. / Economy",
-      "headline": "U.S. goods trade gap widens in November",
-      "dek": "The Census Bureau’s first estimate puts the gap between goods imports and exports at $162.7 billion. Imports rose and exports fell compared with October.",
-      "source": "U.S. Census Bureau",
-      "published": "December 28, 2026",
-      "url": "https://www.census.gov/econ/indicators/2026/advance_report2611.pdf"
+      category: "Technology",
+      headline: "Hacker steals Google's powerful AI code, feds search for attacker",
+      dek: "Software that powers Gemini AI taken after Google employee credential were swiped in cyber attack",
+      source: "NPR",
+      published: "December 30, 2026",
+      url: "https://www.npr.org/2026/12/30/nx-s1-6096162/hacker-steals-googles-powerful-ai-code-feds-search-for-attacker"
     },
     {
-      "category": "Science / Space",
-      "headline": "Astronauts restore a space station cooling loop",
-      "dek": "NASA says two astronauts connected the last four fluid lines on a replacement pump Tuesday. It was the third spacewalk in a series to restore the cooling loop.",
-      "source": "NASA",
-      "published": "December 29, 2026",
-      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality/"
+      category: "U.S. / National",
+      headline: "Greetings from Iraq's central marshes, where water is returning after drought",
+      dek: "After five years of drought, water is returning now, and families and their water buffalo have started to return as well. Migratory birds and local fish will take longer.",
+      source: "NPR",
+      published: "December 30, 2026",
+      url: "https://www.npr.org/2026/12/30/g-s1-160759/iraq-marshes-drought"
     },
     {
-      "category": "U.S. / Sports",
-      "headline": "Cooper Flagg scores 39 as Dallas beats Miami",
-      "dek": "Flagg added 11 rebounds and 10 assists in the Mavericks’ 115–99 win. It was his second career triple-double and Dallas’s fifth straight victory.",
-      "source": "Associated Press via CBS Texas",
-      "published": "December 29, 2026",
-      "url": "https://www.cbsnews.com/texas/news/cooper-flagg-drops-39-point-triple-double-mavericks-beat-heat-115-99-12-29-26/"
+      category: "U.S. / National",
+      headline: "Rubio spoke with Raúl Castro's grandson after U.S. strikes",
+      dek: "Ra&uacute;l Guillermo Rodr&iacute;guez Castro has been the Cuban envoy for the Trump administration",
+      source: "CBS News",
+      published: "December 30, 2026",
+      url: "https://www.cbsnews.com/news/rubio-raul-guillermo-rodriguez-castro-call/"
     }
   ]
 };
