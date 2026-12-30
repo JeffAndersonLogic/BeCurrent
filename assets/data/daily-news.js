@@ -1,49 +1,46 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-12-29",
-  lead: {
-    category: "U.S. / Democracy",
-    headline: "Meet the new class of military veterans bringing their experience to Congress",
-    dek: "Congress left Washington last week, and for the first time in 65 years, they did so without passing the annual defense policy bill known as the National Defense Authorization Act. The unfinished business falls to the next Congress, where a new class of military veterans will report for duty. Lisa De",
-    source: "PBS News",
-    published: "December 28, 2026",
-    url: "https://www.pbs.org/newshour/show/meet-the-new-class-of-military-veterans-bringing-their-experience-to-congress",
-    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/shiftingranks-1024x683.jpg",
-    imageCredit: "Image: PBS News",
-    imageCreditUrl: "https://www.pbs.org/newshour/show/meet-the-new-class-of-military-veterans-bringing-their-experience-to-congress"
+  "reviewed": "2026-12-30",
+  "lead": {
+    "category": "World / Diplomacy",
+    "headline": "Trump says U.S. officials are in contact with Cuba after strikes",
+    "dek": "President Trump said Secretary of State Marco Rubio was in contact with Cuban officials. The statement followed an emergency U.N. meeting where the two governments disputed the reasons for the strikes.",
+    "source": "CBS News",
+    "published": "December 30, 2026",
+    "url": "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/"
   },
-  wire: [
+  "wire": [
     {
-      category: "World / International",
-      headline: "U.N. chief, U.S. allies condemn Trump strikes at emergency meeting",
-      dek: "President Trump said Cuban weapons presented a",
-      source: "CBS News",
-      published: "December 29, 2026",
-      url: "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/"
+      "category": "Local / Government",
+      "headline": "Indiana Supreme Court says recount panel wrongly rejected ballots",
+      "dek": "The court ruled that six absentee ballots should not have been rejected in the recount of a close state Senate primary. The dispute centered on missing clerk signatures and the absence of evidence of fraud.",
+      "source": "WFYI via Indiana Public Media",
+      "published": "December 29, 2026",
+      "url": "https://www.ipm.org/news/2026-12-29/indiana-recount-commission-abused-its-discretion-supreme-court-rules"
     },
     {
-      category: "Economy",
-      headline: "Hospitals race to reach patients who could lose Medicaid coverage",
-      dek: "As more patients are unable to pay their medical bills, hospitals are absorbing the costs. They",
-      source: "CBS News",
-      published: "December 28, 2026",
-      url: "https://www.cbsnews.com/news/medicaid-work-requirements-hospitals-health-coverage/"
+      "category": "U.S. / Economy",
+      "headline": "U.S. goods trade gap widens in November",
+      "dek": "The Census Bureau’s first estimate puts the gap between goods imports and exports at $162.7 billion. Imports rose and exports fell compared with October.",
+      "source": "U.S. Census Bureau",
+      "published": "December 28, 2026",
+      "url": "https://www.census.gov/econ/indicators/2026/advance_report2611.pdf"
     },
     {
-      category: "World / Security",
-      headline: "Taiwan pushes back against Trump's suggestions the island is part of China",
-      dek: "Taiwan has pushed back against U.S. President Donald Trump’s repeated suggestions that the self-ruled island is part of China.",
-      source: "PBS News",
-      published: "December 29, 2026",
-      url: "https://www.pbs.org/newshour/world/taiwan-pushes-back-against-trumps-suggestions-the-island-is-part-of-china"
+      "category": "Science / Space",
+      "headline": "Astronauts restore a space station cooling loop",
+      "dek": "NASA says two astronauts connected the last four fluid lines on a replacement pump Tuesday. It was the third spacewalk in a series to restore the cooling loop.",
+      "source": "NASA",
+      "published": "December 29, 2026",
+      "url": "https://www.nasa.gov/blogs/spacestation/2026/12/29/astronauts-complete-spacewalk-restore-station-cooling-functionality/"
     },
     {
-      category: "U.S. / National",
-      headline: "Inside a new defense startup as U.S. engages in its own arms race",
-      dek: "At Mach Industries, employees are working nights and weekends to develop weapons that could fundamentally change how the U.S. wages war.",
-      source: "CBS News",
-      published: "December 29, 2026",
-      url: "https://www.cbsnews.com/news/new-defense-startup-us-weapons-stockpile-questions/"
+      "category": "U.S. / Sports",
+      "headline": "Cooper Flagg scores 39 as Dallas beats Miami",
+      "dek": "Flagg added 11 rebounds and 10 assists in the Mavericks’ 115–99 win. It was his second career triple-double and Dallas’s fifth straight victory.",
+      "source": "Associated Press via CBS Texas",
+      "published": "December 29, 2026",
+      "url": "https://www.cbsnews.com/texas/news/cooper-flagg-drops-39-point-triple-double-mavericks-beat-heat-115-99-12-29-26/"
     }
   ]
 };
