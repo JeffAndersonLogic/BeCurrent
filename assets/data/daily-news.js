@@ -15,11 +15,11 @@ window.BECURRENT_DAILY_NEWS = {
   wire: [
     {
       category: "World / Security",
-      headline: "Ukraine, Russia swap hundreds more prisoners after deadly strikes",
-      dek: "Ukraine and Russia swap hundreds more prisoners ahead of a holiday truce after airstrikes knock out power and water supplies in Kyiv.",
-      source: "CBS News",
+      headline: "Russia and Ukraine swap more prisoners before brief holiday ceasefire begins",
+      dek: "Russia and Ukraine exchanged 350 prisoners of war from each side Wednesday during an operation in Belarus, officials said, hours after Moscow and Kyiv launched long-range bombardments and ahead of another holiday ceasefire.",
+      source: "PBS News",
       published: "December 30, 2026",
-      url: "https://www.cbsnews.com/news/ukraine-russia-prisoner-of-war-exchange-deadly-strikes-ahead-of-truce/"
+      url: "https://www.pbs.org/newshour/world/russia-and-ukraine-begin-prisoner-swap-before-brief-holiday-ceasefire-begins"
     },
     {
       category: "Technology",
@@ -31,19 +31,19 @@ window.BECURRENT_DAILY_NEWS = {
     },
     {
       category: "U.S. / National",
-      headline: "Greetings from Iraq's central marshes, where water is returning after drought",
-      dek: "After five years of drought, water is returning now, and families and their water buffalo have started to return as well. Migratory birds and local fish will take longer.",
-      source: "NPR",
-      published: "December 30, 2026",
-      url: "https://www.npr.org/2026/12/30/g-s1-160759/iraq-marshes-drought"
-    },
-    {
-      category: "U.S. / National",
-      headline: "Rubio spoke with Raúl Castro's grandson after U.S. strikes",
-      dek: "Ra&uacute;l Guillermo Rodr&iacute;guez Castro has been the Cuban envoy for the Trump administration",
+      headline: "Snap to pay up to $500 million, revamp Snapchat in major settlement",
+      dek: "Settlement with 38 states requires Snapchat",
       source: "CBS News",
       published: "December 30, 2026",
-      url: "https://www.cbsnews.com/news/rubio-raul-guillermo-rodriguez-castro-call/"
+      url: "https://www.cbsnews.com/news/snap-settlement-snapchat-teen-safety-changes/"
+    },
+    {
+      category: "World / International",
+      headline: "Trump says U.S. is having \"extremely good talks\" with Cuba",
+      dek: "President Trump said Cuban weapons presented a",
+      source: "CBS News",
+      published: "December 30, 2026",
+      url: "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/"
     }
   ]
 };
