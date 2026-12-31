@@ -2,45 +2,48 @@
 window.BECURRENT_DAILY_NEWS = {
   reviewed: "2026-12-31",
   lead: {
-    category: "World / Diplomacy",
-    headline: "Russia and Ukraine begin a New Year truce",
-    dek: "Russia and Ukraine began a 48-hour ceasefire Thursday and exchanged hundreds of prisoners. The truce does not settle the broader war.",
-    source: "Associated Press",
+    category: "World / Security",
+    headline: "Ukraine, Russia swap prisoners as New Year's ceasefire takes hold",
+    dek: "A second short truce between Russia and Ukraine has come into effect for New Year",
+    source: "CBS News",
     published: "December 31, 2026",
-    url: "https://apnews.com/article/bd174b4676c52a669054ea42af13f14a"
+    url: "https://www.cbsnews.com/news/ukraine-russia-war-ceasefire-new-year-prisoner-exchange/",
+    image: "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/31/823f278f-b483-4413-bc65-523d1925ac1f/thumbnail/1200x630/1dcc8907fb232a7570ebf20e34efcecb/ukraine-russia-prisoner-war-swap.jpg",
+    imageCredit: "Image: CBS News",
+    imageCreditUrl: "https://www.cbsnews.com/news/ukraine-russia-war-ceasefire-new-year-prisoner-exchange/"
   },
   wire: [
     {
-      category: "Local / Indiana",
-      headline: "Marion County vehicle tax is set to rise in January",
-      dek: "WFYI reports that higher vehicle taxes will help pay for road repairs and unlock matching state funds. The county council approved the increase over the mayor's veto.",
-      source: "WFYI",
+      category: "U.S. / Democracy",
+      headline: "Trump calls Cuba strikes 'limited, measured, planned' in formal notification to Congress",
+      dek: "President Donald Trump has formally notified Congress of his military action in Cuba, calling airstrikes on a naval shipyard in Havana “consistent with my responsibility to protect Americans and the United States’ interests both at home and abroad and in furtherance of the United States' national se",
+      source: "PBS News",
       published: "December 30, 2026",
-      url: "https://www.wfyi.org/wfyi-news/2026-12-30/marion-county-wheel-tax-delay-a-tax-increase-if-they-renew-by-thursday-night"
+      url: "https://www.pbs.org/newshour/politics/trump-calls-cuba-strikes-limited-measured-planned-in-formal-notification-to-congress"
     },
     {
-      category: "U.S. / Weather",
-      headline: "California storm forces Rose Parade postponement",
-      dek: "Organizers postponed the New Year's Day parade after forecasters warned of dangerous rain and flooding. A replacement date was not yet confirmed.",
-      source: "ABC News",
-      published: "December 30, 2026",
-      url: "https://abcnews.com/US/yosemite-close-storm-expected-drench-california/story?id=139254888"
+      category: "Climate / Environment",
+      headline: "California storm disrupts New Year's plans. And, missed chances to investigate Epstein",
+      dek: "A powerful storm is upending New Year's plans across California. And, a new report from New Mexico reveals how Jeffrey Epstein's abuse went unchecked for years.",
+      source: "NPR",
+      published: "December 31, 2026",
+      url: "https://www.npr.org/2026/12/31/g-s1-161838/up-first-newsletter-ukraine-russia-california-storm-jeffrey-epstein-google-hacker"
     },
     {
-      category: "Technology",
-      headline: "New U.S. limits on advanced chip exports set to take effect",
-      dek: "A bill passed by both houses of Congress is set to become law Friday, restricting shipments of advanced AI chips to China and other countries covered by the measure.",
-      source: "CBS News",
-      published: "December 30, 2026",
-      url: "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/"
+      category: "U.S. / National",
+      headline: "Trump signs bill banning Chinese autos from U.S. for at least 15 years, handing a win to U.S. automakers",
+      dek: "Known as the Connected Vehicle Security Act, the bill was passed with bipartisan support in December.",
+      source: "PBS News",
+      published: "December 31, 2026",
+      url: "https://www.pbs.org/newshour/politics/trump-signs-bill-banning-chinese-autos-from-u-s-for-at-least-15-years-handing-a-win-to-u-s-automakers"
     },
     {
       category: "World / International",
-      headline: "Pope Leo calls for U.S.–Cuba dialogue",
-      dek: "Pope Leo urged both governments to talk, citing the hardships already facing Cubans. U.S. and Cuban officials have described their recent contacts differently.",
-      source: "CBS News",
-      published: "December 30, 2026",
-      url: "https://www.cbsnews.com/news/pope-leo-cuba-u-s-talks/"
+      headline: "In Greece, efforts grow to revive the craft of traditional wooden boat-building",
+      dek: "The boat-building tradition goes back thousands of years in Greece, but has declined dramatically in recent years. A new generation of guardians is emerging and making an effort to revive the craft.",
+      source: "NPR",
+      published: "December 31, 2026",
+      url: "https://www.npr.org/2026/12/31/g-s1-126659/greece-wooden-boat-building-fishing"
     }
   ]
 };
