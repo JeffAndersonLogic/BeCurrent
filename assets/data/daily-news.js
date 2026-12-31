@@ -14,12 +14,12 @@ window.BECURRENT_DAILY_NEWS = {
   },
   wire: [
     {
-      category: "U.S. / Democracy",
-      headline: "Trump calls Cuba strikes 'limited, measured, planned' in formal notification to Congress",
-      dek: "President Donald Trump has formally notified Congress of his military action in Cuba, calling airstrikes on a naval shipyard in Havana “consistent with my responsibility to protect Americans and the United States’ interests both at home and abroad and in furtherance of the United States' national se",
-      source: "PBS News",
-      published: "December 30, 2026",
-      url: "https://www.pbs.org/newshour/politics/trump-calls-cuba-strikes-limited-measured-planned-in-formal-notification-to-congress"
+      category: "U.S. / National",
+      headline: "Virginia becomes 5th state to declare emergency due to cyberattacks",
+      dek: "Virginia, Maryland, Kansas, Wyoming and Missouri previously declared states of emergency following cyberattacks.",
+      source: "CBS News",
+      published: "December 31, 2026",
+      url: "https://www.cbsnews.com/news/virginia-cyberattack-emergency-ai-unemployment-systems/"
     },
     {
       category: "Climate / Environment",
@@ -30,20 +30,20 @@ window.BECURRENT_DAILY_NEWS = {
       url: "https://www.npr.org/2026/12/31/g-s1-161838/up-first-newsletter-ukraine-russia-california-storm-jeffrey-epstein-google-hacker"
     },
     {
-      category: "U.S. / National",
-      headline: "Trump signs bill banning Chinese autos from U.S. for at least 15 years, handing a win to U.S. automakers",
-      dek: "Known as the Connected Vehicle Security Act, the bill was passed with bipartisan support in December.",
-      source: "PBS News",
+      category: "World / International",
+      headline: "Drug kingpin vanishes after court error forces release from prison",
+      dek: "Mouez Kattoursi, 47, had been serving a 12-year prison sentence for drug trafficking.",
+      source: "CBS News",
       published: "December 31, 2026",
-      url: "https://www.pbs.org/newshour/politics/trump-signs-bill-banning-chinese-autos-from-u-s-for-at-least-15-years-handing-a-win-to-u-s-automakers"
+      url: "https://www.cbsnews.com/news/drug-trafficker-on-the-run-court-blunder-prison-release-france/"
     },
     {
-      category: "World / International",
-      headline: "In Greece, efforts grow to revive the craft of traditional wooden boat-building",
-      dek: "The boat-building tradition goes back thousands of years in Greece, but has declined dramatically in recent years. A new generation of guardians is emerging and making an effort to revive the craft.",
-      source: "NPR",
+      category: "U.S. / National",
+      headline: "Trump bans U.S. money transfers to Somalia with executive order",
+      dek: "President Trump on Wednesday issued an executive order banning money transfers from the United States to Somalia, a move he signaled​ earlier this week.",
+      source: "CBS News",
       published: "December 31, 2026",
-      url: "https://www.npr.org/2026/12/31/g-s1-126659/greece-wooden-boat-building-fishing"
+      url: "https://www.cbsnews.com/news/trump-executive-order-bans-us-money-transfers-to-somalia/"
     }
   ]
 };
