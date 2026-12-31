@@ -1,49 +1,46 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-12-30",
-  lead: {
-    category: "U.S. / Democracy",
-    headline: "As Democrats vow to investigate Trump, here's what Congress can and can't do",
-    dek: "Starting in January 2027, the new Democratic majority in Congress will be able to use its oversight powers.",
-    source: "PBS News",
-    published: "December 30, 2026",
-    url: "https://www.pbs.org/newshour/politics/as-democrats-vow-to-investigate-trump-heres-what-congress-can-and-cant-do",
-    image: "https://d3i6fh83elv35t.cloudfront.net/static/2026/12/2026-12-03T213225Z_686211202_RC29PKAIL29Z_RTRMADP_3_USA-CONGRESS-BUDGET-1-1-1024x683.jpg",
-    imageCredit: "Image: PBS News",
-    imageCreditUrl: "https://www.pbs.org/newshour/politics/as-democrats-vow-to-investigate-trump-heres-what-congress-can-and-cant-do"
+  "reviewed": "2026-12-31",
+  "lead": {
+    "category": "U.S. / Weather",
+    "headline": "California storm forces Rose Parade postponement",
+    "dek": "Organizers postponed the New Year's Day parade after forecasters warned of dangerous rain and flooding. A replacement date was not yet confirmed.",
+    "source": "ABC News",
+    "published": "December 30, 2026",
+    "url": "https://abcnews.com/US/yosemite-close-storm-expected-drench-california/story?id=139254888"
   },
-  wire: [
+  "wire": [
     {
-      category: "World / Security",
-      headline: "Russia and Ukraine swap more prisoners before brief holiday ceasefire begins",
-      dek: "Russia and Ukraine exchanged 350 prisoners of war from each side Wednesday during an operation in Belarus, officials said, hours after Moscow and Kyiv launched long-range bombardments and ahead of another holiday ceasefire.",
-      source: "PBS News",
-      published: "December 30, 2026",
-      url: "https://www.pbs.org/newshour/world/russia-and-ukraine-begin-prisoner-swap-before-brief-holiday-ceasefire-begins"
+      "category": "Local / Indiana",
+      "headline": "Marion County vehicle tax is set to rise in January",
+      "dek": "WFYI reports that higher vehicle taxes will help pay for road repairs and unlock matching state funds. The county council approved the increase over the mayor's veto.",
+      "source": "WFYI",
+      "published": "December 30, 2026",
+      "url": "https://www.wfyi.org/wfyi-news/2026-12-30/marion-county-wheel-tax-delay-a-tax-increase-if-they-renew-by-thursday-night"
     },
     {
-      category: "Technology",
-      headline: "Hacker steals Google's powerful AI code, feds search for attacker",
-      dek: "Software that powers Gemini AI taken after Google employee credential were swiped in cyber attack",
-      source: "NPR",
-      published: "December 30, 2026",
-      url: "https://www.npr.org/2026/12/30/nx-s1-6096162/hacker-steals-googles-powerful-ai-code-feds-search-for-attacker"
+      "category": "World / Diplomacy",
+      "headline": "Russia and Ukraine begin a New Year truce",
+      "dek": "The two sides began a 48-hour ceasefire on Thursday. It is a temporary pause, not an agreement to end the war.",
+      "source": "Associated Press",
+      "published": "December 31, 2026",
+      "url": "https://apnews.com/article/bd174b4676c52a669054ea42af13f14a"
     },
     {
-      category: "U.S. / National",
-      headline: "Snap to pay up to $500 million, revamp Snapchat in major settlement",
-      dek: "Settlement with 38 states requires Snapchat",
-      source: "CBS News",
-      published: "December 30, 2026",
-      url: "https://www.cbsnews.com/news/snap-settlement-snapchat-teen-safety-changes/"
+      "category": "Technology",
+      "headline": "New U.S. limits on advanced chip exports set to take effect",
+      "dek": "A bill passed by both houses of Congress is set to become law Friday, restricting shipments of advanced AI chips to China and other countries covered by the measure.",
+      "source": "CBS News",
+      "published": "December 30, 2026",
+      "url": "https://www.cbsnews.com/news/export-controls-modernization-act-ai-chips-china/"
     },
     {
-      category: "World / International",
-      headline: "Trump says U.S. is having \"extremely good talks\" with Cuba",
-      dek: "President Trump said Cuban weapons presented a",
-      source: "CBS News",
-      published: "December 30, 2026",
-      url: "https://www.cbsnews.com/live-updates/cuba-us-strikes-trump-un-world-response/"
+      "category": "World / International",
+      "headline": "Pope Leo calls for U.S.–Cuba dialogue",
+      "dek": "Pope Leo urged both governments to talk, citing the hardships already facing Cubans. U.S. and Cuban officials have described their recent contacts differently.",
+      "source": "CBS News",
+      "published": "December 30, 2026",
+      "url": "https://www.cbsnews.com/news/pope-leo-cuba-u-s-talks/"
     }
   ]
 };
