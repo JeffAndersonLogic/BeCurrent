@@ -23,6 +23,15 @@ const ok = (cond, msg) => { assert(cond, msg); checks++; };
 const run = spawnSync(process.execPath, ['scripts/build-topics.js', '--check'], { cwd: ROOT, encoding: 'utf8' });
 ok(run.status === 0, 'build-topics.js --check failed:\n' + run.stdout + run.stderr);
 
+// 1b. No generated page depends on today's date. On 2027-01-01 the Iran timeline
+// changed by itself overnight, and the failing check above held up the news.
+const inYear = year => spawnSync(process.execPath, ['-e', `
+  const Real = Date;
+  global.Date = class extends Real { constructor(...a) { a.length ? super(...a) : super(Real.UTC(${year}, 6, 1)); } static now() { return Real.UTC(${year}, 6, 1); } };
+  process.stdout.write(require('crypto').createHash('sha256').update(JSON.stringify(require('./scripts/build-topics.js').build())).digest('hex'));
+`], { cwd: ROOT, encoding: 'utf8' }).stdout;
+ok(/^[0-9a-f]{64}$/.test(inYear(2026)) && inYear(2026) === inYear(2031), 'a topic-layout page changes with the calendar year');
+
 // 2. Every topic with a module map, in every unit.
 const units = ['scripts/lib/unit-content', 'scripts/lib/topic-content'].flatMap(rel => {
   const dir = path.join(ROOT, rel);

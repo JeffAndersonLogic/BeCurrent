@@ -38,6 +38,7 @@ function eraOf(topic, now) {
 }
 
 function timeline(unit, now) {
+  if (!now) throw new Error(`${unit.meta.unitKey}: the timeline needs a topic date or meta.reviewed to know the present year`);
   const rows = unit.topics.map(t => ({ t, era: eraOf(t, now) }));
   const dated = rows.filter(r => r.era);
   if (!dated.length) return '';
@@ -72,7 +73,8 @@ const banner = (eyebrow, id, title, text) =>
  *   depth       folders below the site root, for ../ links
  *   hrefFor     topic => link for its card (the live page until a unit converts)
  *   preview     true draws the "not live" ribbon and asks search engines to skip
- *   now         the present year for the timeline (defaults to the last topic date's year)
+ *   now         the present year for the timeline (defaults to the last topic date's
+ *               year, then to the year the unit's sources were reviewed)
  *   toolbox     [{ href, title, note }]
  */
 function renderUnitHub(unit, opts) {
@@ -81,7 +83,10 @@ function renderUnitHub(unit, opts) {
   const meta = unit.meta;
   const topics = unit.topics;
   const dates = topics.map(t => t.date).filter(Boolean).sort();
-  const now = o.now || (dates.length ? Number(dates[dates.length - 1].slice(0, 4)) : new Date().getFullYear());
+  // Never the clock: a generated page that reads today's date stops matching its
+  // source on January 1, and the failing check then blocks every other change,
+  // the daily news refresh included (2027-01-01).
+  const now = o.now || Number(String(dates[dates.length - 1] || meta.reviewed || '').slice(0, 4));
   const hrefFor = o.hrefFor || (t => t.page);
   const reverse = meta.renderer === 'reverse-history';
   const tl = reverse ? timeline(unit, now) : '';
