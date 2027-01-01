@@ -55,6 +55,8 @@ units.sort((a, b) => (b.last || '').localeCompare(a.last || '') || a.unit.locale
 
 const canvasDocs = fs.readdirSync(path.join(ROOT, 'docs', 'canvas'))
   .filter(f => /-calendar-events\.html$/.test(f) || f === 'ai-unit-calendar.html').sort();
+// The spring units' pages hold events and assignments together, in teaching order.
+const springDocs = fs.readdirSync(path.join(ROOT, 'docs', 'canvas')).filter(f => /-spring-canvas\.html$/.test(f)).sort();
 
 const arrow = '→';
 function row(t) {
@@ -122,6 +124,10 @@ ${units.map(unitBlock).join('\n')}
 <section class="th-section" aria-labelledby="canvas-title">
 <div class="th-section-head"><div><p class="eyebrow">Teacher utility</p><h2 id="canvas-title">Canvas paste pages</h2></div><p>Generated from the same content as the site. Open beside Canvas and use the copy buttons.</p></div>
 <div class="tool-grid">
+${springDocs.map(f => {
+    const meta = require('./lib/topic-content/' + f.replace(/-spring-canvas\.html$/, '')).meta;
+    return `<a class="tool" href="../docs/canvas/${E(f)}" target="_blank" rel="noopener noreferrer"><span class="tool-kicker">Spring 2027</span><strong>${E(meta.unit)}</strong><span>Every calendar event and assignment, in teaching order, with copy buttons.</span></a>`;
+  }).join('\n')}
 ${canvasDocs.map(f => {
     const key = f === 'ai-unit-calendar.html' ? 'ai' : f.replace(/-calendar-events\.html$/, '');
     const u = units.find(x => x.unitPage === `${key}/index.html`);

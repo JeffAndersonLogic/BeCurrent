@@ -1011,7 +1011,7 @@ window.BECURRENT_SCHEDULE={
     },
     {
       "date": "2027-01-05",
-      "topicTitle": "Welcome to Current Events | How to Read the News",
+      "topicTitle": "Welcome to Current Events",
       "homeAnnouncement": "First day. Nothing to turn in.",
       "showLead": true,
       "href": "news-literacy/topic-01.html",

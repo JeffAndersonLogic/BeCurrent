@@ -342,6 +342,12 @@ button.bt-step:hover{color:var(--signal-deep)}
 .bt-pj ul{margin:0;padding-left:1.1em;font:clamp(18px,2.2vw,27px)/1.5 var(--body);max-width:42em}
 .bt-pj li+li{margin-top:.5em}
 .bt-pj figure{margin:0}
+/* A card with a picture: words beside it on a projector, so neither is cut off. */
+@media(min-width:900px){
+  .bt-pj.has-fig{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(24px,3vw,48px);align-items:center}
+  .bt-pj.has-fig .bt-label,.bt-pj.has-fig h3{grid-column:1/-1}
+  .bt-pj.has-fig img{width:100%;max-height:56vh;object-fit:contain}
+}
 .bt-pj img{max-width:100%;height:auto;border-radius:10px}
 .bt-pj figcaption{font:600 13px var(--ui);opacity:.8;margin-top:6px}
 .bt-pjbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 22px;border-top:1px solid var(--black-700)}

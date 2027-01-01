@@ -10,6 +10,43 @@ and Iran conversions are still previews in `preview/` (AI2 to AI5 are mapped; se
 "Phase 3: where it stands"). See "Phase 1: what was built",
 "Phase 2: what was built", and "The order for spring" for what comes next.
 
+**Update (2027-01-01): the spring opening changed.** Jeff reset the order and the dates:
+
+| Class days | What | Canvas |
+|---|---|---|
+| Tue Jan 5 | News Literacy 1: the course, and one source analysis | None |
+| Thu Jan 7 | News Literacy 2: CBS year in review | None |
+| Mon Jan 11, Wed Jan 13 | Social Media 1: the film, half each day | None |
+| Fri Jan 15 | Social Media 2: Where the Money Comes From | Yes |
+| Wed Jan 20 | Social Media 3: Inside the Algorithm Box | Yes |
+| Fri Jan 22 | Social Media 4: The Impact and the Digital Footprint | Yes |
+| Tue Jan 26 | Social Media 5: Who Gets to Decide? | Yes |
+| Thu Jan 28 | Social Media 6: Study Guide | Yes |
+| Mon Feb 1 | Social Media Unit Exam | Exam |
+
+Social Media was written natively (new keys, `bcv2-social-media-s27-tNN-`), so Phase 7's
+plan to carry the Brief keys over no longer applies. Where anything below says January 6,
+or "News Literacy, then AI", this table wins. The lesson plan with timings is
+`docs/lesson-plans/spring-2027-opening.md`.
+
+**AI, next, proposed dates (not on the schedule until Social Media is approved):**
+
+| Class day | AI topic | Notes |
+|---|---|---|
+| Wed Feb 3 | AI1, the video | Watch only, like the fall |
+| Fri Feb 5 | AI2 | MagicSchool room; the fall's AI literacy game |
+| Tue Feb 9 | AI3, When AI Gets It Wrong | MagicSchool room |
+| Thu Feb 11 | AI4 | MagicSchool room |
+| Feb 15 to 19 | Break | |
+| Mon Feb 22 | AI5 | MagicSchool room |
+| Wed Feb 24 | AI6, study guide | |
+| Fri Feb 26 | AI Unit Exam | |
+
+To build it: move AI from the preview maps to a native unit with spring keys
+(`bcv2-ai-s27-tNN-`), recheck every source and clip in `ai.js` (they date from November),
+add `submit: false` to AI1, and have Jeff make fresh MagicSchool rooms. The room links go in
+Canvas only.
+
 ## In one paragraph
 
 Every unit moves into one shared layout, the BeHistorical framework in BeCurrent's red
@@ -64,13 +101,12 @@ semester**, which the fall schedule shows as one (August 10), so it is one topic
 January 6; AI in spring is the **same six topics**, dates pending; the **MagicSchool
 message button is approved** and built (see `docs/claude/capture-and-canvas-record.md`).
 
-1. **AI's spring dates.** Pending with Jeff. Nothing is added to the schedule until then.
+1. **AI's spring dates.** Proposed 2027-01-01 in the table at the top; Jeff to confirm.
    Settled 2026-12-17: AI's spring run gets **new saved-answer keys** (Jeff deferred the
    call; every student has their own computer, so the risk is small, but new keys make it
    none). Set them when AI's spring pages are built.
 2. (Merged into 1.)
-3. **Watch for News Literacy.** Week 01 had no clips, so the module is dimmed. It needs a
-   real clip with a real link before it can be used; none is invented.
+3. **Watch for News Literacy.** Settled 2027-01-01: Topic 2 is the CBS year in review.
 4. **Unit numbering on the front page.** The cards show short codes (NL, AI, MT, IR, UA,
    SM), not "Unit 1, 2, 3", because the spring order is new. Say if numbers are wanted.
 

@@ -5,6 +5,28 @@
 "Corrected 2026-12-05". When a code comment says "see <section> in CLAUDE.md", the
 section is here. -->
 
+> **Status 2027-01-01.** Spring runs **News Literacy** (January 5 and 7), **Social Media**
+> (January 11 to 28, exam February 1), then **AI** (from February 3). The first two are
+> written natively in `scripts/lib/topic-content/` and built by `scripts/build-topics.js`.
+> What a native unit can now say, all of it in the content file:
+>
+> - `submit: false` on a topic: a watch-only day. No questions, no Gather button, no
+>   progress line, no Canvas assignment. The build fails if it carries questions.
+> - `dates: [...]`: one topic taught over several class days (the two film days).
+> - `desks` on a topic: source passages for the Source Lab without a MagicSchool case.
+> - `meta.exam`: the exam date, drawn on the unit's path.
+> - `meta.keep`: older pages in the same folder that the builder must leave alone. Social
+>   Media keeps its four fall Briefs and the fall study guide, which the finals study guide
+>   and Previous Briefs still link. `build-units.js` no longer writes that unit's
+>   `index.html`; it still builds the Briefs from `unit-content/social-media.js`.
+> - The TODAY board takes a native day's targets from the unit by the day's `href`, and
+>   `topic-page.test.js` fails if the schedule and the unit disagree about a date.
+> - Canvas: `build-canvas-events.js` writes `docs/canvas/<unit>-spring-canvas.html`, every
+>   event and assignment in teaching order.
+>
+> The fall topic "How a Lie Travels" was dropped from the spring unit (Jeff, 2027-01-01).
+> The film is **Topic 1** in spring (it was Topic 2 in the fall) and is still never named.
+>
 > **Status 2026-12-17.** The front door is now `scripts/lib/front-door.js` (built by
 > `scripts/build-index.js`): today's class from the schedule, the headline, then
 > **This spring** (News Literacy, then AI) and **Earlier units** (Midterms, Iran, Ukraine,

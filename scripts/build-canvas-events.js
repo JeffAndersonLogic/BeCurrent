@@ -1370,6 +1370,144 @@ ${copyScript('The assignment name', 'The assignment HTML')}
 `;
 }
 
+/**
+ * A unit written natively in the topic layout (scripts/lib/topic-content/): one page
+ * holding every class day's calendar event and every assignment, in teaching order.
+ *
+ * Dates come from the unit and due dates from the class schedule (the start of the next
+ * class), so neither is typed here. A watch-only topic (`submit: false`) gets an event
+ * and no assignment: an assignment nobody can submit to reads as missing work.
+ */
+const NATIVE_DIR = path.join(ROOT, 'scripts', 'lib', 'topic-content');
+const NATIVE_POINTS = 20;
+
+function classDates() {
+  const box = { window: {} };
+  require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/announcements-schedule.js'), 'utf8'), box);
+  return Array.from(box.window.BECURRENT_SCHEDULE.days).map(d => d.date).sort();
+}
+
+function renderNativeCanvas(unit) {
+  const m = unit.meta;
+  const code = String(m.code).toUpperCase();
+  const all = classDates();
+  const nextClass = date => {
+    const next = all.find(d => d > date);
+    if (!next) throw new Error(`${m.unitKey}: no class day after ${date} on the schedule, so nothing is due`);
+    return next;
+  };
+  const items = (list, pick) => `                <ol>\n${list.map(x => `                    <li>${esc(plain(pick(x)))}</li>`).join('\n')}\n                </ol>`;
+  const link = (href, text) => `                <p><a class="inline_disabled" href="${href}" target="_blank" rel="noopener"><strong>${esc(text)}</strong></a></p>`;
+  const banner = (t, label) => cleanBanner(`${esc(plain(m.unit))} &middot; ${label}`, esc(plain(t.title)));
+
+  const pieces = [];
+  unit.topics.forEach(t => {
+    const dates = t.dates || [t.date];
+    const url = `${SITE}/${m.unitKey}/${t.page}`;
+    const name = `${code}${t.n} - ${objectName(t.title)}`;
+    const files = t.submit !== false;
+    dates.forEach((date, i) => {
+      const day = dates.length > 1 ? `, Day ${i + 1}` : '';
+      pieces.push({
+        id: `${code}${t.n}-event-${i + 1}`.toLowerCase(), kind: 'Calendar event', date,
+        name: `${PREFIX} - ${name}${day}`,
+        body: cleanTable(banner(t, `Topic ${t.n}${day}`), [
+          cleanRow('OVERVIEW', `                <p>${esc(plain(t.question))}</p>`),
+          cleanRow('LEARNING TARGETS', items(t.learningTargets, x => x.target)),
+          cleanRow('SUCCESS CRITERIA', items(t.successCriteria, x => x.criteria)),
+          cleanRow('BeCurrent Link', link(url, 'Open today’s topic')),
+          cleanRow('ASSIGNMENT', files
+            ? `                <p>[INSERT ASSIGNMENT LINK]</p>\n                <p><strong>Due:</strong> the start of class on ${longDate(nextClass(date))}.</p>`
+            : '                <p><strong>Nothing to submit.</strong></p>')
+        ])
+      });
+    });
+    if (!files) return;
+    const date = dates[dates.length - 1];
+    pieces.push({
+      id: `${code}${t.n}-assignment`.toLowerCase(), kind: 'Assignment', date, due: nextClass(date), name,
+      body: cleanTable(banner(t, `Topic ${t.n}`), [
+        cleanRow('STEP 1: Open', link(url, `Open Topic ${t.n} on BeCurrent`) + '\n                <p>Everything happens on the website. There is nothing to download.</p>'),
+        cleanRow('STEP 2: Work', `                <p>Work through the modules in order and answer ${t.questions.length} short questions:</p>\n${items(t.questions, q => q.text)}\n                <p>Every question has a Start here frame. Push further is optional.</p>`),
+        cleanRow('STEP 3: Submit', `                <p>Choose <strong>Gather All My Work</strong>. Paste into this Canvas Text Entry and submit. If copying is blocked, use the manual-copy box. Typing saved on BeCurrent is not a submission.</p>\n                <p>Aim to submit before lunch. <strong>Due: the start of class on ${longDate(nextClass(date))}.</strong></p>`),
+        cleanRow('SUCCESS CRITERIA', items(t.successCriteria, x => x.criteria))
+      ])
+    });
+  });
+  if (m.exam) {
+    pieces.push({ id: 'exam-event', kind: 'Calendar event', date: m.exam, name: `${PREFIX} - ${code} - ${objectName(m.unit)} Unit Exam`,
+      body: cleanTable(cleanBanner(esc(plain(m.unit)), 'Unit Exam'), [
+        cleanRow('OVERVIEW', `                <p>${esc(plain(m.terminalQuestion))}</p>`),
+        cleanRow('STUDY GUIDE', link(`${SITE}/${m.unitKey}/${unit.topics[unit.topics.length - 1].page}`, 'Open the study guide'))
+      ]) });
+  }
+
+  const sections = pieces.map(p => `
+<section class="event" id="${p.id}">
+  <div class="event-head">
+    <span class="event-num">${p.kind} &middot; ${esc(longDate(p.date))}</span>
+    <h2>${esc(p.name)}</h2>
+  </div>
+  <dl class="meta">
+    <dt>${p.due ? 'Assignment name' : 'Event title'}</dt><dd><code>${esc(p.name)}</code></dd>${p.due ? `
+    <dt>Submission type</dt><dd>Online, <strong>Text Entry</strong> &middot; unlimited attempts &middot; anonymous grading off</dd>
+    <dt>Points</dt><dd>${NATIVE_POINTS}</dd>
+    <dt>Due</dt><dd>${esc(longDate(p.due))}, start of class</dd>` : ''}
+  </dl>
+  <div class="actions">
+    <button type="button" class="btn" data-copy="raw-${p.id}">Copy the HTML</button>
+    <button type="button" class="btn quiet" data-copy="title-${p.id}">Copy the ${p.due ? 'name' : 'title'}</button>
+    <span class="status" id="status-${p.id}" role="status"></span>
+  </div>
+  <input type="text" class="offscreen" id="title-${p.id}" readonly value="${esc(p.name)}">
+  <details>
+    <summary>What it will look like in Canvas</summary>
+    <div class="preview">
+${p.body}
+    </div>
+  </details>
+  <details>
+    <summary>The raw HTML, to select by hand</summary>
+    <label class="offscreen" for="raw-${p.id}">Raw HTML for ${esc(p.name)}</label>
+    <textarea id="raw-${p.id}" class="raw" readonly spellcheck="false" wrap="off">${esc(p.body)}</textarea>
+  </details>
+</section>`).join('\n');
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(m.unit)} Canvas, Spring 2027</title>
+${CANVAS_PAGE_STYLE}
+</head>
+<body>
+<header class="masthead"><div class="wrap">
+  <h1>${esc(m.unit)}, Canvas events and assignments</h1>
+  <p>BeCurrent &middot; spring 2027 &middot; in teaching order &middot; paste-ready</p>
+</div></header>
+<div class="wrap">
+  <div class="card">
+    <h2>How to paste these</h2>
+    <ol>
+      <li><strong>Make the assignments first.</strong> Use the exact name shown, in Canvas and in PowerSchool.</li>
+      <li>In the Canvas editor, click <code>&lt;/&gt;</code> to open the HTML editor, then paste. <strong>Never paste into the visual editor.</strong></li>
+      <li>In each calendar event, replace <code>[INSERT ASSIGNMENT LINK]</code> with the real assignment from the course-links panel.</li>
+    </ol>
+    <p>A class day with no assignment here has nothing to turn in, on purpose.</p>
+  </div>
+  <nav class="jump" aria-label="Jump to an item">
+${pieces.map(p => `    <a href="#${p.id}">${esc(longDate(p.date).replace(/^\w+, /, ''))} ${p.due ? 'assignment' : 'event'}</a>`).join('\n')}
+  </nav>
+${sections}
+  <footer class="note">Generated by <code>scripts/build-canvas-events.js</code> from <code>scripts/lib/topic-content/${esc(m.unitKey)}.js</code> and the class schedule. Do not hand-edit.</footer>
+</div>
+${copyScript('The name', 'The HTML')}
+</body>
+</html>
+`;
+}
+
 // ── What must never reach a student through these documents ──────────────────
 //
 // Both failures are silent: the file builds, the table renders, and the damage
@@ -1388,8 +1526,8 @@ function audit(rel, text, unit) {
   // on the day the calendar is published, which is before the film is shown.
   ((unit && unit.topics) || []).forEach(t => {
     (t.withholdTitles || []).forEach(title => {
-      if (text.includes(title)) {
-        problems.push(`"${title}" appears in ${rel}. ${plain(t.topic)} withholds it on purpose: `
+      if (text.toLowerCase().includes(title.toLowerCase())) {
+        problems.push(`"${title}" appears in ${rel}. ${plain(t.topic || `Topic ${t.n}`)} withholds it on purpose: `
           + 'a student who knows the title looks it up and arrives already holding the conclusion.');
       }
     });
@@ -1464,6 +1602,11 @@ files.forEach(file => {
     emit(path.join('docs', 'canvas', `${unit.meta.unitKey}-assignments.html`), renderAssignmentsHtml(unit), unit);
     emit(path.join('teacher', 'data', `${unit.meta.unitKey}-canvas-kit.js`), renderCanvasKit(unit), unit);
   }
+});
+
+fs.readdirSync(NATIVE_DIR).filter(f => f.endsWith('.js')).sort().forEach(file => {
+  const unit = require(path.join(NATIVE_DIR, file));
+  emit(path.join('docs', 'canvas', `${unit.meta.unitKey}-spring-canvas.html`), renderNativeCanvas(unit), unit);
 });
 
 // Refused before anything is compared or written. These documents are not fit to

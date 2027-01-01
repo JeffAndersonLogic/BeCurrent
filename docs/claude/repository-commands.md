@@ -32,7 +32,7 @@ section is here. -->
   what `validate.js` runs. Never hand-edit between the sentinels. See "Three gather
   surfaces, one grammar" in `docs/CANVAS-CAPTURE.md`.
 - `node scripts/build-topics.js` (`npm run build:topics`), build the topic-layout
-  pages. LIVE: every unit in `scripts/lib/topic-content/` (News Literacy) at its own
+  pages. LIVE: every unit in `scripts/lib/topic-content/` (News Literacy, Social Media) at its own
   address, `<unitKey>/index.html` and `<unitKey>/topic-NN.html`. PREVIEW, into
   `preview/`: one topic page for every topic in a unit content file that carries a
   `modules` map, plus preview hubs for AI and Iran. `--check` fails on drift or on a

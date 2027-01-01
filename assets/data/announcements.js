@@ -1715,7 +1715,7 @@ window.BECURRENT_ANNOUNCEMENTS = {
     },
     {
       "date": "2027-01-05",
-      "topic": "Welcome to Current Events | How to Read the News",
+      "topic": "Welcome to Current Events",
       "unit": "News Literacy",
       "subtitle": "What this class is, and the five questions it runs on",
       "learningTargets": [
