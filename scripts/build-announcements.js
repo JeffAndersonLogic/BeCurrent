@@ -32,6 +32,7 @@ const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'assets', 'data', 'announcements.js');
 const SCHEDULE = path.join(ROOT, 'assets', 'data', 'announcements-schedule.js');
 const UNIT_DIR = path.join(ROOT, 'scripts', 'lib', 'unit-content');
+const NATIVE_DIR = path.join(ROOT, 'scripts', 'lib', 'topic-content');
 const WEEK_DIR = path.join(ROOT, 'scripts', 'lib', 'week-content');
 const CHECK = process.argv.includes('--check');
 
@@ -159,6 +160,28 @@ function buildIndex() {
 }
 
 /* ---------------------------------------------------------
+   Units written natively for the topic layout (scripts/lib/topic-content/). A day
+   already names its page in `href`, so the page is the key: no second code to keep
+   in step, and the redesigned Social Media can share the SM code with the fall's.
+   --------------------------------------------------------- */
+function buildPageIndex() {
+  const index = new Map();
+  if (!fs.existsSync(NATIVE_DIR)) return index;
+  fs.readdirSync(NATIVE_DIR).filter(f => f.endsWith('.js')).sort().forEach(file => {
+    const unit = require(path.join(NATIVE_DIR, file));
+    (unit.topics || []).forEach(t => index.set(`${unit.meta.unitKey}/${t.page}`, {
+      kind: 'topic',
+      group: plain(unit.meta.unit),
+      title: plain(t.title),
+      subtitle: plain(t.subtitle),
+      learningTargets: (t.learningTargets || []).map(e => ({ text: plain(e.target), label: plain(e.skill) })),
+      successCriteria: (t.successCriteria || []).map(e => ({ text: plain(e.criteria), label: plain(e.skill) }))
+    }));
+  });
+  return index;
+}
+
+/* ---------------------------------------------------------
    Anything written in the schedule wins over the generated text, so a
    target too long to project can be said shorter on screen without
    touching what the students are actually assessed against.
@@ -188,7 +211,7 @@ function buildDays(schedule, index) {
 
     const codeRaw = has(entry.topic) ? entry.topic.trim().toUpperCase()
       : (has(entry.week) ? 'W' + entry.week.trim().padStart(2, '0') : '');
-    const source = codeRaw ? index.get(codeRaw) : null;
+    const source = codeRaw ? index.get(codeRaw) : (has(entry.href) ? pages.get(entry.href.trim()) : null);
 
     if (codeRaw && !source) {
       warnings.push(`${entry.date} points at "${codeRaw}", which is not a topic or a week. `
@@ -289,6 +312,7 @@ if (!schedule) {
 }
 
 const index = buildIndex();
+const pages = buildPageIndex();
 const payload = {
   settings: schedule.settings || {},
   days: buildDays(schedule, index),

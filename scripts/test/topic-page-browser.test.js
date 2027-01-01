@@ -201,41 +201,83 @@ const PAGE = '/preview/ai/topic-03.html';
     await page.goto(root + '/preview/ai/index.html');
     assert.strictEqual(await page.locator('a[href="topic-03.html"]').count(), 1, 'the AI hub links the converted topic');
 
-    // 6b. News Literacy, the first unit written natively: answer everything, gather,
-    // parse. New keys, no MagicSchool block, Watch and Trace It Back dimmed.
-    const nl = require('../lib/topic-content/news-literacy').topics[0];
-    await page.setViewportSize({ width: 1280, height: 900 });
-    await page.goto(root + '/news-literacy/topic-01.html');
-    assert.strictEqual(await page.getAttribute('body', 'data-prefix'), 'bcv2-news-literacy-t01-');
-    assert.strictEqual(await page.locator('[data-ms-build]').count(), 0, 'no MagicSchool block without a bot');
-    assert.strictEqual(await page.locator('.bt-mod.bt-off').count(), 2, 'Watch and Trace It Back are dimmed');
-    await page.click('[data-open="mod-source"]');
-    assert.match(await page.textContent('#mod-source'), /constructed teaching examples, not real articles/, 'the constructed write-ups say so');
-    await page.click('[data-close="mod-source"]');
-    for (let q = 1; q <= nl.questions.length; q++) {
-      const panel = await page.evaluate(n => document.getElementById('nl-q' + n).closest('[data-module-panel]').id, q);
-      await page.click(`[data-open="${panel}"]`);
-      await page.fill('#nl-q' + q, `News Literacy answer ${q}.`);
-      await page.click(`[data-close="${panel}"]`);
+    // 6b. The units written natively. Every Social Media topic with Canvas work:
+    // answer everything, gather, parse, in the order the student met it.
+    const visit = async (path, run) => {
+      const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+      const p = await ctx.newPage();
+      p.on('pageerror', e => errors.push(`${path}: ` + e.message));
+      p.setDefaultTimeout(8000);
+      await p.addInitScript(() => {
+        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+          write: async items => { window.__copied = await (await items[0].getType('text/plain')).text(); },
+          writeText: async () => {}
+        } });
+      });
+      await p.goto(root + path);
+      await run(p);
+      // Phone width: the page, then every module window.
+      await p.setViewportSize({ width: 400, height: 850 });
+      assert(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `${path} fits 400px`);
+      for (const id of await p.$$eval('[data-open]', bs => bs.map(b => b.dataset.open))) {
+        await p.click(`[data-open="${id}"]`);
+        assert(await p.evaluate(x => { const d = document.querySelector(`#${x} .bt-dialog`); return d.scrollWidth <= d.clientWidth + 1; }, id), `${path} ${id} fits 400px`);
+        await p.keyboard.press('Escape');
+      }
+      await ctx.close();
+    };
+    const sm = require('../lib/topic-content/social-media');
+    const smOrder = { 2: '1 2 3 4 5 sort 6', 3: '1 2 3 4 sort 5 6', 4: '1 2 3 4 sort 5 6', 5: '1 2 3 4 5 6', 6: 'sort 1 2 3 4 5 6' };
+    for (const t of sm.topics.filter(x => x.submit !== false)) {
+      await visit(`/social-media/${t.page}`, async p => {
+        const where = `Social Media ${t.n}`;
+        for (let q = 1; q <= t.questions.length; q++) {
+          const id = `sm27-t${t.n}-q${q}`;
+          const panel = await p.evaluate(x => document.getElementById(x).closest('[data-module-panel]').id, id);
+          await p.click(`[data-open="${panel}"]`);
+          await p.fill('#' + id, `Answer ${q}.`);
+          await p.click(`[data-close="${panel}"]`);
+        }
+        if (t.sort) {
+          await p.click('[data-open="mod-call"]');
+          for (let k = 0; k < t.sort.items.length; k++) await p.selectOption('#sort-' + (k + 1), t.sort.items[k][1]);
+          await p.click('#check-sort');
+          assert((await p.textContent('#sort-status')).startsWith(`${t.sort.items.length} of ${t.sort.items.length} correct`), `${where}: the sort scores`);
+          await p.click('[data-close="mod-call"]');
+        }
+        await p.click('[data-open="mod-checkpoint"]');
+        await p.click('[data-conf="3"]');
+        await p.click('[data-close="mod-checkpoint"]');
+        // Reload first: what Gather files has to be what the browser really kept.
+        await p.reload();
+        await p.click('#gather-work');
+        await p.waitForFunction(() => typeof window.__copied === 'string');
+        const got = CORE.parseSubmission(await p.inputValue('#copy-preview'), 'test_student_text.txt');
+        assert.deepStrictEqual(got.exceptions, [], `${where}: no exceptions: ` + JSON.stringify(got.exceptions));
+        assert.deepStrictEqual(got.responses.map(r => r.slotId),
+          smOrder[t.n].split(' ').map(x => (x === 'sort' ? `sm27-t${t.n}-sort` : `sm27-t${t.n}-q${x}`)), `${where}: records in module order`);
+        assert.strictEqual(got.responses[got.responses.length - 1].confidence, '3', `${where}: confidence reaches the footer`);
+      });
     }
-    await page.click('[data-open="mod-call"]');
-    for (let i = 0; i < nl.sort.items.length; i++) await page.selectOption('#sort-' + (i + 1), nl.sort.items[i][1]);
-    await page.click('#check-sort');
-    assert.match(await page.textContent('#sort-status'), /6 of 6 correct/);
-    await page.click('[data-close="mod-call"]');
-    await page.click('[data-open="mod-checkpoint"]');
-    await page.click('[data-conf="3"]');
-    await page.click('[data-close="mod-checkpoint"]');
-    await page.evaluate(() => { window.__copied = undefined; });
-    await page.click('#gather-work');
-    await page.waitForFunction(() => typeof window.__copied === 'string');
-    const nlParsed = CORE.parseSubmission(await page.inputValue('#copy-preview'), 'test_student_text.txt');
-    assert.deepStrictEqual(nlParsed.exceptions, [], 'News Literacy: no exceptions: ' + JSON.stringify(nlParsed.exceptions));
-    assert.deepStrictEqual(nlParsed.responses.map(r => r.slotId),
-      ['nl-q1', 'nl-q2', 'nl-q3', 'nl-q4', 'nl-q5', 'nl-claim-sort', 'nl-q6', 'nl-q7', 'nl-q8'], 'News Literacy records in module order');
-    assert.strictEqual(nlParsed.responses[8].confidence, '3', 'News Literacy confidence reaches the footer');
-    await page.setViewportSize({ width: 400, height: 850 });
-    assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'News Literacy fits 400px');
+    // The watch-only days: no Gather, no progress line, no answer box, and the
+    // concept cards still open for the projector.
+    const nlUnit = require('../lib/topic-content/news-literacy');
+    for (const [u, t] of [nlUnit, sm].flatMap(u => u.topics.filter(x => x.submit === false).map(t => [u, t]))) {
+      await visit(`/${u.meta.unitKey}/${t.page}`, async p => {
+        const where = `${u.meta.unitKey} ${t.n}`;
+        assert.strictEqual(await p.locator('#gather-work, [data-work-progress], [data-capture="text"], a[href="#save-work"]').count(), 0, `${where}: nothing to file`);
+        await p.click('[data-card="0"]');
+        assert(await p.locator('#proj.show').count() === 1, `${where}: a concept card opens`);
+        await p.click('#proj-next');
+        assert.match(await p.textContent('#proj-count'), /^Card 2 of/, `${where}: the projector steps`);
+        await p.keyboard.press('Escape');
+      });
+    }
+    await page.goto(root + '/news-literacy/topic-01.html');
+    assert.match(await page.textContent('#mod-source'), /constructed teaching examples, not real articles/, 'the constructed write-ups say so');
+    await page.goto(root + '/social-media/index.html');
+    assert.strictEqual(await page.locator('.bh-topic').count(), sm.topics.length, 'the Social Media hub lists every topic');
+    assert.strictEqual(await page.locator('.bh-path li').count(), 8, 'two film days, five more, and the exam on the path');
     await page.goto(root + '/news-literacy/index.html');
     assert.strictEqual(await page.locator('.bh-topic a[href="topic-01.html"]').count(), 1, 'the News Literacy hub links its topic');
     assert.strictEqual(await page.locator('.bt-quick a[href="topic-01.html"]').count(), 1, 'and its Start button opens Topic 1');

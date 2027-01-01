@@ -12,7 +12,7 @@ const assert = require('assert');
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { MODULES, resolveTopic, renderTopicPage } = require('../lib/topic-page');
+const { MODULES, resolveTopic, renderTopicPage, daysOf } = require('../lib/topic-page');
 const { eraOf } = require('../lib/unit-hub-page');
 
 const ROOT = path.resolve(__dirname, '../..');
@@ -61,6 +61,16 @@ units.forEach(unit => unit.topics.filter(t => t.modules).forEach(topic => {
   // The page reads the prefix the content file names.
   ok(html.includes(`data-prefix="${topic.capture.prefix}"`), `${where}: page does not carry capture.prefix`);
 
+  // A watch-only topic has no way to file, so it must not look as if it does; every
+  // other topic must have its Gather button.
+  ok(html.includes('id="gather-work"') === (topic.submit !== false), `${where}: the Gather button does not match submit`);
+
+  // Local pictures exist at the address the page will ask for.
+  (html.match(/<img src="\.\.\/\.\.\/([^"]+)"/g) || []).forEach(m => {
+    const rel = m.replace(/^<img src="\.\.\/\.\.\//, '').slice(0, -1);
+    ok(fs.existsSync(path.join(ROOT, rel)), `${where}: no picture at ${rel}`);
+  });
+
   // Each of the seven module cards has exactly one delivery mode.
   MODULES.forEach(m => {
     const card = html.match(new RegExp(`<(button|a|div) [^>]*data-module="${m.id}"[^>]*>`));
@@ -73,7 +83,9 @@ units.forEach(unit => unit.topics.filter(t => t.modules).forEach(topic => {
   ok(!/magicschool\.ai|joinCode/i.test(html), `${where}: a MagicSchool link or join code reached the page`);
   ok(!/\bfetch\s*\(|XMLHttpRequest|<form[^>]*action=/i.test(html), `${where}: a capture channel other than Canvas`);
   // No minute counts on a student page.
-  ok(!/\b\d+\s*(?:-\s*)?minutes?\b/i.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), `${where}: a minute count on a student page`);
+  // ("60 Minutes" is a news program, so that title, and web addresses,
+  // are allowed.)
+  ok(!/\b\d+\s*(?:-\s*)?minutes?\b/i.test(html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/\s(?:href|src)="[^"]*"/g, '').replace(/\b60 Minutes\b/g, '')), `${where}: a minute count on a student page`);
 }));
 ok(pages > 0, 'no topic carries a module map yet');
 
@@ -93,6 +105,23 @@ ai.topics.filter(t => t.modules).forEach(t => {
 });
 const ai3 = ai.topics.find(t => t.key === 'ai-t03');
 
+// 3b. The class schedule and the native units agree: every class day of every topic
+// is on the schedule, on that date, pointing at that page, and the schedule points
+// at no native page on a date the topic does not run.
+const sandbox = { window: {} };
+require('vm').runInNewContext(fs.readFileSync(path.join(ROOT, 'assets/data/announcements-schedule.js'), 'utf8'), sandbox);
+const scheduled = Array.from(sandbox.window.BECURRENT_SCHEDULE.days).filter(d => d.href);
+const nativeDir = path.join(ROOT, 'scripts/lib/topic-content');
+const native = fs.readdirSync(nativeDir).filter(f => f.endsWith('.js')).map(f => require(path.join(nativeDir, f)));
+const wanted = native.flatMap(u => u.topics.flatMap(t => daysOf(t).map(d => `${d} ${u.meta.unitKey}/${t.page}`))).sort();
+const onBoard = scheduled.map(d => `${d.date} ${d.href}`).filter(x => native.some(u => x.split(' ')[1].startsWith(u.meta.unitKey + '/'))).sort();
+assert.deepStrictEqual(onBoard, wanted, 'the schedule and the native units disagree about which topic runs on which day'); checks++;
+native.filter(u => u.meta.exam).forEach(u => ok(sandbox.window.BECURRENT_SCHEDULE.assessments.some(a => a.date === u.meta.exam), `${u.meta.unitKey}: the exam date is not on the schedule`));
+
+// 3c. Concept-card pictures. They are written relative to the page (../assets/...).
+native.forEach(u => u.topics.forEach(t => ((t.modules.delivery || {}).cards || []).filter(c => c.image).forEach(c =>
+  ok(fs.existsSync(path.join(ROOT, u.meta.unitKey, c.image.src)), `${u.meta.unitKey} ${t.n}: no picture at ${c.image.src}`))));
+
 // 4. The renderer refuses what would lose work or leak a link.
 const clone = o => JSON.parse(JSON.stringify(o));
 const throwsOn = (mutate, re, msg) => {
@@ -103,6 +132,7 @@ throwsOn(t => { t.modules.read.questions = [1]; }, /question 2 is on no module/,
 throwsOn(t => { t.modules.watch.questions = [6, 1]; }, /placed in both/, 'a question in two modules must fail the build');
 throwsOn(t => { t.modules.read.questions = [1, 2, 99]; }, /does not exist/, 'a question that does not exist must fail the build');
 throwsOn(t => { t.modules.call.magicSchool.steps.push('Join at https://example.org/room'); }, /link or join code/, 'a MagicSchool link must fail the build');
+throwsOn(t => { t.submit = false; }, /questions a student would lose/, 'a watch-only topic with questions must fail the build');
 throwsOn(t => { t.modules.essay = { title: 'x' }; }, /not one of the seven/, 'an eighth module id must fail the build');
 
 // 5. The timeline only uses dates the content already has.

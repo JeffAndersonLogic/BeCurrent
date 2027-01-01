@@ -15,7 +15,7 @@
  * given an invented date. "Current anchor" topics sit at the present.
  */
 
-const { MODULES } = require('./topic-page');
+const { MODULES, daysOf } = require('./topic-page');
 
 const E = s => String(s == null ? '' : s).replace(/[&<>"']/g, c =>
   ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -56,12 +56,21 @@ function timeline(unit, now) {
 }
 
 // The path as tear-off calendar leaves: month across the top, the day large.
-function leaf(t) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(t.date || ''))) return `<li><span class="bh-mon">Topic</span><b>${E(t.n)}</b><span class="bh-wd">Undated</span></li>`;
-  const [y, m, d] = t.date.split('-').map(Number);
+// A topic that runs two days gets two leaves.
+const leaves = t => (daysOf(t).length ? daysOf(t) : ['']).map(d => leaf(t, d)).join('');
+function leaf(t, date) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(String(date || ''))) return `<li><span class="bh-mon">Topic</span><b>${E(t.n)}</b><span class="bh-wd">Undated</span></li>`;
+  const [y, m, d] = date.split('-').map(Number);
   const at = new Date(Date.UTC(y, m - 1, d, 12));
   const f = o => at.toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, o));
   return `<li><span class="bh-mon">${E(f({ month: 'short' }))}</span><b>${d}</b><span class="bh-wd">${E(f({ weekday: 'short' }))} · Topic ${E(t.n)}</span></li>`;
+}
+
+// The unit exam closes the path. It is a date, never a link: no exam is on this site.
+function examLeaf(date) {
+  const [y, m, d] = date.split('-').map(Number);
+  const f = o => new Date(Date.UTC(y, m - 1, d, 12)).toLocaleDateString('en-US', Object.assign({ timeZone: 'UTC' }, o));
+  return `<li><span class="bh-mon">${E(f({ month: 'short' }))}</span><b>${d}</b><span class="bh-wd">${E(f({ weekday: 'short' }))} · Exam</span></li>`;
 }
 
 // A dark banner that opens a section, as on the topic pages.
@@ -82,7 +91,9 @@ function renderUnitHub(unit, opts) {
   const up = '../'.repeat(o.depth);
   const meta = unit.meta;
   const topics = unit.topics;
-  const dates = topics.map(t => t.date).filter(Boolean).sort();
+  const dates = topics.flatMap(daysOf).sort();
+  // Undated topics still count as the one day each of them is.
+  const classDays = topics.reduce((n, t) => n + Math.max(1, daysOf(t).length), 0);
   // Never the clock: a generated page that reads today's date stops matching its
   // source on January 1, and the failing check then blocks every other change,
   // the daily news refresh included (2027-01-01).
@@ -94,7 +105,7 @@ function renderUnitHub(unit, opts) {
   const strip = t => t.modules
     ? `<ul class="bh-strip" aria-label="Modules">${MODULES.map(m => `<li class="${t.modules[m.id] ? '' : 'bh-off'}" title="${E(m.name)}${t.modules[m.id] ? '' : ': not used'}"><span aria-hidden="true">${m.num}</span><span class="bt-sr">${m.num} ${E(m.name)}${t.modules[m.id] ? '' : ', not used'}</span></li>`).join('')}</ul>` : '';
   const used = t => t.modules ? MODULES.filter(m => t.modules[m.id]).length : 0;
-  const card = t => `<article class="bh-topic"><span class="bh-numeral" aria-hidden="true">${String(t.n).padStart(2, '0')}</span><span class="bt-label">Topic ${E(t.n)}${t.date ? ' · ' + E(shortDate(t.date)) : ''}</span><h3>${E(t.title)}</h3>${t.question ? `<p class="bh-q">${E(t.question)}</p>` : t.subtitle ? `<p class="bh-q">${E(t.subtitle)}</p>` : ''}${strip(t)}${t.modules ? `<p class="bh-count">${used(t)} of 7 modules today</p>` : ''}<a class="bh-go" href="${E(hrefFor(t))}">Open Topic ${E(t.n)}<span class="bt-sr">: ${E(t.title)}</span> →</a></article>`;
+  const card = t => `<article class="bh-topic"><span class="bh-numeral" aria-hidden="true">${String(t.n).padStart(2, '0')}</span><span class="bt-label">Topic ${E(t.n)}${daysOf(t).length ? ' · ' + E(daysOf(t).map(shortDate).join(' and ')) : ''}</span><h3>${E(t.title)}</h3>${t.question ? `<p class="bh-q">${E(t.question)}</p>` : t.subtitle ? `<p class="bh-q">${E(t.subtitle)}</p>` : ''}${strip(t)}${t.modules ? `<p class="bh-count">${used(t)} of 7 modules${t.submit === false ? ' · nothing to turn in' : ' today'}</p>` : ''}<a class="bh-go" href="${E(hrefFor(t))}">Open Topic ${E(t.n)}<span class="bt-sr">: ${E(t.title)}</span> →</a></article>`;
   const side = [
     ['Topics', String(topics.length)],
     dates.length ? (dates[0] === dates[dates.length - 1] ? ['Date', shortDate(dates[0])]
@@ -124,9 +135,9 @@ ${meta.terminalQuestion ? `<blockquote class="bt-tq"><span class="bt-label">The 
 <dl class="bh-side">${side.map(([k, v]) => `<div><dt>${E(k)}</dt><dd>${E(v)}</dd></div>`).join('')}</dl>
 <div class="bt-quick">${quick}</div>
 </div></div></section>
-<section class="bt-band" aria-labelledby="path-title"><div class="bt-wrap">${banner('The path', 'path-title', `${topics.length} class day${topics.length === 1 ? '' : 's'}`, meta.overview || '')}<ol class="bh-path">${topics.map(leaf).join('')}</ol></div></section>
+<section class="bt-band" aria-labelledby="path-title"><div class="bt-wrap">${banner('The path', 'path-title', `${classDays} class day${classDays === 1 ? '' : 's'}`, meta.overview || '')}<ol class="bh-path">${topics.map(leaves).join('')}${meta.exam ? examLeaf(meta.exam) : ''}</ol></div></section>
 ${tl}
-<section class="bt-band" id="topics" aria-labelledby="topics-title"><div class="bt-wrap">${banner('The topics', 'topics-title', 'Every topic', 'One topic is one class day. Each opens on its own page with the same seven modules; the strip shows which ones that day uses.')}<div class="bh-topics">${topics.map(card).join('')}</div></div></section>
+<section class="bt-band" id="topics" aria-labelledby="topics-title"><div class="bt-wrap">${banner('The topics', 'topics-title', 'Every topic', `${classDays === topics.length ? 'One topic is one class day.' : 'Most topics are one class day.'} Each opens on its own page with the same seven modules; the strip shows which ones it uses.`)}<div class="bh-topics">${topics.map(card).join('')}</div></div></section>
 ${o.toolbox.length ? `<section class="bt-band" id="tools" aria-labelledby="tools-title"><div class="bt-wrap">${banner('Toolbox', 'tools-title', 'When you need it', '')}<div class="bh-toolbox">${o.toolbox.map(x => `<a href="${E(x.href)}"><b>${E(x.title)}</b><span>${E(x.note)}</span></a>`).join('')}</div></div></section>` : ''}
 </main>
 <footer class="bt-foot"><div class="bt-wrap"><img src="${up}assets/images/brand/becurrent-wordmark.svg" alt="BeCurrent" width="1786" height="266"><p>${E(meta.unit)}</p>${meta.reviewed ? `<p class="bt-meta">Sources reviewed ${E(meta.reviewed)}</p>` : ''}</div></footer>

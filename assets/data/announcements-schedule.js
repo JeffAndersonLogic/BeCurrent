@@ -1010,31 +1010,164 @@ window.BECURRENT_SCHEDULE={
       "homework": "No final project."
     },
     {
-      "date": "2027-01-06",
-      "topicTitle": "News Literacy | How to Read the News",
-      "homeAnnouncement": "Work through the modules in order, then Gather All My Work and submit in Canvas.",
+      "date": "2027-01-05",
+      "topicTitle": "Welcome to Current Events | How to Read the News",
+      "homeAnnouncement": "First day. Nothing to turn in.",
       "showLead": true,
       "href": "news-literacy/topic-01.html",
-      "note": "Spring semester, first class. The five questions you will ask about every story this year.",
+      "note": "Spring semester, first class. What this class is, and five questions to ask about every story.",
       "doNow": "Think of the last news story you saw. Where did you see it, and who reported it?",
       "agenda": [
-        "Open News Literacy, Topic 1: How to Read the News.",
-        "Work through the modules in order: The Read, Content Delivery, Source Lab, Make the Call, Checkpoint.",
+        "Welcome: what this class is and how a class day runs.",
+        "The five questions to ask about any news story.",
+        "Same facts, two stories: we take two write-ups apart together.",
+        "Practice sort: fact, claim or opinion?",
+        "After lunch: CNN 10, then a first look at The Desk. Nothing to file today."
+      ],
+      "homework": "None."
+    },
+    {
+      "date": "2027-01-07",
+      "topicTitle": "The Year in Review",
+      "homeAnnouncement": "We watch a look back at 2026. Nothing to turn in.",
+      "showLead": false,
+      "href": "news-literacy/topic-02.html",
+      "note": "A look back at 2026 from CBS News. Who decides what a year was about?",
+      "doNow": "Guess: what will the program treat as the biggest story of 2026?",
+      "agenda": [
+        "A short read: a year in review is a choice.",
+        "Watch together: CBS News, Year in Review.",
+        "After lunch: CNN 10."
+      ],
+      "homework": "None."
+    },
+    {
+      "href": "social-media/topic-01.html",
+      "showLead": false,
+      "date": "2027-01-11",
+      "topicTitle": "Social Media 1 | Somebody Made a Film About This",
+      "homeAnnouncement": "Film, day one. Nothing to turn in.",
+      "note": "Our next unit opens with a film. Day one of two. Your job is to take it apart, not to agree with it.",
+      "doNow": "Who do you think should decide how much time an app can take from you?",
+      "agenda": [
+        "How to watch this: three jobs.",
+        "The film, first half.",
+        "After lunch: CNN 10."
+      ],
+      "homework": "None."
+    },
+    {
+      "href": "social-media/topic-01.html",
+      "showLead": false,
+      "date": "2027-01-13",
+      "topicTitle": "Social Media 1 | Somebody Made a Film About This, day two",
+      "homeAnnouncement": "Film, day two. Nothing to turn in.",
+      "note": "We finish the film, then ask what it proved and what it only suggested.",
+      "doNow": "What is one thing from the first half that stuck with you?",
+      "agenda": [
+        "The film, second half.",
+        "Proved, or only suggested? Pick one claim to check.",
+        "After lunch: CNN 10."
+      ],
+      "homework": "None."
+    },
+    {
+      "href": "social-media/topic-02.html",
+      "showLead": true,
+      "date": "2027-01-15",
+      "topicTitle": "Social Media 2 | Where the Money Comes From",
+      "homeAnnouncement": "Work through the modules in order, then Gather All My Work and submit in Canvas.",
+      "note": "If the app is free, who is paying, and what are they buying?",
+      "doNow": "List the free apps you have opened today.",
+      "agenda": [
+        "The Read and the clip: Modules 01 and 02.",
+        "Concept cards: Follow the Money.",
+        "Source Lab and the chain: Modules 04 and 05.",
         "Gather All My Work and paste it into today’s Canvas assignment.",
+        "After lunch: CNN 10 and The Desk. File The Lead and Your Pick in your News Log."
+      ],
+      "homework": "Finish and submit Social Media 2 in Canvas."
+    },
+    {
+      "href": "social-media/topic-03.html",
+      "showLead": true,
+      "date": "2027-01-20",
+      "topicTitle": "Social Media 3 | Inside the Algorithm Box",
+      "homeAnnouncement": "Work through the modules in order, then Gather All My Work and submit in Canvas.",
+      "note": "Why do two people who open the same app at the same second see different things?",
+      "doNow": "What was the last thing an app showed you that felt a little too accurate?",
+      "agenda": [
+        "The Read and the clip: Modules 01 and 02.",
+        "Concept cards: Open the Box.",
+        "Source Lab, then pick the number: Modules 04 to 06.",
+        "Gather All My Work and paste it into today’s Canvas assignment.",
+        "After lunch: CNN 10 and The Desk. File The Lead and Your Pick in your News Log."
+      ],
+      "homework": "Finish and submit Social Media 3 in Canvas."
+    },
+    {
+      "href": "social-media/topic-04.html",
+      "showLead": true,
+      "date": "2027-01-22",
+      "topicTitle": "Social Media 4 | The Impact and the Digital Footprint",
+      "homeAnnouncement": "Work through the modules in order, then Gather All My Work and submit in Canvas.",
+      "note": "What does social media do to people, and what does it keep?",
+      "doNow": "Name one good thing and one bad thing social media has done for somebody you know. No names.",
+      "agenda": [
+        "The Read and two short clips: Modules 01 and 02.",
+        "Concept cards: Read a Disagreement.",
+        "Source Lab, then Can You Take It Back?: Modules 04 and 06.",
+        "Gather All My Work and paste it into today’s Canvas assignment.",
+        "After lunch: CNN 10 and The Desk. File The Lead and Your Pick in your News Log."
+      ],
+      "homework": "Finish and submit Social Media 4 in Canvas."
+    },
+    {
+      "href": "social-media/topic-05.html",
+      "showLead": true,
+      "date": "2027-01-26",
+      "topicTitle": "Social Media 5 | Who Gets to Decide?",
+      "homeAnnouncement": "Work through the modules in order, then Gather All My Work and submit in Canvas.",
+      "note": "Indiana’s new social media law is in effect and in court. Who should make the rules?",
+      "doNow": "You, your parents, the company, or the government? Pick one before we start.",
+      "agenda": [
+        "The Read and the clip: Modules 01 and 02.",
+        "Concept cards: Four Answers and a Courtroom.",
+        "Source Lab, then argue the other side: Modules 04 to 06.",
+        "Gather All My Work and paste it into today’s Canvas assignment.",
+        "After lunch: CNN 10 and The Desk. File The Lead and Your Pick in your News Log."
+      ],
+      "homework": "Finish and submit Social Media 5 in Canvas."
+    },
+    {
+      "href": "social-media/topic-06.html",
+      "showLead": true,
+      "date": "2027-01-28",
+      "topicTitle": "Social Media 6 | Study Guide",
+      "homeAnnouncement": "Build your study guide, then Gather All My Work and submit in Canvas. Exam Monday, February 1.",
+      "note": "Build your own review before Monday’s exam.",
+      "doNow": "Which topic in this unit could you explain best? Which one would be hardest?",
+      "agenda": [
+        "The unit in one story, and every key term: Module 01.",
+        "Self-check: which topic is it?",
+        "Write your study guide, one box for each topic.",
+        "Gather All My Work and paste it into today’s Canvas assignment.",
+        "After lunch: CNN 10 and The Desk. File The Lead and Your Pick in your News Log."
+      ],
+      "homework": "Study for the Social Media Unit Exam on Monday, February 1."
+    },
+    {
+      "date": "2027-02-01",
+      "topicTitle": "Social Media Unit Exam",
+      "homeAnnouncement": "Social Media Unit Exam today.",
+      "showLead": true,
+      "note": "The unit exam is in Canvas. Follow your teacher’s directions.",
+      "agenda": [
+        "Social Media Unit Exam in Canvas.",
+        "Check that your exam is submitted before you leave.",
         "After lunch: CNN 10 and The Desk."
       ],
-      "learningTargets": [
-        "I can identify who produced a news story and what they stand to gain from it.",
-        "I can separate a verifiable fact from a claim and from an opinion.",
-        "I can explain how two outlets reporting the same facts can leave different impressions.",
-        "I can check a surprising claim against a second independent source."
-      ],
-      "successCriteria": [
-        "I can name the outlet, the reporter, and the date on any story I read.",
-        "I can rewrite a headline two ways, both accurate, that push a reader in opposite directions.",
-        "I can describe the lateral reading steps I took, not just the conclusion I reached."
-      ],
-      "homework": "Finish and submit How to Read the News in Canvas."
+      "homework": "None."
     }
   ],
   "assessments": [
@@ -1057,6 +1190,11 @@ window.BECURRENT_SCHEDULE={
       "date": "2026-12-16",
       "title": "Final Exam",
       "type": "Final exam"
+    },
+    {
+      "date": "2027-02-01",
+      "title": "Social Media Unit Exam",
+      "type": "Test"
     }
   ],
   "reminders": [
@@ -1074,6 +1212,16 @@ window.BECURRENT_SCHEDULE={
       "title": "Winter break: December 21–25",
       "detail": "Dates shown on Canvas.",
       "until": "2026-12-25"
+    },
+    {
+      "title": "No school: Monday, January 18",
+      "detail": "Martin Luther King Jr. Day.",
+      "until": "2027-01-18"
+    },
+    {
+      "title": "Social Media Unit Exam: Monday, February 1",
+      "detail": "Study guide day is Thursday, January 28.",
+      "until": "2027-02-01"
     }
   ]
 };

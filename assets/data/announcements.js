@@ -1714,24 +1714,22 @@ window.BECURRENT_ANNOUNCEMENTS = {
       ]
     },
     {
-      "date": "2027-01-06",
-      "topic": "News Literacy | How to Read the News",
+      "date": "2027-01-05",
+      "topic": "Welcome to Current Events | How to Read the News",
+      "unit": "News Literacy",
+      "subtitle": "What this class is, and the five questions it runs on",
       "learningTargets": [
         {
           "text": "I can identify who produced a news story and what they stand to gain from it.",
-          "label": ""
+          "label": "Sourcing"
         },
         {
-          "text": "I can separate a verifiable fact from a claim and from an opinion.",
-          "label": ""
+          "text": "I can separate a verifiable fact from a claim and from an opinion in the same paragraph.",
+          "label": "Claim and Evidence"
         },
         {
-          "text": "I can explain how two outlets reporting the same facts can leave different impressions.",
-          "label": ""
-        },
-        {
-          "text": "I can check a surprising claim against a second independent source.",
-          "label": ""
+          "text": "I can explain how two outlets reporting the same facts can leave readers with different impressions.",
+          "label": "Framing"
         }
       ],
       "successCriteria": [
@@ -1740,21 +1738,363 @@ window.BECURRENT_ANNOUNCEMENTS = {
           "label": ""
         },
         {
-          "text": "I can rewrite a headline two ways, both accurate, that push a reader in opposite directions.",
+          "text": "I can point to the word in a headline that is doing the pushing.",
           "label": ""
         },
         {
-          "text": "I can describe the lateral reading steps I took, not just the conclusion I reached.",
+          "text": "I can list the five questions and say what each one is for.",
           "label": ""
         }
       ],
-      "homework": "Finish and submit How to Read the News in Canvas.",
-      "note": "Spring semester, first class. The five questions you will ask about every story this year.",
+      "homework": "None.",
+      "note": "Spring semester, first class. What this class is, and five questions to ask about every story.",
       "doNow": "Think of the last news story you saw. Where did you see it, and who reported it?",
       "agenda": [
-        "Open News Literacy, Topic 1: How to Read the News.",
-        "Work through the modules in order: The Read, Content Delivery, Source Lab, Make the Call, Checkpoint.",
+        "Welcome: what this class is and how a class day runs.",
+        "The five questions to ask about any news story.",
+        "Same facts, two stories: we take two write-ups apart together.",
+        "Practice sort: fact, claim or opinion?",
+        "After lunch: CNN 10, then a first look at The Desk. Nothing to file today."
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "topic": "The Year in Review",
+      "unit": "News Literacy",
+      "subtitle": "What one news network decided 2026 was about",
+      "learningTargets": [
+        {
+          "text": "I can explain why a year in review is a set of choices, not a complete record.",
+          "label": "Framing"
+        },
+        {
+          "text": "I can say who made the program I watched and who it was made for.",
+          "label": "Sourcing"
+        }
+      ],
+      "successCriteria": [
+        {
+          "text": "I can name two stories the program chose and say why each one might have made the cut.",
+          "label": ""
+        },
+        {
+          "text": "I can name one story from 2026 that I would have added.",
+          "label": ""
+        }
+      ],
+      "homework": "None.",
+      "note": "A look back at 2026 from CBS News. Who decides what a year was about?",
+      "doNow": "Guess: what will the program treat as the biggest story of 2026?",
+      "agenda": [
+        "A short read: a year in review is a choice.",
+        "Watch together: CBS News, Year in Review.",
+        "After lunch: CNN 10."
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "topic": "Social Media 1 | Somebody Made a Film About This",
+      "unit": "Social Media",
+      "subtitle": "Your job is not to agree with it",
+      "learningTargets": [
+        {
+          "text": "I can identify who made this film, who speaks in it, and what each of them has to gain.",
+          "label": "Sourcing"
+        },
+        {
+          "text": "I can name a persuasion technique the film uses and explain how it works on a viewer.",
+          "label": "Persuasion"
+        },
+        {
+          "text": "I can separate what the film proves from what it only suggests.",
+          "label": "Cause and Effect"
+        }
+      ],
+      "successCriteria": [
+        {
+          "text": "I can point to one thing in the film that tells me what it wants me to believe.",
+          "label": ""
+        },
+        {
+          "text": "I can name one specific scene and the technique it uses on me.",
+          "label": ""
+        },
+        {
+          "text": "I can state one claim the film makes that I would want to check.",
+          "label": ""
+        }
+      ],
+      "homework": "None.",
+      "note": "Our next unit opens with a film. Day one of two. Your job is to take it apart, not to agree with it.",
+      "doNow": "Who do you think should decide how much time an app can take from you?",
+      "agenda": [
+        "How to watch this: three jobs.",
+        "The film, first half.",
+        "After lunch: CNN 10."
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "topic": "Social Media 1 | Somebody Made a Film About This, day two",
+      "unit": "Social Media",
+      "subtitle": "Your job is not to agree with it",
+      "learningTargets": [
+        {
+          "text": "I can identify who made this film, who speaks in it, and what each of them has to gain.",
+          "label": "Sourcing"
+        },
+        {
+          "text": "I can name a persuasion technique the film uses and explain how it works on a viewer.",
+          "label": "Persuasion"
+        },
+        {
+          "text": "I can separate what the film proves from what it only suggests.",
+          "label": "Cause and Effect"
+        }
+      ],
+      "successCriteria": [
+        {
+          "text": "I can point to one thing in the film that tells me what it wants me to believe.",
+          "label": ""
+        },
+        {
+          "text": "I can name one specific scene and the technique it uses on me.",
+          "label": ""
+        },
+        {
+          "text": "I can state one claim the film makes that I would want to check.",
+          "label": ""
+        }
+      ],
+      "homework": "None.",
+      "note": "We finish the film, then ask what it proved and what it only suggested.",
+      "doNow": "What is one thing from the first half that stuck with you?",
+      "agenda": [
+        "The film, second half.",
+        "Proved, or only suggested? Pick one claim to check.",
+        "After lunch: CNN 10."
+      ]
+    },
+    {
+      "date": "2027-01-15",
+      "topic": "Social Media 2 | Where the Money Comes From",
+      "unit": "Social Media",
+      "subtitle": "Follow the money backward, one step at a time",
+      "learningTargets": [
+        {
+          "text": "I can trace the chain that connects me opening a free app to a company getting paid.",
+          "label": "Cause and Effect"
+        },
+        {
+          "text": "I can explain what a company gets from me when I pay it no money at all.",
+          "label": "Cause and Effect"
+        },
+        {
+          "text": "I can use a company's own official documents as evidence about that company.",
+          "label": "Sourcing"
+        }
+      ],
+      "successCriteria": [
+        {
+          "text": "I can build a chain with at least four links and no gap I cannot explain.",
+          "label": ""
+        },
+        {
+          "text": "I can name who pays, what they are buying, and what I give.",
+          "label": ""
+        },
+        {
+          "text": "I can quote or describe one thing a company says about its own money.",
+          "label": ""
+        }
+      ],
+      "homework": "Finish and submit Social Media 2 in Canvas.",
+      "note": "If the app is free, who is paying, and what are they buying?",
+      "doNow": "List the free apps you have opened today.",
+      "agenda": [
+        "The Read and the clip: Modules 01 and 02.",
+        "Concept cards: Follow the Money.",
+        "Source Lab and the chain: Modules 04 and 05.",
         "Gather All My Work and paste it into today’s Canvas assignment.",
+        "After lunch: CNN 10 and The Desk. File The Lead and Your Pick in your News Log."
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "topic": "Social Media 3 | Inside the Algorithm Box",
+      "unit": "Social Media",
+      "subtitle": "What the app counts, and what it does with the count",
+      "learningTargets": [
+        {
+          "text": "I can name what an app counts about me when I have not posted, liked, or commented on anything.",
+          "label": "Cause and Effect"
+        },
+        {
+          "text": "I can explain the feedback loop that makes an app better at holding my attention the longer I use it.",
+          "label": "Cause and Effect"
+        },
+        {
+          "text": "I can explain that a ranking system pushes on a number a person chose, and predict what that choice costs.",
+          "label": "Hypotheses"
+        }
+      ],
+      "successCriteria": [
+        {
+          "text": "I can list three signals an app collects without me sending it anything.",
+          "label": ""
+        },
+        {
+          "text": "I can explain why two people see different feeds, using the words \"signal\" and \"ranking\".",
+          "label": ""
+        },
+        {
+          "text": "I can name a number an app could push on, and say what would go wrong with that choice.",
+          "label": ""
+        }
+      ],
+      "homework": "Finish and submit Social Media 3 in Canvas.",
+      "note": "Why do two people who open the same app at the same second see different things?",
+      "doNow": "What was the last thing an app showed you that felt a little too accurate?",
+      "agenda": [
+        "The Read and the clip: Modules 01 and 02.",
+        "Concept cards: Open the Box.",
+        "Source Lab, then pick the number: Modules 04 to 06.",
+        "Gather All My Work and paste it into today’s Canvas assignment.",
+        "After lunch: CNN 10 and The Desk. File The Lead and Your Pick in your News Log."
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "topic": "Social Media 4 | The Impact and the Digital Footprint",
+      "unit": "Social Media",
+      "subtitle": "Evidence about effects, and a record that does not delete",
+      "learningTargets": [
+        {
+          "text": "I can explain the difference between two things happening together and one causing the other.",
+          "label": "Cause and Effect"
+        },
+        {
+          "text": "I can explain why honest researchers disagree about whether social media harms teenagers.",
+          "label": "Corroboration"
+        },
+        {
+          "text": "I can describe what a digital footprint contains, and name parts of it a person cannot delete.",
+          "label": "Generalizing from Evidence"
+        }
+      ],
+      "successCriteria": [
+        {
+          "text": "I can read a claim about social media and say whether the evidence shows a cause or only a pattern.",
+          "label": ""
+        },
+        {
+          "text": "I can compare two sources that seem to disagree, and say what each one actually measured.",
+          "label": ""
+        },
+        {
+          "text": "I can name three places a piece of a footprint sits that its owner cannot delete.",
+          "label": ""
+        }
+      ],
+      "homework": "Finish and submit Social Media 4 in Canvas.",
+      "note": "What does social media do to people, and what does it keep?",
+      "doNow": "Name one good thing and one bad thing social media has done for somebody you know. No names.",
+      "agenda": [
+        "The Read and two short clips: Modules 01 and 02.",
+        "Concept cards: Read a Disagreement.",
+        "Source Lab, then Can You Take It Back?: Modules 04 and 06.",
+        "Gather All My Work and paste it into today’s Canvas assignment.",
+        "After lunch: CNN 10 and The Desk. File The Lead and Your Pick in your News Log."
+      ]
+    },
+    {
+      "date": "2027-01-26",
+      "topic": "Social Media 5 | Who Gets to Decide?",
+      "unit": "Social Media",
+      "subtitle": "You, your parents, the company, or the government",
+      "learningTargets": [
+        {
+          "text": "I can explain what Indiana's new social media law requires and why it is being challenged in court.",
+          "label": "Civic Structures"
+        },
+        {
+          "text": "I can state the strongest case for a position I do not hold.",
+          "label": "Perspective"
+        },
+        {
+          "text": "I can use an earlier argument about media and young people, and say what is the same and what is different.",
+          "label": "Generalizing from Evidence"
+        }
+      ],
+      "successCriteria": [
+        {
+          "text": "I can name two things the law changes for someone under 16.",
+          "label": ""
+        },
+        {
+          "text": "I can write the other side's argument so well that someone who holds it would say I got it right.",
+          "label": ""
+        },
+        {
+          "text": "I can name evidence that would change my mind.",
+          "label": ""
+        }
+      ],
+      "homework": "Finish and submit Social Media 5 in Canvas.",
+      "note": "Indiana’s new social media law is in effect and in court. Who should make the rules?",
+      "doNow": "You, your parents, the company, or the government? Pick one before we start.",
+      "agenda": [
+        "The Read and the clip: Modules 01 and 02.",
+        "Concept cards: Four Answers and a Courtroom.",
+        "Source Lab, then argue the other side: Modules 04 to 06.",
+        "Gather All My Work and paste it into today’s Canvas assignment.",
+        "After lunch: CNN 10 and The Desk. File The Lead and Your Pick in your News Log."
+      ]
+    },
+    {
+      "date": "2027-01-28",
+      "topic": "Social Media 6 | Study Guide",
+      "unit": "Social Media",
+      "subtitle": "Build your own review before the unit exam on Monday, February 1",
+      "learningTargets": [
+        {
+          "text": "I can explain the whole unit as one connected story, from a free app to a law.",
+          "label": "Explanation"
+        },
+        {
+          "text": "I can find the part I understand least and go back to it before the exam.",
+          "label": "Self-assessment"
+        }
+      ],
+      "successCriteria": [
+        {
+          "text": "I can write one clear answer for each topic without looking, then check it.",
+          "label": ""
+        },
+        {
+          "text": "I can use the key terms correctly in a sentence of my own.",
+          "label": ""
+        }
+      ],
+      "homework": "Study for the Social Media Unit Exam on Monday, February 1.",
+      "note": "Build your own review before Monday’s exam.",
+      "doNow": "Which topic in this unit could you explain best? Which one would be hardest?",
+      "agenda": [
+        "The unit in one story, and every key term: Module 01.",
+        "Self-check: which topic is it?",
+        "Write your study guide, one box for each topic.",
+        "Gather All My Work and paste it into today’s Canvas assignment.",
+        "After lunch: CNN 10 and The Desk. File The Lead and Your Pick in your News Log."
+      ]
+    },
+    {
+      "date": "2027-02-01",
+      "topic": "Social Media Unit Exam",
+      "homework": "None.",
+      "note": "The unit exam is in Canvas. Follow your teacher’s directions.",
+      "agenda": [
+        "Social Media Unit Exam in Canvas.",
+        "Check that your exam is submitted before you leave.",
         "After lunch: CNN 10 and The Desk."
       ]
     }
@@ -1779,6 +2119,11 @@ window.BECURRENT_ANNOUNCEMENTS = {
       "date": "2026-12-16",
       "title": "Final Exam",
       "type": "Final exam"
+    },
+    {
+      "date": "2027-02-01",
+      "title": "Social Media Unit Exam",
+      "type": "Test"
     }
   ],
   "reminders": [
@@ -1796,6 +2141,16 @@ window.BECURRENT_ANNOUNCEMENTS = {
       "title": "Winter break: December 21–25",
       "detail": "Dates shown on Canvas.",
       "until": "2026-12-25"
+    },
+    {
+      "title": "No school: Monday, January 18",
+      "detail": "Martin Luther King Jr. Day.",
+      "until": "2027-01-18"
+    },
+    {
+      "title": "Social Media Unit Exam: Monday, February 1",
+      "detail": "Study guide day is Thursday, January 28.",
+      "until": "2027-02-01"
     }
   ],
   "desk": {

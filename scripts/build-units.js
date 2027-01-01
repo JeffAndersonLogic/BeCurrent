@@ -36,6 +36,10 @@ function slugify(s) {
     .replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 }
 
+const NATIVE_DIR = path.join(ROOT, 'scripts', 'lib', 'topic-content');
+const nativeKeys = new Set(fs.readdirSync(NATIVE_DIR).filter(f => f.endsWith('.js'))
+  .map(f => require(path.join(NATIVE_DIR, f)).meta.unitKey));
+
 const drift = [];
 const wrote = [];
 
@@ -107,8 +111,11 @@ files.forEach(file => {
     return;
   }
 
-  // The unit page is the map of the whole arc and always exists.
-  emit(path.join(dir, 'index.html'), renderUnitPage(unit));
+  // The unit page is the map of the whole arc and always exists. When the unit has
+  // been rebuilt natively for the topic layout (scripts/lib/topic-content/), that
+  // version owns the address and build-topics.js writes it; the Briefs below stay,
+  // because last semester's Canvas assignments link to them.
+  if (!nativeKeys.has(dir)) emit(path.join(dir, 'index.html'), renderUnitPage(unit));
 
   // A Brief only for the topics that carry one. Topic 1 is a slide deck and a paper
   // trace, Topic 2 is a film; generating an empty reading for either would put a

@@ -10,9 +10,10 @@
  * scripts/lib/topic-page.js and scripts/lib/unit-hub-page.js, through
  * scripts/build-topics.js, so it lives here, where no older builder reads it.
  *
- * One class day, the same as the fall's News Literacy day (Jeff, 2026-12-17: "same
- * number of days as last semester"; the fall schedule has one, August 10). Spring
- * starts January 6, 2027 with this unit.
+ * Two class days (Jeff, 2027-01-01): Tuesday, January 5 introduces the course and
+ * does a little source analysis together from the projector; Thursday, January 7 is
+ * a year-in-review broadcast. Neither has Canvas work, so both are `submit: false`.
+ * The eight questions this unit carried until then are in the git history.
  *
  * Carried across from scripts/lib/week-content/week-01.js, the fall's page, which
  * stays where it is until this unit replaces its link. The outlets in the Source
@@ -27,9 +28,10 @@ const topic = {
   n: 1,
   key: 'nl-t01',
   page: 'topic-01.html',
-  date: '2027-01-06',
+  date: '2027-01-05',
+  submit: false,
   title: 'How to Read the News',
-  subtitle: 'The five questions you will ask about every story this year',
+  subtitle: 'What this class is, and the five questions it runs on',
   skill: 'Sourcing, Claim and Evidence, Framing, Corroboration',
   question: 'How do you decide whether a news story has earned your trust?',
 
@@ -47,14 +49,12 @@ const topic = {
   learningTargets: [
     { skill: 'Sourcing', target: 'I can identify who produced a news story and what they stand to gain from it.' },
     { skill: 'Claim and Evidence', target: 'I can separate a verifiable fact from a claim and from an opinion in the same paragraph.' },
-    { skill: 'Framing', target: 'I can explain how two outlets reporting the same facts can leave readers with different impressions.' },
-    { skill: 'Corroboration', target: 'I can check a surprising claim against a second independent source before repeating it.' }
+    { skill: 'Framing', target: 'I can explain how two outlets reporting the same facts can leave readers with different impressions.' }
   ],
   successCriteria: [
     { criteria: 'I can name the outlet, the reporter, and the date on any story I read.' },
-    { criteria: 'I can point to the sentence in a story that would change my mind if it turned out to be false.' },
-    { criteria: 'I can rewrite a headline two ways, both accurate, that push a reader in opposite directions.' },
-    { criteria: 'I can describe the lateral reading steps I took, not just the conclusion I reached.' }
+    { criteria: 'I can point to the word in a headline that is doing the pushing.' },
+    { criteria: 'I can list the five questions and say what each one is for.' }
   ],
 
   // The five questions, one chapter each. Plain text: the renderer escapes it.
@@ -113,31 +113,12 @@ const topic = {
     ]
   },
 
-  questions: [
-    { skill: 'Sourcing',
-      text: 'Pick a news story from this week. Name the outlet, the reporter, and the date, then explain how many layers sat between you and the original event when you first encountered it.',
-      startHere: 'Look for the reporter\'s name and the date near the top. If the story reached you through a post or an app, count each step back to the outlet.' },
-    { skill: 'Claim and Evidence',
-      text: 'From that same story, quote one sentence that is a checkable fact and one that is a claim. Explain what evidence would settle the second one.',
-      startHere: 'A checkable fact usually has a number, a name, a date or a place you could look up.' },
-    { skill: 'Framing',
-      text: 'Write two headlines for that story. Both must be accurate, and they must push a reader in opposite directions. Then say which one you would have written without thinking about it, and why.' },
-    { skill: 'Framing',
-      text: 'Both write-ups contain the same facts and neither states anything false. List every framing choice you can find that differs between them, headline verbs included. Then name which version you found more trustworthy on first read, and try to say honestly why.' },
-    { skill: 'Corroboration',
-      text: 'Run the six lateral reading steps on any story you have seen this week that surprised you. Report what you found at each step, how long the whole thing took, and whether your view of the story changed. If it did not change, say what would have changed it.' },
-    { skill: 'Claim and Evidence',
-      text: 'For the two statements in the sort you found hardest to place, name the test you used and explain what extra information would let you decide.' },
-    { skill: 'Framing',
-      text: 'Should a social platform label a post that is accurate but misleading? Take a position and give your reason. Then write the strongest argument against your position, and say whether it changes your answer.' },
-    { skill: 'Metacognition',
-      text: 'In one connected paragraph of six to ten sentences, answer all three: Which of the five questions do you personally skip when a story confirms what you already think? Why is "twelve sites reported it" weaker evidence than it sounds? Give an example of a true headline that misleads, and explain how it misleads. Name the specific evidence that would change your mind on the second one.' }
-  ],
+  questions: [],
 
   modules: {
     read: {
       title: 'The Five Questions',
-      summary: 'The first three questions, the words that go with them, and a story of your own to try them on.',
+      summary: 'The first three questions, and the words that go with them. You will use these all semester.',
       chapters: [0, 1, 2],
       terms: [
         ['Source', 'Who produced the story: the outlet, the reporter and the date. Not the website or app where you found it.'],
@@ -148,50 +129,54 @@ const topic = {
         ['Corroboration', 'A second, independent source with the same information.'],
         ['Lateral reading', 'Leaving the page to find out about the page: who runs it, who funds it, and who else reports the claim.'],
         ['Primary source', 'The original a story describes: the study, the filing, the transcript, the document itself.']
-      ],
-      questions: [1, 2, 3]
+      ]
     },
-    // No clips yet: Week 01 had none, and a clip is never added without a real link.
     watch: null,
     delivery: {
-      title: 'Where These Habits Came From',
-      summary: 'Five concept cards your teacher projects. Open any card large.',
+      title: 'Welcome to Current Events',
+      summary: 'Six concept cards your teacher projects. What this class is, how a day runs, and why we start with five questions.',
       cards: [
-        { title: 'The verification norm is young',
+        { title: 'What this class is',
           bullets: [
-            'For most of the history of printed news, the point was partisan advocacy, not neutrality.',
-            'Verifying a claim before printing it, and separating news from opinion, hardened into a professional norm largely across the late 1800s and early 1900s.',
-            'It was a response to a specific problem: papers competing on sensation were getting caught out.'
+            'We study what is happening now, and how it got that way.',
+            'The news changes every day. The skill of reading it does not.',
+            'Nobody here is graded on which side they land. You are graded on evidence and reasoning.'
           ] },
-        { title: 'Wire services made facts portable',
+        { title: 'How a class day runs',
           bullets: [
-            'Cooperative wire services sold the same dispatch to papers across the political spectrum.',
-            'A story printable by outlets that disagreed had to strip out the advocacy. Commercial pressure pushed toward plainer prose.',
-            'So "many outlets carry it" has often meant one wire dispatch, widely reprinted.'
+            'Before lunch: the unit. One topic, one page on this site.',
+            'After lunch: CNN 10, then The Desk.',
+            'The front page of this site shows today\'s plan, every class.'
           ] },
-        { title: 'Broadcast made the audience one room',
+        { title: 'The Desk: The Lead and Your Pick',
           bullets: [
-            'Radio and then television compressed the news into a shared national moment, chosen by a small number of editors.',
-            'For a while, most people saw roughly the same stories on the same evening.',
-            'That concentrated framing power. Some of what people remember as trustworthiness was a lack of alternatives.'
+            'The Lead is one story the whole class works with.',
+            'Your Pick is a story you choose. At least one in every two-week News Log is local.',
+            'For each one: what happened, who reported it, and why it matters.'
           ] },
-        { title: 'Then publishing became free',
+        { title: 'How your work gets turned in',
           bullets: [
-            'When distribution cost almost nothing, the bottleneck moved from printing to attention.',
-            'What competes now is the ability to be clicked, which rewards emotional intensity.',
-            'Looking professional became free, so judging a page by its looks stopped working. Lateral reading replaced it.'
+            'You type on this site. Your answers save on the device you are using.',
+            'Gather All My Work puts it all in one block. You paste that block into Canvas and submit.',
+            'This site sends nothing. If it is not in Canvas, it has not been turned in.'
           ] },
-        { title: 'Which is why the five questions',
+        { title: 'Where we are going this spring',
           bullets: [
-            'Each question targets a failure the history produced: layers between you and the event, claims dressed as facts, invisible framing, and echo mistaken for confirmation.',
-            'The fifth question targets you, because people apply scrutiny unevenly, hardest to what they already dislike.',
-            'The goal is not cynicism. It is a reader who can tell good reporting from bad.'
+            'First, a look back at 2026.',
+            'Then Social Media: how the apps make money, what they count, and who should make the rules.',
+            'Then The Machine in the Room: artificial intelligence.'
+          ] },
+        { title: 'Why we start with five questions',
+          bullets: [
+            'Who is telling me this? What is fact, and what is a claim? What did they put first?',
+            'Who else is reporting it? What would I need to know to be wrong?',
+            'The goal is not to trust nothing. It is to tell good reporting from bad.'
           ] }
       ]
     },
     source: {
       title: 'Same Facts, Two Stories',
-      summary: 'Two constructed write-ups of one council vote, then six steps of lateral reading on a story you choose.',
+      summary: 'One council vote, written up two ways. We take it apart together from the projector.',
       chapters: [3],
       examples: {
         note: 'These are constructed teaching examples, not real articles: the town, the outlets and the vote are invented, and the framing is exaggerated so it is easy to see. Every fact in both is the same: the vote was 5 to 2, the budget line is $1.4 million, and construction would start in March.',
@@ -205,31 +190,175 @@ const topic = {
         ]
       },
       steps: {
-        label: 'Lateral reading, six steps',
+        label: 'Take it apart',
         items: [
-          'Open a new tab. Do not evaluate the original page yet, and ignore how professional it looks.',
-          'Search the name of the outlet, plus a word like "funding" or "owner". Who pays for it, and who founded it?',
-          'Search the central claim itself, in your own words, not the outlet\'s. Who else reports it?',
-          'Check whether the other results are independent, or all trace back to the same original report.',
-          'Look for the primary source: the study, the filing, the transcript, the actual document being described.',
-          'Now go back to the original page, and decide what weight it has earned.'
+          'Read both. Decide which one you would have believed first.',
+          'Find the facts that are in both. How many votes? How much money? What month?',
+          'Now find the words that are only in one of them.',
+          'Look at the verbs in the headlines. What does each one want you to feel?',
+          'Look at who or what comes first. What did each writer decide mattered most?'
         ]
       },
-      questions: [4, 5]
+      stages: [
+        { label: 'Then check your list',
+          boxes: [
+            { label: 'The same in both', text: [
+              'The vote: 5 to 2.',
+              'The money: $1.4 million, from the capital reserve.',
+              'The start of construction: March.',
+              'Two members opposed it because of the reserve.'
+            ] },
+            { label: 'Different', red: true, text: [
+              'The verb: "approves" or "drains".',
+              'The project: "road repair" or "costs balloon".',
+              'The council: "voted" or "a divided council moved".',
+              'What March means: work is "scheduled to begin", or residents are "facing construction disruption".',
+              'The two members: "opposed" or "warned".'
+            ] },
+            { label: 'The point', text: 'Neither write-up says anything false. The difference is the choices, and choices are what framing means.' }
+          ] },
+        { label: 'If there is time: try it on a real one',
+          lead: 'Pick a story from today\'s front page of this site, or one you saw this week. This is lateral reading.',
+          boxes: [
+            { label: 'Six steps', text: [
+              'Open a new tab. Do not judge the page yet, and ignore how professional it looks.',
+              'Search the name of the outlet, plus a word like "funding" or "owner". Who pays for it?',
+              'Search the main claim in your own words. Who else reports it?',
+              'Check whether the other results are independent, or all trace back to one report.',
+              'Look for the primary source: the study, the filing, the transcript.',
+              'Go back to the page, and decide what weight it has earned.'
+            ] }
+          ] }
+      ]
     },
     trace: null,
     call: {
       title: 'Fact, Claim or Opinion?',
-      summary: 'Sort six statements from the council story, then take a position in writing.',
-      sort: true,
-      questions: [6, 7]
+      summary: 'Sort six statements from the council story, then check yourself. Practice only.',
+      sort: true
     },
     checkpoint: {
       title: 'Would I Know If I Were Wrong?',
-      summary: 'The fifth question, then one connected paragraph and your confidence.',
-      chapters: [4],
-      confidence: true,
-      questions: [8]
+      kind: 'Closing thought',
+      summary: 'The fifth question. Nothing to write today.',
+      chapters: [4]
+    }
+  }
+};
+
+const review = {
+  n: 2,
+  key: 'nl-t02',
+  page: 'topic-02.html',
+  date: '2027-01-07',
+  submit: false,
+  title: 'The Year in Review',
+  subtitle: 'What one news network decided 2026 was about',
+  skill: 'Framing, Sourcing',
+  question: 'Who decides what a year was about?',
+  reviewed: '2027-01-01',
+
+  capture: {
+    prefix: 'bcv2-news-literacy-t02-',
+    textKey: 'text-{slot}',
+    slot: 'nl-t02-q{n}',
+    heading: 'BeCurrent | News Literacy | Topic 2'
+  },
+
+  learningTargets: [
+    { skill: 'Framing', target: 'I can explain why a year in review is a set of choices, not a complete record.' },
+    { skill: 'Sourcing', target: 'I can say who made the program I watched and who it was made for.' }
+  ],
+  successCriteria: [
+    { criteria: 'I can name two stories the program chose and say why each one might have made the cut.' },
+    { criteria: 'I can name one story from 2026 that I would have added.' }
+  ],
+
+  chapters: [
+    { title: 'A year does not fit in one program',
+      paragraphs: [
+        'Every news network makes a year in review. It is a look back at the stories its editors think mattered most.',
+        'Think about what that takes. A newsroom has a whole year of stories and one program to put them in. So somebody sits down and chooses. Which stories get in? Which one goes first? Which ones get a long look, and which ones get a few seconds? Which ones get cut?',
+        'None of those choices makes the program false. Everything in it can be accurate, and it can still be one version of the year.',
+        'That is question three from last class: what did they choose to put first? Today you get to ask it about an entire year.'
+      ] },
+    { title: 'What tends to get picked',
+      paragraphs: [
+        'Editors usually reach for the same few things. Events that affected a lot of people. Events that surprised everyone. Famous people. Endings and firsts. And, because this is television, events that somebody filmed.',
+        'That last one matters more than it sounds. A slow change with no good pictures, like a price creeping up or a rule being rewritten, can matter more to your life than a dramatic event. It is also much harder to show. So it is easier to leave out.'
+      ] }
+  ],
+
+  openingVideos: [
+    { title: 'Ring in 2027 with a look back at 2026 | Year in Review',
+      source: 'CBS News, on YouTube',
+      url: 'https://www.youtube.com/live/oUUimIO83gA',
+      thumb: 'assets/images/clips/yt-oUUimIO83gA.jpg',
+      prompt: 'What does this program treat as the biggest story of 2026? How can you tell: where it is placed, how long it lasts, or how it is described?',
+      note: 'We watch this together in class. The link is here if you were absent.' }
+  ],
+
+  questions: [],
+
+  modules: {
+    read: {
+      title: 'A Year Is a Choice',
+      summary: 'A short read before the program starts.',
+      chapters: [0, 1],
+      terms: [
+        ['Year in review', 'A program or article that looks back at the stories its editors think mattered most.'],
+        ['Editor', 'The person who decides which stories run, in what order, and how much room each one gets.'],
+        ['News judgment', 'Deciding which events are worth reporting, and how big to make them.']
+      ]
+    },
+    watch: {
+      title: 'CBS News: Year in Review',
+      kind: 'Watch together',
+      summary: 'The main event today. Nothing to write and nothing to turn in.',
+      lead: 'Before it starts, guess: which story do you think comes first?',
+      videos: [0]
+    },
+    delivery: {
+      title: 'How to Watch a Year in Review',
+      summary: 'Four concept cards your teacher projects, before and after the program.',
+      cards: [
+        { title: 'Before: make a guess',
+          bullets: [
+            'What story do you think they will open with?',
+            'What is one story from 2026 you would put in no matter what?',
+            'Keep both in your head. You are checking them as you watch.'
+          ] },
+        { title: 'During: watch the choices',
+          bullets: [
+            'What came first? What came last?',
+            'Which stories got a long look, and which ones flew by?',
+            'Who got to speak: officials, experts, or people it happened to?'
+          ] },
+        { title: 'After: what was missing?',
+          bullets: [
+            'Was your story in it?',
+            'What from your own community, or from another part of the world, was not?',
+            'Is a story left out because it did not matter, or because it was hard to show?'
+          ] },
+        { title: 'Same year, different list',
+          bullets: [
+            'Another network had the same year to work with. Would its list match?',
+            'The stories on both lists are probably the safest answer to "what mattered".',
+            'The differences show you each newsroom\'s judgment.'
+          ] }
+      ]
+    },
+    source: null,
+    trace: null,
+    call: null,
+    checkpoint: {
+      title: 'One Question to Leave With',
+      kind: 'Closing thought',
+      summary: 'Nothing to write. Something to notice.',
+      boxes: [
+        { label: 'Think about', text: 'If you made a year in review of 2026 for people your age, what would go first? Would an adult\'s list look the same? Why not?' },
+        { label: 'Next class', text: 'How did you find out about most of those stories when they happened? For a lot of people, the honest answer is an app. That is where we go next.' }
+      ]
     }
   }
 };
@@ -240,8 +369,8 @@ module.exports = {
     unitKey: 'news-literacy',
     code: 'NL',
     course: 'CURRENT EVENTS',
-    overview: 'One class day that teaches the method the rest of the course uses: five questions to ask about every story, and the habit of checking a claim before repeating it.',
+    overview: 'Two class days to start the semester. First, what this course is and the five questions it runs on. Then a look back at 2026, watched with those questions in hand. Nothing to turn in yet.',
     terminalQuestion: 'How do you decide whether a news story has earned your trust?'
   },
-  topics: [topic]
+  topics: [topic, review]
 };

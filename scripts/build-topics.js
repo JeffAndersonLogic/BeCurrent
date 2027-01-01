@@ -8,8 +8,8 @@
  *   node scripts/build-topics.js           write them
  *   node scripts/build-topics.js --check   fail if any written page has drifted
  *
- * LIVE: every unit in scripts/lib/topic-content/ (News Literacy, live since
- * 2026-12-17) is written at its own address, <unitKey>/index.html and
+ * LIVE: every unit in scripts/lib/topic-content/ (News Literacy since 2026-12-17,
+ * the redesigned Social Media for spring 2027) is written at its own address, <unitKey>/index.html and
  * <unitKey>/topic-NN.html, linked from the front door.
  *
  * PREVIEW: every topic in scripts/lib/unit-content/ that carries a `modules` map
@@ -74,7 +74,7 @@ function build() {
     unit.topics.forEach(t => {
       files[`${key}/${t.page}`] = renderTopicPage(unit, t, { depth: 1, unitHref: 'index.html' });
     });
-    files[`${key}/index.html`] = renderUnitHub(unit, { depth: 1, hrefFor: t => t.page, toolbox: [] });
+    files[`${key}/index.html`] = renderUnitHub(unit, { depth: 1, hrefFor: t => t.page, toolbox: unit.meta.toolbox || [] });
   });
 
   files['preview/index.html'] = `<!doctype html>
@@ -96,6 +96,13 @@ function main() {
     changed.push(rel);
     if (!CHECK) { fs.mkdirSync(path.dirname(dest), { recursive: true }); fs.writeFileSync(dest, text, 'utf8'); }
   }
+  // Pages an older builder still owns in a native unit's folder (the fall's Social
+  // Media Briefs: last semester's Canvas assignments link to them). Named one by
+  // one in meta.keep, so a stray file is still reported.
+  const keep = new Set(NATIVE.flatMap(u => (u.meta.keep || []).map(f => `${u.meta.unitKey}/${f}`)));
+  const gone = [...keep].filter(rel => !fs.existsSync(path.join(ROOT, rel)));
+  if (gone.length) { console.error('meta.keep names a page that is not there: ' + gone.join(', ')); process.exit(1); }
+
   // A page that no content asks for any more is a stale copy of a lesson, in
   // preview/ and in every native unit's own folder.
   const stale = [];
@@ -105,7 +112,7 @@ function main() {
       const full = path.join(d, f);
       if (fs.statSync(full).isDirectory()) return walk(full);
       const rel = path.relative(ROOT, full).split(path.sep).join('/');
-      if (!files[rel]) stale.push(rel);
+      if (!files[rel] && !keep.has(rel)) stale.push(rel);
     });
   })(path.join(ROOT, rel)));
 

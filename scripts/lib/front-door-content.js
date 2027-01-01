@@ -3,7 +3,8 @@
  * The front door's unit shelves (revamp Phase 2, docs/revamp/BUILD-PLAN.md).
  *
  * The order is a teaching decision, not a rule (Jeff, 2026-12-17): spring 2027
- * opens on January 6 with News Literacy, then The Machine in the Room. Units that
+ * opens on January 5 with News Literacy, then the redesigned Social Media, then The
+ * Machine in the Room (Jeff, 2027-01-01). Units that
  * are finished sit on the Earlier units shelf, open for review. Moving a unit
  * between shelves is a one-line change here, then `npm run build:index`.
  *
@@ -22,13 +23,20 @@ module.exports = {
       title: 'How to Read the News',
       type: 'Orientation',
       status: 'Up first this spring',
-      size: 'Opens January 6'
+      size: 'Opens January 5'
+    },
+    {
+      code: 'SM',
+      content: 'social-media',
+      folder: 'topic-content',
+      type: 'Investigation',
+      status: 'Starts January 11'
     },
     {
       code: 'AI',
       content: 'ai',
       type: 'Investigation',
-      status: 'Up next'
+      status: 'After Social Media'
     }
   ],
   earlier: [
@@ -42,7 +50,6 @@ module.exports = {
       status: 'Open for review',
       question: 'Start with the war as it exists now, then trace backward through 2022, 2014 and Ukraine\u2019s post-Soviet choices.',
       size: '6 topics'
-    },
-    { code: 'SM', content: 'social-media', type: 'Investigation', status: 'Open for review' }
+    }
   ]
 };

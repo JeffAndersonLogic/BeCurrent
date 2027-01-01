@@ -683,7 +683,7 @@ unitDirs.forEach(key => {
       `topic card links ${target}, which was not generated`);
   });
 
-  assert(/class="topic-card"|class="ir-stop"|class="ai-topic topic-card"/.test(src), page, 'unit page lists no topics');
+  assert(/class="topic-card"|class="ir-stop"|class="ai-topic topic-card"|class="bh-topic"/.test(src), page, 'unit page lists no topics');
 
   // A topic may declare `withholdTitles`: names that must not appear on any
   // student-facing page in the unit. Social Media Topic 2 uses it for the film.
@@ -714,6 +714,20 @@ unitDirs.forEach(key => {
         });
     });
   });
+});
+// The same promise for a unit written natively for the topic layout, and on every
+// route a student can reach before the film: its own pages, the front door, the
+// other native units, the class schedule and board, and the Canvas documents.
+(fs.existsSync(path.join(ROOT, 'scripts', 'lib', 'topic-content'))
+  ? glob(path.join(ROOT, 'scripts', 'lib', 'topic-content'), /\.js$/) : []).forEach(mod => {
+  (require(mod).topics || []).forEach(t => (t.withholdTitles || []).forEach(title => {
+    nativeUnitDirs.flatMap(d => glob(path.join(ROOT, d), /\.html$/)).concat(
+      ['index.html', 'announcements.html', 'briefs/index.html', 'daily/index.html',
+        'assets/data/announcements-schedule.js', 'assets/data/announcements.js'].map(f => path.join(ROOT, f)),
+      glob(path.join(ROOT, 'docs', 'canvas'), /\.(md|html|txt)$/)
+    ).forEach(f => assert(!(read(f) || '').toLowerCase().includes(title.toLowerCase()), f,
+      `"${title}" is withheld (${t.key}), and it appears here.`));
+  }));
 });
 done(`${unitDirs.length} unit page${unitDirs.length === 1 ? '' : 's'}, linked from the front door`);
 
