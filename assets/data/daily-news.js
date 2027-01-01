@@ -1,49 +1,46 @@
 /* BeCurrent daily news, publisher-verified refresh. Do not place student work here. */
 window.BECURRENT_DAILY_NEWS = {
-  reviewed: "2026-12-31",
+  reviewed: "2027-01-01",
   lead: {
-    category: "World / Security",
-    headline: "Ukraine, Russia swap prisoners as New Year's ceasefire takes hold",
-    dek: "A second short truce between Russia and Ukraine has come into effect for New Year",
-    source: "CBS News",
+    category: "U.S. / Weather",
+    headline: "California storm pushes the Rose Parade to Saturday",
+    dek: "Pasadena organizers moved the parade to Jan. 2 after forecasts called for hazardous conditions on New Year's Day.",
+    source: "CBS News Los Angeles",
     published: "December 31, 2026",
-    url: "https://www.cbsnews.com/news/ukraine-russia-war-ceasefire-new-year-prisoner-exchange/",
-    image: "https://assets3.cbsnewsstatic.com/hub/i/r/2026/12/31/823f278f-b483-4413-bc65-523d1925ac1f/thumbnail/1200x630/1dcc8907fb232a7570ebf20e34efcecb/ukraine-russia-prisoner-war-swap.jpg",
-    imageCredit: "Image: CBS News",
-    imageCreditUrl: "https://www.cbsnews.com/news/ukraine-russia-war-ceasefire-new-year-prisoner-exchange/"
+    url: "https://www.cbsnews.com/losangeles/news/postponed-rose-parade-saturday-jan-2-tournament-of-roses/"
   },
   wire: [
     {
-      category: "U.S. / National",
-      headline: "Virginia becomes 5th state to declare emergency due to cyberattacks",
-      dek: "Virginia, Maryland, Kansas, Wyoming and Missouri previously declared states of emergency following cyberattacks.",
-      source: "CBS News",
+      category: "Local / Indiana",
+      headline: "New state laws take effect in Indiana",
+      dek: "Indiana Public Media rounds up changes for 2027, including a lower state income tax rate and new rules for minors opening social media accounts.",
+      source: "Indiana Public Media",
       published: "December 31, 2026",
-      url: "https://www.cbsnews.com/news/virginia-cyberattack-emergency-ai-unemployment-systems/"
+      url: "https://www.ipm.org/news/2026-12-31/new-laws-set-to-take-effect-in-indiana-in-the-new-year"
     },
     {
-      category: "Climate / Environment",
-      headline: "California storm disrupts New Year's plans. And, missed chances to investigate Epstein",
-      dek: "A powerful storm is upending New Year's plans across California. And, a new report from New Mexico reveals how Jeffrey Epstein's abuse went unchecked for years.",
-      source: "NPR",
+      category: "Science / Space",
+      headline: "January skywatching starts with Venus and meteors",
+      dek: "NASA points to Venus near the crescent Moon before sunrise Jan. 3 and suggests looking for Quadrantid meteors before dawn Jan. 4.",
+      source: "NASA",
       published: "December 31, 2026",
-      url: "https://www.npr.org/2026/12/31/g-s1-161838/up-first-newsletter-ukraine-russia-california-storm-jeffrey-epstein-google-hacker"
+      url: "https://science.nasa.gov/solar-system/skywatching/skywatching-tips/whats-up-january-2027-skywatching-tips-from-nasa/"
     },
     {
       category: "World / International",
-      headline: "Drug kingpin vanishes after court error forces release from prison",
-      dek: "Mouez Kattoursi, 47, had been serving a 12-year prison sentence for drug trafficking.",
-      source: "CBS News",
-      published: "December 31, 2026",
-      url: "https://www.cbsnews.com/news/drug-trafficker-on-the-run-court-blunder-prison-release-france/"
+      headline: "Pope Leo opens 2027 with a call for peace",
+      dek: "Speaking at the Vatican on Friday, Pope Leo XIV urged peace. A separate written message for the occasion focused on the role of technology, including AI.",
+      source: "Associated Press via ABC News",
+      published: "January 1, 2027",
+      url: "https://abcnews.com/International/wireStory/pope-new-years-message-urges-peace-salvation-world-139296418"
     },
     {
-      category: "U.S. / National",
-      headline: "Trump bans U.S. money transfers to Somalia with executive order",
-      dek: "President Trump on Wednesday issued an executive order banning money transfers from the United States to Somalia, a move he signaled​ earlier this week.",
+      category: "Culture",
+      headline: "Cities mark the arrival of 2027",
+      dek: "A CBS News photo roundup follows New Year celebrations across time zones, from fireworks in Sydney to crowds in New York's Times Square.",
       source: "CBS News",
-      published: "December 31, 2026",
-      url: "https://www.cbsnews.com/news/trump-executive-order-bans-us-money-transfers-to-somalia/"
+      published: "January 1, 2027",
+      url: "https://www.cbsnews.com/news/new-years-eve-2027-world-celebrations-photos/"
     }
   ]
 };
